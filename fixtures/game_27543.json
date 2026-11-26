@@ -1,0 +1,700 @@
+{
+ "_source": "api.tpbl.basketball /games/27543 + /stats, trimmed",
+ "game": {
+  "id": 27543,
+  "division_id": 656,
+  "venue": "臺中洲際迷你蛋",
+  "status": "COMPLETED",
+  "is_live": false,
+  "home_team": {
+   "id": 0,
+   "name": "福爾摩沙夢想家",
+   "meta": {
+    "alt_name": "dreamers"
+   },
+   "won_score": 115,
+   "lost_score": 114
+  },
+  "away_team": {
+   "id": 1,
+   "name": "高雄全家海神",
+   "meta": {
+    "alt_name": "aquas"
+   },
+   "won_score": 114,
+   "lost_score": 115
+  },
+  "meta": {
+   "visitors": "2889"
+  },
+  "game_date": "2026-10-18",
+  "game_day_of_week": "",
+  "game_time": "17:00:00",
+  "gamed_at": "2026-10-18 17:00:00"
+ },
+ "stats": {
+  "home_team": {
+   "name": "福爾摩沙夢想家",
+   "teams": {
+    "rounds": {
+     "1": {
+      "round": 1,
+      "won_score": 23,
+      "total_won_score": 23,
+      "lost_score": 37,
+      "total_lost_score": 37,
+      "field_goals": "9/25",
+      "field_goals_percentage": "36.0",
+      "three_pointers": "0/8",
+      "three_pointers_percentage": "0.0",
+      "free_throws": "5/8",
+      "rebounds": 16,
+      "assists": 3,
+      "steals": 2,
+      "blocks": 3,
+      "turnovers": 5,
+      "points_in_paint": 18,
+      "fast_break_points": 2,
+      "second_chance_points": 5
+     },
+     "2": {
+      "round": 2,
+      "won_score": 26,
+      "total_won_score": 49,
+      "lost_score": 26,
+      "total_lost_score": 63,
+      "field_goals": "8/26",
+      "field_goals_percentage": "30.8",
+      "three_pointers": "1/6",
+      "three_pointers_percentage": "16.7",
+      "free_throws": "9/15",
+      "rebounds": 17,
+      "assists": 2,
+      "steals": 2,
+      "blocks": 0,
+      "turnovers": 1,
+      "points_in_paint": 14,
+      "fast_break_points": 0,
+      "second_chance_points": 2
+     },
+     "3": {
+      "round": 3,
+      "won_score": 30,
+      "total_won_score": 79,
+      "lost_score": 27,
+      "total_lost_score": 90,
+      "field_goals": "12/26",
+      "field_goals_percentage": "46.2",
+      "three_pointers": "4/9",
+      "three_pointers_percentage": "44.4",
+      "free_throws": "2/4",
+      "rebounds": 12,
+      "assists": 2,
+      "steals": 5,
+      "blocks": 0,
+      "turnovers": 3,
+      "points_in_paint": 16,
+      "fast_break_points": 6,
+      "second_chance_points": 2
+     },
+     "4": {
+      "round": 4,
+      "won_score": 36,
+      "total_won_score": 115,
+      "lost_score": 24,
+      "total_lost_score": 114,
+      "field_goals": "14/24",
+      "field_goals_percentage": "58.3",
+      "three_pointers": "5/11",
+      "three_pointers_percentage": "45.5",
+      "free_throws": "3/3",
+      "rebounds": 13,
+      "assists": 5,
+      "steals": 4,
+      "blocks": 1,
+      "turnovers": 4,
+      "points_in_paint": 16,
+      "fast_break_points": 10,
+      "second_chance_points": 6
+     }
+    },
+    "total": {
+     "won_score": 115,
+     "three_pointers": "10/34",
+     "three_pointers_percentage": "29.4",
+     "rebounds": 58
+    }
+   },
+   "players": {
+    "rounds": {
+     "1": {
+      "0-0": {
+       "name": "高柏鎧",
+       "number": "34",
+       "time_on_court": 60,
+       "score": 6
+      },
+      "0-1": {
+       "name": "張宗憲",
+       "number": "3",
+       "time_on_court": 60,
+       "score": 4
+      },
+      "0-2": {
+       "name": "基德",
+       "number": "10",
+       "time_on_court": 60,
+       "score": 6
+      },
+      "0-3": {
+       "name": "忻沃克",
+       "number": "42",
+       "time_on_court": 60,
+       "score": 7
+      }
+     },
+     "2": {
+      "1-0": {
+       "name": "高柏鎧",
+       "number": "34",
+       "time_on_court": 60,
+       "score": 8
+      },
+      "1-1": {
+       "name": "張宗憲",
+       "number": "3",
+       "time_on_court": 60,
+       "score": 3
+      },
+      "1-2": {
+       "name": "基德",
+       "number": "10",
+       "time_on_court": 60,
+       "score": 3
+      },
+      "1-3": {
+       "name": "林俊吉",
+       "number": "11",
+       "time_on_court": 60,
+       "score": 6
+      },
+      "1-4": {
+       "name": "馬建豪",
+       "number": "2",
+       "time_on_court": 60,
+       "score": 6
+      }
+     },
+     "3": {
+      "2-0": {
+       "name": "陳振傑",
+       "number": "0",
+       "time_on_court": 60,
+       "score": 2
+      },
+      "2-1": {
+       "name": "高柏鎧",
+       "number": "34",
+       "time_on_court": 60,
+       "score": 7
+      },
+      "2-2": {
+       "name": "張宗憲",
+       "number": "3",
+       "time_on_court": 60,
+       "score": 2
+      },
+      "2-3": {
+       "name": "基德",
+       "number": "10",
+       "time_on_court": 60,
+       "score": 5
+      },
+      "2-4": {
+       "name": "林俊吉",
+       "number": "11",
+       "time_on_court": 60,
+       "score": 10
+      },
+      "2-5": {
+       "name": "蔣淯安",
+       "number": "41",
+       "time_on_court": 60,
+       "score": 2
+      },
+      "2-6": {
+       "name": "馬建豪",
+       "number": "2",
+       "time_on_court": 60,
+       "score": 2
+      }
+     },
+     "4": {
+      "3-0": {
+       "name": "高柏鎧",
+       "number": "34",
+       "time_on_court": 60,
+       "score": 2
+      },
+      "3-1": {
+       "name": "基德",
+       "number": "10",
+       "time_on_court": 60,
+       "score": 8
+      },
+      "3-2": {
+       "name": "林俊吉",
+       "number": "11",
+       "time_on_court": 60,
+       "score": 7
+      },
+      "3-3": {
+       "name": "蔣淯安",
+       "number": "41",
+       "time_on_court": 60,
+       "score": 9
+      },
+      "3-4": {
+       "name": "馬建豪",
+       "number": "2",
+       "time_on_court": 60,
+       "score": 10
+      }
+     }
+    },
+    "total": {
+     "0": {
+      "name": "陳振傑",
+      "number": "0",
+      "time_on_court": 600,
+      "score": 2,
+      "rebounds": 0,
+      "assists": 1,
+      "pir": -1
+     },
+     "1": {
+      "name": "高柏鎧",
+      "number": "34",
+      "time_on_court": 600,
+      "score": 23,
+      "rebounds": 15,
+      "assists": 0,
+      "pir": 30
+     },
+     "2": {
+      "name": "張宗憲",
+      "number": "3",
+      "time_on_court": 600,
+      "score": 9,
+      "rebounds": 4,
+      "assists": 0,
+      "pir": 6
+     },
+     "3": {
+      "name": "基德",
+      "number": "10",
+      "time_on_court": 600,
+      "score": 22,
+      "rebounds": 5,
+      "assists": 3,
+      "pir": 16
+     },
+     "4": {
+      "name": "林俊吉",
+      "number": "11",
+      "time_on_court": 600,
+      "score": 23,
+      "rebounds": 4,
+      "assists": 1,
+      "pir": 14
+     },
+     "5": {
+      "name": "蔣淯安",
+      "number": "41",
+      "time_on_court": 600,
+      "score": 11,
+      "rebounds": 7,
+      "assists": 4,
+      "pir": 10
+     },
+     "6": {
+      "name": "周柏臣",
+      "number": "88",
+      "time_on_court": 600,
+      "score": 0,
+      "rebounds": 2,
+      "assists": 1,
+      "pir": 2
+     },
+     "7": {
+      "name": "簡偉儒",
+      "number": "20",
+      "time_on_court": 600,
+      "score": 0,
+      "rebounds": 2,
+      "assists": 1,
+      "pir": 2
+     },
+     "8": {
+      "name": "忻沃克",
+      "number": "42",
+      "time_on_court": 600,
+      "score": 7,
+      "rebounds": 10,
+      "assists": 0,
+      "pir": 8
+     },
+     "9": {
+      "name": "馬建豪",
+      "number": "2",
+      "time_on_court": 600,
+      "score": 18,
+      "rebounds": 4,
+      "assists": 1,
+      "pir": 8
+     }
+    }
+   }
+  },
+  "away_team": {
+   "name": "高雄全家海神",
+   "teams": {
+    "rounds": {
+     "1": {
+      "round": 1,
+      "won_score": 37,
+      "total_won_score": 37,
+      "lost_score": 23,
+      "total_lost_score": 23,
+      "field_goals": "13/31",
+      "field_goals_percentage": "41.9",
+      "three_pointers": "6/18",
+      "three_pointers_percentage": "33.3",
+      "free_throws": "5/5",
+      "rebounds": 18,
+      "assists": 7,
+      "steals": 3,
+      "blocks": 0,
+      "turnovers": 2,
+      "points_in_paint": 14,
+      "fast_break_points": 6,
+      "second_chance_points": 4
+     },
+     "2": {
+      "round": 2,
+      "won_score": 26,
+      "total_won_score": 63,
+      "lost_score": 26,
+      "total_lost_score": 49,
+      "field_goals": "9/23",
+      "field_goals_percentage": "39.1",
+      "three_pointers": "3/12",
+      "three_pointers_percentage": "25.0",
+      "free_throws": "5/6",
+      "rebounds": 17,
+      "assists": 6,
+      "steals": 1,
+      "blocks": 0,
+      "turnovers": 4,
+      "points_in_paint": 12,
+      "fast_break_points": 5,
+      "second_chance_points": 0
+     },
+     "3": {
+      "round": 3,
+      "won_score": 27,
+      "total_won_score": 90,
+      "lost_score": 30,
+      "total_lost_score": 79,
+      "field_goals": "8/21",
+      "field_goals_percentage": "38.1",
+      "three_pointers": "4/11",
+      "three_pointers_percentage": "36.4",
+      "free_throws": "7/10",
+      "rebounds": 15,
+      "assists": 5,
+      "steals": 0,
+      "blocks": 0,
+      "turnovers": 8,
+      "points_in_paint": 8,
+      "fast_break_points": 2,
+      "second_chance_points": 3
+     },
+     "4": {
+      "round": 4,
+      "won_score": 24,
+      "total_won_score": 114,
+      "lost_score": 36,
+      "total_lost_score": 115,
+      "field_goals": "8/20",
+      "field_goals_percentage": "40.0",
+      "three_pointers": "2/8",
+      "three_pointers_percentage": "25.0",
+      "free_throws": "6/8",
+      "rebounds": 11,
+      "assists": 4,
+      "steals": 3,
+      "blocks": 1,
+      "turnovers": 6,
+      "points_in_paint": 12,
+      "fast_break_points": 2,
+      "second_chance_points": 0
+     }
+    },
+    "total": {
+     "won_score": 114,
+     "three_pointers": "15/49",
+     "three_pointers_percentage": "30.6",
+     "rebounds": 61
+    }
+   },
+   "players": {
+    "rounds": {
+     "1": {
+      "0-0": {
+       "name": "貝西里",
+       "number": "00",
+       "time_on_court": 60,
+       "score": 9
+      },
+      "0-1": {
+       "name": "賀丹",
+       "number": "3",
+       "time_on_court": 60,
+       "score": 8
+      },
+      "0-2": {
+       "name": "陳懷安",
+       "number": "66",
+       "time_on_court": 60,
+       "score": 3
+      },
+      "0-3": {
+       "name": "加爾文",
+       "number": "52",
+       "time_on_court": 60,
+       "score": 4
+      },
+      "0-4": {
+       "name": "洛斯柯",
+       "number": "25",
+       "time_on_court": 60,
+       "score": 10
+      },
+      "0-5": {
+       "name": "呂威霆",
+       "number": "21",
+       "time_on_court": 60,
+       "score": 3
+      }
+     },
+     "2": {
+      "1-0": {
+       "name": "貝西里",
+       "number": "00",
+       "time_on_court": 60,
+       "score": 11
+      },
+      "1-1": {
+       "name": "賀丹",
+       "number": "3",
+       "time_on_court": 60,
+       "score": 6
+      },
+      "1-2": {
+       "name": "加爾文",
+       "number": "52",
+       "time_on_court": 60,
+       "score": 5
+      },
+      "1-3": {
+       "name": "洛斯柯",
+       "number": "25",
+       "time_on_court": 60,
+       "score": 4
+      }
+     },
+     "3": {
+      "2-0": {
+       "name": "貝西里",
+       "number": "00",
+       "time_on_court": 60,
+       "score": 7
+      },
+      "2-1": {
+       "name": "加爾文",
+       "number": "52",
+       "time_on_court": 60,
+       "score": 5
+      },
+      "2-2": {
+       "name": "洛斯柯",
+       "number": "25",
+       "time_on_court": 60,
+       "score": 9
+      },
+      "2-3": {
+       "name": "于煥亞",
+       "number": "7",
+       "time_on_court": 60,
+       "score": 6
+      }
+     },
+     "4": {
+      "3-0": {
+       "name": "貝西里",
+       "number": "00",
+       "time_on_court": 60,
+       "score": 9
+      },
+      "3-1": {
+       "name": "賀丹",
+       "number": "3",
+       "time_on_court": 60,
+       "score": 2
+      },
+      "3-2": {
+       "name": "加爾文",
+       "number": "52",
+       "time_on_court": 60,
+       "score": 2
+      },
+      "3-3": {
+       "name": "洛斯柯",
+       "number": "25",
+       "time_on_court": 60,
+       "score": 7
+      },
+      "3-4": {
+       "name": "胡瓏貿",
+       "number": "10",
+       "time_on_court": 60,
+       "score": 2
+      },
+      "3-5": {
+       "name": "于煥亞",
+       "number": "7",
+       "time_on_court": 60,
+       "score": 2
+      }
+     }
+    },
+    "total": {
+     "0": {
+      "name": "貝西里",
+      "number": "00",
+      "time_on_court": 600,
+      "score": 36,
+      "rebounds": 14,
+      "assists": 3,
+      "pir": 36
+     },
+     "1": {
+      "name": "賀丹",
+      "number": "3",
+      "time_on_court": 600,
+      "score": 16,
+      "rebounds": 7,
+      "assists": 0,
+      "pir": 12
+     },
+     "2": {
+      "name": "吳曉謹",
+      "number": "57",
+      "time_on_court": 600,
+      "score": 0,
+      "rebounds": 1,
+      "assists": 1,
+      "pir": 0
+     },
+     "3": {
+      "name": "施晉堯",
+      "number": "11",
+      "time_on_court": 600,
+      "score": 0,
+      "rebounds": 0,
+      "assists": 2,
+      "pir": -3
+     },
+     "4": {
+      "name": "陳懷安",
+      "number": "66",
+      "time_on_court": 600,
+      "score": 3,
+      "rebounds": 8,
+      "assists": 8,
+      "pir": 11
+     },
+     "5": {
+      "name": "加爾文",
+      "number": "52",
+      "time_on_court": 600,
+      "score": 16,
+      "rebounds": 11,
+      "assists": 2,
+      "pir": 13
+     },
+     "6": {
+      "name": "洛斯柯",
+      "number": "25",
+      "time_on_court": 600,
+      "score": 30,
+      "rebounds": 7,
+      "assists": 0,
+      "pir": 17
+     },
+     "7": {
+      "name": "胡瓏貿",
+      "number": "10",
+      "time_on_court": 600,
+      "score": 2,
+      "rebounds": 4,
+      "assists": 1,
+      "pir": 3
+     },
+     "8": {
+      "name": "余純安",
+      "number": "28",
+      "time_on_court": 600,
+      "score": 0,
+      "rebounds": 0,
+      "assists": 1,
+      "pir": -1
+     },
+     "9": {
+      "name": "于煥亞",
+      "number": "7",
+      "time_on_court": 600,
+      "score": 8,
+      "rebounds": 1,
+      "assists": 3,
+      "pir": 1
+     },
+     "10": {
+      "name": "呂威霆",
+      "number": "21",
+      "time_on_court": 600,
+      "score": 3,
+      "rebounds": 4,
+      "assists": 1,
+      "pir": 5
+     }
+    }
+   }
+  }
+ },
+ "form": {
+  "home": {
+   "wins": 1,
+   "losses": 1,
+   "streak_type": "W",
+   "streak": 1
+  },
+  "away": {
+   "wins": 0,
+   "losses": 1,
+   "streak_type": "L",
+   "streak": 1
+  }
+ }
+}

@@ -1,0 +1,68 @@
+name: pipeline
+
+on:
+  schedule:
+    # Taiwan time = UTC+8
+    - cron: "5,35 9-16 * * *"     # results: every 30 min, 17:05–00:35 Taiwan time (games end ~16:30–21:30)
+    - cron: "17 1 * * 1,4"        # stories: Mon + Thu 09:17 Taiwan time
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "results or stories"
+        default: "results"
+
+concurrency:
+  group: pipeline
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-cjk-extra > /dev/null
+          pip install -q requests playwright
+          cd render && npm install --silent
+
+      - name: Pick job
+        id: job
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "name=${{ github.event.inputs.job }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "17 1 * * 1,4" ]; then
+            echo "name=stories" >> "$GITHUB_OUTPUT"
+          else
+            echo "name=results" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run
+        env:
+          TZ: Asia/Taipei
+          CHROME_PATH: /usr/bin/google-chrome
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+        run: python pipeline.py ${{ steps.job.outputs.name }}
+
+      - name: Commit outputs
+        run: |
+          git config user.name "pipeline-bot"
+          git config user.email "pipeline-bot@users.noreply.github.com"
+          git add -A outputs docs state
+          if git diff --cached --quiet; then echo "nothing new"; else
+            git commit -q -m "pipeline: ${{ steps.job.outputs.name }} $(date +%F_%H%M)"
+            git pull -q --rebase && git push -q
+          fi

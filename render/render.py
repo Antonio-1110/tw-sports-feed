@@ -1,0 +1,259 @@
+"""
+Render Instagram carousel slides (1080x1350 PNG) from the scraper's normalized JSON.
+
+  python render.py ../out_27560.json out/
+
+Every number on a slide comes from the JSON. Art is optional: put a background
+image at art/<team_key>_win.png (or _loss.png / matchup.png) and it is used
+behind the score; otherwise a generated team-colour background is drawn.
+"""
+import json, sys, os, base64, pathlib
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "tpbl"))
+import narrative
+from playwright.sync_api import sync_playwright
+
+HERE = pathlib.Path(__file__).parent
+FONTS = HERE / "node_modules/@fontsource"
+
+TEAM_STYLE = {  # short name, main colour (backgrounds), accent (text/pills on dark)
+    "mars":     ("戰神",   "#c8102e", "#ff8a8a"),
+    "dea":      ("特攻",   "#1c3f9e", "#f5c518"),
+    "kings":    ("國王",   "#d4a017", "#ffe9a3"),
+    "leopards": ("雲豹",   "#1f9d55", "#6fe39a"),
+    "lioneers": ("攻城獅", "#6b3fa0", "#c9a8ff"),
+    "dreamers": ("夢想家", "#0f4d34", "#f2f2f2"),
+    "aquas":    ("海神",   "#0e9fc4", "#7ee8ff"),
+}
+
+# Each team's colour combination, main colour first (used for stripes and bands)
+TEAM_PALETTE = {
+    "mars":     ["#c8102e", "#111111", "#ffffff"],   # red / black / white
+    "dea":      ["#1c3f9e", "#f5c518"],              # blue / yellow
+    "kings":    ["#d4a017", "#111111"],              # gold / black
+    "leopards": ["#1f9d55", "#6a3fa0", "#f2c230"],   # green / purple / yellow
+    "lioneers": ["#6b3fa0", "#ffffff"],              # purple / white
+    "dreamers": ["#0f4d34", "#f2f2f2", "#111111"],   # deep green / white / black
+    "aquas":    ["#0e9fc4", "#0b2545"],              # cyan / navy
+}
+
+
+def font_face(name, path, weight):
+    data = base64.b64encode(path.read_bytes()).decode()
+    return f"@font-face{{font-family:'{name}';src:url(data:font/woff2;base64,{data}) format('woff2');font-weight:{weight}}}"
+
+
+CSS = (
+    font_face("Anton", FONTS / "anton/files/anton-latin-400-normal.woff2", 400)
+    + font_face("Chakra", FONTS / "chakra-petch/files/chakra-petch-latin-700-normal.woff2", 700)
+    + """
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1350px;overflow:hidden;background:#0a0a0d;color:#fff;
+ font-family:'Noto Sans CJK TC','Noto Sans CJK SC',sans-serif}
+.slide{position:relative;width:1080px;height:1350px;overflow:hidden}
+.bg{position:absolute;inset:0}
+.streaks{position:absolute;inset:-200px;transform:rotate(-24deg);opacity:.16;
+ background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 46px)}
+.grain{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%,transparent 30%,rgba(0,0,0,.75) 100%)}
+.ghost{position:absolute;font-family:Anton;color:transparent;-webkit-text-stroke:3px rgba(255,255,255,.13);
+ line-height:.8;letter-spacing:-4px;white-space:nowrap}
+.top{position:absolute;top:56px;left:64px;right:64px;display:flex;justify-content:space-between;
+ font-family:Chakra;font-size:28px;letter-spacing:4px;text-transform:uppercase}
+.pill{background:#fff;color:#0a0a0d;padding:6px 18px;font-weight:700}
+.foot{position:absolute;bottom:48px;left:64px;right:64px;display:flex;justify-content:space-between;
+ font-size:24px;color:rgba(255,255,255,.7);border-top:2px solid rgba(255,255,255,.25);padding-top:20px}
+.brand{font-family:Chakra;letter-spacing:3px;color:#fff}
+.anton{font-family:Anton}
+"""
+)
+
+
+def fit(text, max_px, width=950):
+    """Font size so a headline stays on one line (CJK ~1em wide, ASCII ~0.55em)."""
+    units = sum(0.55 if ord(c) < 128 else 1 for c in text)
+    return int(min(max_px, width / max(units, 1)))
+
+
+def team_bg(left, right):
+    return f"""<div class="bg" style="background:linear-gradient(115deg,{left} 0 49.8%,#0a0a0d 50%,{right} 50.2%)"></div>
+<div class="bg" style="background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(10,10,13,.92) 72%)"></div>
+<div class="streaks"></div><div class="grain"></div>"""
+
+
+def art_bg(path):
+    data = base64.b64encode(pathlib.Path(path).read_bytes()).decode()
+    return f"""<div class="bg" style="background:url(data:image/png;base64,{data}) center/cover"></div>
+<div class="bg" style="background:linear-gradient(180deg,rgba(0,0,0,.15) 30%,rgba(10,10,13,.95) 70%)"></div>"""
+
+
+def short(r, side):
+    return TEAM_STYLE.get(r[side]["key"], (r[side]["name"], "#444", "#ccc"))
+
+
+def header(r, label, cover=False):
+    right = f"<span>TPBL · {r['date'].replace('-', '.')}</span>" if cover else ""
+    return f"""<div class="top"><span class="pill">{label}</span>{right}</div>"""
+
+
+def footer(r, cover=False):
+    if not cover:
+        return """<div class="brand" style="position:absolute;bottom:56px;right:64px;font-size:22px;opacity:.55">@YOUR_ACCOUNT</div>"""
+    att = f" · 觀眾 {r['attendance']:,} 人" if r.get("attendance") else ""
+    return f"""<div class="foot"><span>{r['venue']}{att}</span>
+<span class="brand">@YOUR_ACCOUNT　滑看每節 →</span></div>"""
+
+
+def score_row(name, score, color, win):
+    op = "1" if win else ".45"
+    return f"""<div style="display:flex;align-items:center;justify-content:space-between;opacity:{op}">
+<div style="display:flex;align-items:center;gap:24px">
+ <div style="width:18px;height:120px;background:{color}"></div>
+ <div style="font-size:92px;font-weight:900;letter-spacing:2px">{name}</div></div>
+<div class="anton" style="font-size:210px;line-height:1">{score}</div></div>"""
+
+
+def cover(r, art=None):
+    a, h = short(r, "away"), short(r, "home")
+    aw = r["away_score"] > r["home_score"]
+    head, sub = narrative.cover_headline(r)
+    bg = art_bg(art) if art else team_bg(a[1], h[1])
+    rows = ""
+    for side, st in (("away", a), ("home", h)):
+        cells = "".join(f"<td>{p[side + '_pts']}</td>" for p in r["periods"])
+        rows += f"<tr><td style='text-align:left;color:{st[2]};font-weight:900'>{st[0]}</td>{cells}<td class='anton' style='font-size:40px'>{r[side + '_score']}</td></tr>"
+    heads = "".join(f"<td>{p['label']}</td>" for p in r["periods"])
+    return f"""<div class="slide">{bg}
+<div class="ghost" style="font-size:420px;top:150px;left:-30px">FINAL</div>
+{header(r, 'Final', cover=True)}
+<div style="position:absolute;left:64px;right:64px;top:170px">
+ <div style="font-size:{fit(head, 104)}px;font-weight:900;line-height:1.15;white-space:nowrap;text-shadow:0 4px 24px rgba(0,0,0,.5)">{head}</div>
+ <div style="font-size:{fit(sub, 36)}px;white-space:nowrap;margin-top:18px;color:rgba(255,255,255,.85)">{sub}</div></div>
+<div style="position:absolute;left:64px;right:64px;top:560px;display:flex;flex-direction:column;gap:8px">
+{score_row(a[0], r['away_score'], a[1], aw)}
+{score_row(h[0], r['home_score'], h[1], not aw)}
+</div>
+<table style="position:absolute;left:64px;right:64px;bottom:130px;width:952px;font-size:32px;text-align:center;border-collapse:collapse">
+<tr style="color:rgba(255,255,255,.55);font-family:Chakra;font-size:24px"><td></td>{heads}<td>T</td></tr>{rows}</table>
+{footer(r, cover=True)}</div>"""
+
+
+def quarter(r, i):
+    p = r["periods"][i]
+    a, h = short(r, "away"), short(r, "home")
+    ap, hp = p["away_pts"], p["home_pts"]
+    head, sub, accent = narrative.period_headline(r, i)
+    col, light = short(r, accent)[1], short(r, accent)[2]
+    tops = [(short(r, s), t) for s in ("away", "home") for t in p["top_scorers"][s][:1]]
+    star = max(tops, key=lambda x: x[1]["pts"]) if tops else None
+    star_html = ""
+    if star:
+        st, t = star
+        star_html = f"""<div>
+<div style="font-size:32px;font-weight:700;color:{st[2]};border-top:2px solid rgba(255,255,255,.2);padding-top:22px;margin-bottom:14px">本節得分王</div>
+<div style="display:flex;align-items:flex-end;gap:32px">
+<div style="display:flex;align-items:baseline;color:{st[2]}"><span class="anton" style="font-size:170px;line-height:.85">{t['pts']}</span><span style="font-size:56px;font-weight:900;margin-left:8px">分</span></div>
+<div style="padding-bottom:10px"><div style="font-size:72px;font-weight:900;line-height:1.1">{t['name']}</div>
+<div style="font-size:28px;color:rgba(255,255,255,.6);margin-top:4px">{st[0]} · 背號 {t['number']}</div></div></div></div>"""
+    lab = "font-size:34px;font-weight:700;color:rgba(255,255,255,.6);margin-bottom:14px"
+    total_html = "" if i == 0 else f"""<div style="border-left:2px solid rgba(255,255,255,.25);padding-left:40px">
+    <div style="{lab}">{period_total_label(r, i)}</div>
+    <div class="anton" style="font-size:150px;line-height:.9;color:rgba(255,255,255,.92)">{p['away_total']}<span style="opacity:.3"> : </span>{p['home_total']}</div></div>"""
+    return f"""<div class="slide">
+<div class="bg" style="background:{split_glow(r, i)}"></div>
+<div class="streaks"></div><div class="grain"></div>
+<div class="ghost" style="font-size:760px;top:40px;right:-40px">{p['label']}</div>
+{header(r, p['label'])}
+<div style="position:absolute;left:64px;right:64px;top:170px;bottom:110px;display:flex;flex-direction:column">
+ <div>
+  <div style="font-size:{fit(head, 100)}px;font-weight:900;line-height:1.12;white-space:nowrap">{head}</div>
+  <div style="font-size:{fit(sub, 40)}px;white-space:nowrap;margin-top:20px;color:{light};font-weight:700">{sub}</div></div>
+ <div style="flex:1;display:flex;align-items:center">
+  <div style="display:flex;gap:48px;align-items:flex-start">
+   <div><div style="{lab}">{narrative.zh_period(p['label'])}比分</div>
+    <div class="anton" style="font-size:150px;line-height:.9"><span style="color:{a[2]}">{ap}</span><span style="opacity:.3"> : </span><span style="color:{h[2]}">{hp}</span></div>
+    <div style="font-size:30px;margin-top:10px"><span style="color:{a[2]}">{a[0]}</span>　<span style="color:{h[2]}">{h[0]}</span></div></div>
+   {total_html}
+  </div></div>
+ {star_html}
+</div>
+{footer(r)}</div>"""
+
+
+def split_glow(r, i):
+    c1, c2 = leader_colors(r, i)
+    if c1 == c2:
+        return f"radial-gradient(circle at 80% 15%,{c1} 0,transparent 62%),#0a0a0d"
+    # tied: one glow per team, left and right
+    return (f"radial-gradient(circle at 10% 12%,{c1} 0,transparent 52%),"
+            f"radial-gradient(circle at 90% 12%,{c2} 0,transparent 52%),#0a0a0d")
+
+
+def leader_side(r, i):
+    """Side leading on total score after period i, or None if tied."""
+    p = r["periods"][i]
+    d = p["away_total"] - p["home_total"]
+    return "away" if d > 0 else "home" if d < 0 else None
+
+
+def leader_colors(r, i):
+    """(colour, colour): same twice for a leader, both teams' colours when tied (away, home)."""
+    s = leader_side(r, i)
+    if s:
+        return short(r, s)[1], short(r, s)[1]
+    return short(r, "away")[1], short(r, "home")[1]
+
+
+def period_total_label(r, i):
+    p = r["periods"][i]
+    if i == len(r["periods"]) - 1:
+        return "終場比分"
+    return "半場總比分" if p["label"] == "Q2" else narrative.zh_period(p["label"]) + "結束總比分"
+
+
+LAYOUTS = ["split", "paper", "poster"]
+
+
+def pick_layout(r):
+    """Rotate layouts so consecutive posts look different but each game is stable on re-render."""
+    return LAYOUTS[r["game_id"] % len(LAYOUTS)]
+
+
+def render(result_path, out_dir, art=None, layout="auto"):
+    r = json.loads(pathlib.Path(result_path).read_text(encoding="utf-8"))
+    # headline plan: avoid phrasings used in the last ~10 posts
+    hist_path = HERE / "headline_history.json"
+    hist = json.loads(hist_path.read_text(encoding="utf-8")) if hist_path.exists() else []
+    hist = [h for h in hist if h["game_id"] != r["game_id"]]  # re-rendering a game ignores its own entry
+    recent = [ph for h in hist[-10:] for ph in h["phrases"]]
+    plan = narrative.plan(r, recent)
+    hist.append({"game_id": r["game_id"], "phrases": plan["phrases"]})
+    hist_path.write_text(json.dumps(hist[-50:], ensure_ascii=False, indent=1), encoding="utf-8")
+    layout = pick_layout(r) if layout == "auto" else layout
+    if layout == "split":
+        slides = [cover(r, art)] + [quarter(r, i) for i in range(len(r["periods"]))]
+    else:
+        import themes
+        c, q = themes.THEMES[layout]
+        slides = [c(r)] + [q(r, i) for i in range(len(r["periods"]))]
+    os.makedirs(out_dir, exist_ok=True)
+    paths = []
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(executable_path=os.environ.get("CHROME_PATH", "/usr/bin/google-chrome"), args=["--no-sandbox"])
+        pg = b.new_page(viewport={"width": 1080, "height": 1350})
+        for n, body in enumerate(slides, 1):
+            pg.set_content(f"<html><head><meta charset=utf-8><style>{CSS}</style></head><body>{body}</body></html>")
+            pg.wait_for_timeout(150)
+            path = os.path.join(out_dir, f"{r['game_id']}_{layout}_{n:02d}.png")
+            pg.screenshot(path=path)
+            paths.append(path)
+        b.close()
+    return paths
+
+
+if __name__ == "__main__":
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("result"); ap.add_argument("out_dir")
+    ap.add_argument("--layout", default="auto", choices=["auto"] + LAYOUTS)
+    ap.add_argument("--art")
+    a = ap.parse_args()
+    print("\n".join(render(a.result, a.out_dir, a.art, a.layout)))

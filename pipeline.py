@@ -1,0 +1,110 @@
+"""
+Cloud entry point (run by GitHub Actions; works locally too).
+
+  python pipeline.py results   # every ~30 min on game nights: new final games -> result carousels
+  python pipeline.py stories   # Mon + Thu mornings: upcoming-game stories, calendar files, checklist
+
+Outputs are committed back to the repo:
+  outputs/results/<date>_<game_id>/   carousel PNGs + data.json
+  outputs/stories/<batch date>/       story PNGs + checklist.html (open it for the Business Suite session)
+  docs/                               GitHub Pages site: calendar files (.ics), team feeds, bio page
+  state/                              what has been posted, headline history, layout rotation
+"""
+import datetime as dt
+import json
+import os
+import pathlib
+import shutil
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT / "tpbl"))
+sys.path.insert(0, str(ROOT / "render"))
+
+import tpbl_scraper as tpbl  # noqa: E402
+
+STATE = ROOT / "state"
+OUT = ROOT / "outputs"
+SITE_URL = os.environ.get("SITE_URL", "https://antonio-1110.github.io/tw-sports-feed")
+
+
+def load(name, default):
+    p = STATE / name
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else default
+
+
+def save(name, obj):
+    STATE.mkdir(exist_ok=True)
+    (STATE / name).write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
+def run_results(lookback_days=2):
+    import render  # noqa: E402  (imports playwright)
+    posted = load("posted_results.json", [])
+    rotation = load("layout_rotation.json", {"n": 0})
+    games = tpbl.season_games()
+    today = dt.datetime.now(tpbl.TZ).date()
+    new = []
+    for g in games:
+        d = dt.date.fromisoformat(g["game_date"])
+        if g["status"] != "COMPLETED" or g["id"] in posted or (today - d).days > lookback_days:
+            continue
+        try:
+            r = tpbl.fetch_result(g["id"])
+        except tpbl.FetchError as e:
+            print("skip", g["id"], e)
+            continue
+        if not r["is_final"]:
+            # box score not complete yet (the site updates late) -> try again next run
+            print("not final yet", g["id"], [k for k, v in r["checks"].items() if not v])
+            continue
+        folder = OUT / "results" / f"{g['game_date']}_{g['id']}"
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "data.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
+        layout = render.LAYOUTS[rotation["n"] % len(render.LAYOUTS)]
+        os.chdir(ROOT / "render")  # headline history lives next to the renderer
+        paths = render.render(str(folder / "data.json"), str(folder), layout=layout)
+        os.chdir(ROOT)
+        rotation["n"] += 1
+        posted.append(g["id"])
+        new.append((g["id"], layout, len(paths)))
+    save("posted_results.json", posted)
+    save("layout_rotation.json", rotation)
+    hist = ROOT / "render" / "headline_history.json"
+    if hist.exists():
+        shutil.copy(hist, STATE / "headline_history.json")
+    print("new result posts:", new or "none")
+
+
+def run_stories(days=8):
+    import preview  # noqa: E402
+    now = dt.datetime.now(tpbl.TZ).replace(tzinfo=None)
+    items = tpbl.preview_items(days)
+    batch = OUT / "stories" / now.strftime("%Y-%m-%d")
+    batch.mkdir(parents=True, exist_ok=True)
+    (batch / "upcoming.json").write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
+    plan = preview.build(str(batch / "upcoming.json"), str(batch), SITE_URL, data_time=now)
+    # publish calendar files + bio page to GitHub Pages (docs/)
+    site = ROOT / "docs"
+    import calendar_links as cal  # noqa: E402
+    # season subscription feeds (docs/teams/*.ics, docs/league.ics) cover every remaining game
+    cal.write_outputs(tpbl.upcoming(days=300), str(site), SITE_URL)
+    for sub in ("games", "teams"):
+        (site / sub).mkdir(parents=True, exist_ok=True)
+        for f in (batch / "site" / sub).glob("*.ics"):
+            shutil.copy(f, site / sub / f.name)   # keep older game files so links never break
+    for f in ("index.html",):
+        if (batch / "site" / f).exists():
+            shutil.copy(batch / "site" / f, site / f)
+    (site / ".nojekyll").touch()
+    shutil.rmtree(batch / "site", ignore_errors=True)
+    for g, post, note in plan:
+        print(g["game_id"], g["date"], g["time"], note or f"post {post:%m/%d %H:%M}")
+
+
+if __name__ == "__main__":
+    # restore headline history so phrasing variety carries across runs
+    if (STATE / "headline_history.json").exists():
+        shutil.copy(STATE / "headline_history.json", ROOT / "render" / "headline_history.json")
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "results"
+    {"results": run_results, "stories": run_stories}[cmd]()
