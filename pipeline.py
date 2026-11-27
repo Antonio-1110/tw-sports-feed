@@ -40,6 +40,7 @@ def save(name, obj):
 
 def run_results(lookback_days=2):
     import render  # noqa: E402  (imports playwright)
+    run_history()  # keep the history database current before writing headlines
     posted = load("posted_results.json", [])
     rotation = load("layout_rotation.json", {"n": 0})
     games = tpbl.season_games()
@@ -76,6 +77,27 @@ def run_results(lookback_days=2):
     print("new result posts:", new or "none")
 
 
+def run_history(full=False):
+    import history, pbp  # noqa: E401,E402
+    db = history.connect()
+    n = history.sync(db, full=full)
+    tot = db.execute("SELECT COUNT(*) FROM games").fetchone()[0]
+    fl = db.execute("SELECT COUNT(*) FROM game_flow WHERE json IS NOT NULL").fetchone()[0]
+    print(f"history: +{n} games, {tot} total, {fl} with play-by-play")
+    for r in db.execute("SELECT season_id, phase, COUNT(*) c FROM games GROUP BY 1,2 ORDER BY 1,2"):
+        print("  ", dict(r))
+    # self-check against numbers computed independently in the browser for game 27561
+    ref = {"final": [110, 107], "lead_changes": 11, "ties": 9, "largest_lead": {"home": 13, "away": 7},
+           "best_run": {"side": "home", "pts": 9}}
+    got = history.game_flow(db, 27561)
+    if got:
+        ok = (list(got["final"]) == ref["final"] and got["lead_changes"] == ref["lead_changes"] and got["ties"] == ref["ties"]
+              and got["largest_lead"] == ref["largest_lead"] and got["best_run"]["side"] == "home" and got["best_run"]["pts"] == 9)
+        print("pbp self-check 27561:", "OK" if ok else f"MISMATCH {got}")
+    print("records:", history.league_records(db, "9999"))
+    return db
+
+
 def run_stories(days=8):
     import preview  # noqa: E402
     now = dt.datetime.now(tpbl.TZ).replace(tzinfo=None)
@@ -107,4 +129,5 @@ if __name__ == "__main__":
     if (STATE / "headline_history.json").exists():
         shutil.copy(STATE / "headline_history.json", ROOT / "render" / "headline_history.json")
     cmd = sys.argv[1] if len(sys.argv) > 1 else "results"
-    {"results": run_results, "stories": run_stories}[cmd]()
+    {"results": run_results, "stories": run_stories,
+     "history": lambda: run_history(full=True)}[cmd]()
