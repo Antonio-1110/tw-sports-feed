@@ -80,6 +80,9 @@ def stat_insights(r, i, side):
         return []
     xn, yn = short(r, side), short(r, other(side))
     out = []
+    run = (r.get("quarter_runs") or {}).get(str(i + 1))
+    if run and run[0] == side:
+        out.append(("run", f"{xn}打出一波 {run[1]}–0 攻勢", run[1] * 3, f"{xn}{zh_num(run[1]) if run[1] <= 20 else run[1]}比零猛攻"))
     fm, fa = _ma(X.get("field_goals"))
     if fa >= 10 and fm / fa >= 0.55:
         out.append(("fg_hot", f"{xn}投籃 {fm}/{fa}，命中率 {round(100 * fm / fa)}%", 100 * fm / fa - 50, f"{xn}手感發燙"))
@@ -277,6 +280,9 @@ def cover_candidates(r):
     max_lead = max((p[f"{g_win}_total"] - p[f"{g_lose}_total"]) for p in periods)
     road = "客場" if g_win == "away" else "主場"
     c = []
+    big = [a for a in r.get("angles", []) if a["score"] >= 9]
+    if big:
+        c.append(("c_hist_" + big[0]["kind"], big[0]["head"]))
     n_ot = len(periods) - 4
     if n_ot > 0:
         ot = "延長賽" if n_ot == 1 else ("雙延長" if n_ot == 2 else f"{zh_num(n_ot)}度延長")
@@ -294,8 +300,28 @@ def cover_candidates(r):
     return c
 
 
-def cover_sub(r):
-    """Game context first (what the score alone doesn't say), then streaks and records."""
+STREAK_KINDS = ("streak_end", "streak_extend", "streak_snap", "losing_streak")
+
+
+def cover_sub(r, headline=""):
+    """Game context first (what the score alone doesn't say), then streaks and records.
+    With the history database: facts from angles.game_angles (records, TPBL career highs,
+    streaks, real comeback margin from play-by-play)."""
+    angles = [a for a in r.get("angles", []) if a["head"] != headline]
+    if angles:
+        sub, kinds = [], set()
+        for a in angles:
+            k = a["kind"].split("_")[0]
+            if k in kinds or (a["kind"] == "losing_streak" and any(x in kinds for x in ("streak",))):
+                continue
+            if len("　".join(sub + [a["sub"]])) > 30:
+                continue
+            sub.append(a["sub"]); kinds.add(k)
+            if len(sub) == 2:
+                break
+        r["_cover_kinds"] = {a["kind"] for a in angles if a["sub"] in sub}
+        if sub:
+            return "　".join(sub)
     g_win = "away" if r["away_score"] > r["home_score"] else "home"
     g_lose = other(g_win)
     W, L = short(r, g_win), short(r, g_lose)
@@ -335,7 +361,7 @@ FAMILIES = {"dominate": ("open_strong", "extend", "final_cruise"),
 
 THEME = {"steals": "steal", "stl": "steal", "three_hot": "three", "threes": "three", "fg_hot": "shoot",
          "eff": "shoot", "opp_cold": "shoot", "paint": "inside", "blk": "inside", "reb": "glass", "second": "glass",
-         "multi10": "spread", "spread": "spread"}
+         "multi10": "spread", "spread": "spread", "run": "run"}
 
 
 def _idea_family(tid):
@@ -366,6 +392,8 @@ def plan(r, recent=()):
 
     cov, ph = choose(cover_candidates(r))
     used_phrase.add(ph); used_tid.add(cov[0])
+    cover_sub_text = cover_sub(r, cov[1])
+    cover_has_streak = cov[0].startswith("c_hist_streak") or bool(set(STREAK_KINDS) & r.get("_cover_kinds", set()))
     for p in r["periods"]:
         for s in ("away", "home"):
             for t in p["top_scorers"][s]:
@@ -402,7 +430,7 @@ def plan(r, recent=()):
         pool += [(k, t, sc, who, "player") for k, t, sc, who, _, _ in player_insights(r, i, accent)]
         pool.sort(key=lambda x: -x[2])
         head_names = {nm for nm in star_names if nm in head}
-        st_last = streak_text(r, accent) if i == n - 1 else ""
+        st_last = streak_text(r, accent) if i == n - 1 and not cover_has_streak else ""
         limit = 1 if (st_last and parts) else 2
         for k, t, sc, who, cat in pool:
             if len(parts) >= limit:
@@ -429,7 +457,7 @@ def plan(r, recent=()):
             q = next((x for x in QUIET if x not in used_kind), QUIET[0])
             parts.append(q); used_kind.add(q)
         periods.append((head, "，".join(parts), accent))
-    r["_plan"] = {"cover": (cov[1], cover_sub(r)), "periods": periods, "phrases": sorted(used_phrase)}
+    r["_plan"] = {"cover": (cov[1], cover_sub_text), "periods": periods, "phrases": sorted(used_phrase)}
     return r["_plan"]
 
 

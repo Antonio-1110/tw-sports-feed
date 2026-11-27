@@ -34,7 +34,8 @@ def analyze(broadcasts: dict) -> dict | None:
         return None
     home_id = scoring[0]["current_points"]["home_team"]["id"]
     h = a = 0
-    lead = 0                      # sign of the margin after the previous basket (home positive)
+    last_leader = 0               # who led most recently (+1 home / -1 away), ties don't reset it
+    prev_d = 0
     lead_changes = ties = 0
     largest = {"home": 0, "away": 0}
     largest_at = {"home": None, "away": None}
@@ -54,12 +55,15 @@ def analyze(broadcasts: dict) -> dict | None:
         timeline.append((q, t, h, a))
         d = h - a
         nl = (d > 0) - (d < 0)
-        if nl != 0 and lead != 0 and nl != lead:
-            lead_changes += 1
-            last_change = {"quarter": q, "ms_left": t, "side": side, "score": (h, a)}
-        if d == 0 and lead != 0:
+        if nl != 0:
+            # a lead change = the lead passes to the other team, directly or through a tie
+            if last_leader != 0 and nl != last_leader:
+                lead_changes += 1
+                last_change = {"quarter": q, "ms_left": t, "side": side, "score": (h, a)}
+            last_leader = nl
+        if d == 0 and prev_d != 0:
             ties += 1
-        lead = nl
+        prev_d = d
         if d > largest["home"]:
             largest["home"], largest_at["home"] = d, (q, t)
         if -d > largest["away"]:

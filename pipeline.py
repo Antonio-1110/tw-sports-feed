@@ -59,6 +59,7 @@ def run_results(lookback_days=2):
             # box score not complete yet (the site updates late) -> try again next run
             print("not final yet", g["id"], [k for k, v in r["checks"].items() if not v])
             continue
+        add_history(r, g["id"])
         folder = OUT / "results" / f"{g['game_date']}_{g['id']}"
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "data.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -77,8 +78,21 @@ def run_results(lookback_days=2):
     print("new result posts:", new or "none")
 
 
+def add_history(r, game_id):
+    """Attach history/play-by-play facts (records, TPBL career highs, streaks, runs) to a result."""
+    import history, angles  # noqa: E401,E402
+    db = history.connect()
+    if not db.execute("SELECT 1 FROM games WHERE game_id=?", (game_id,)).fetchone():
+        history.sync(db)   # finished after this run's first sync
+    r["angles"] = angles.game_angles(db, game_id)
+    r["quarter_runs"] = angles.quarter_runs(history.game_flow(db, game_id))
+    print("angles", game_id, [a["head"] for a in r["angles"]][:4])
+
+
 def run_history(full=False):
     import history, pbp  # noqa: E401,E402
+    if full and history.DB_PATH.exists():
+        history.DB_PATH.unlink()   # full rebuild from scratch
     db = history.connect()
     n = history.sync(db, full=full)
     tot = db.execute("SELECT COUNT(*) FROM games").fetchone()[0]
@@ -87,7 +101,7 @@ def run_history(full=False):
     for r in db.execute("SELECT season_id, phase, COUNT(*) c FROM games GROUP BY 1,2 ORDER BY 1,2"):
         print("  ", dict(r))
     # self-check against numbers computed independently in the browser for game 27561
-    ref = {"final": [110, 107], "lead_changes": 11, "ties": 9, "largest_lead": {"home": 13, "away": 7},
+    ref = {"final": [110, 107], "lead_changes": 14, "ties": 9, "largest_lead": {"home": 13, "away": 7},
            "best_run": {"side": "home", "pts": 9}}
     got = history.game_flow(db, 27561)
     if got:
