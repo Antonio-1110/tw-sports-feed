@@ -1,0 +1,13 @@
+plg_game722 https://pleagueofficial.com/game/722
+plg_gamejs https://pleagueofficial.com/js/game.js?1794935541
+plg_box722 https://pleagueofficial.com/api/boxscore.preciser.php?id=722
+plg_schedule_full https://pleagueofficial.com/schedule-regular-season
+plg_stats https://pleagueofficial.com/stat-player
+tpvl_matches https://tpvl.tw/matches
+tpvl_match21 https://tpvl.tw/matches/2026-27-g21
+tpvl_standings https://tpvl.tw/standings
+tpvl_stats https://tpvl.tw/stats
+cpbl_root https://www.cpbl.com.tw/
+cpbl_nowww https://cpbl.com.tw/
+cpbl_en https://en.cpbl.com.tw/
+tvl_schedule https://www.ctvba.org.tw/schedule

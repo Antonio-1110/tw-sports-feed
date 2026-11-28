@@ -56,7 +56,7 @@ jobs:
           CHROME_PATH: /usr/bin/google-chrome
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
         run: |
-          if [ "${{ steps.job.outputs.name }}" = "probe" ]; then python probe/probe.py; else python pipeline.py ${{ steps.job.outputs.name }}; fi
+          if [ "${{ steps.job.outputs.name }}" = "probe" ]; then python probe/fetch.py; else python pipeline.py ${{ steps.job.outputs.name }}; fi
 
       - name: Commit outputs
         run: |
