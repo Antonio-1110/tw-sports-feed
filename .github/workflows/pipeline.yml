@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       job:
-        description: "results, stories, history or probe"
+        description: "results, stories, history, leagues or probe"
         default: "results"
 
 concurrency:
@@ -36,7 +36,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-cjk-extra > /dev/null
-          pip install -q requests playwright
+          pip install -q requests playwright beautifulsoup4
           cd render && npm install --silent
 
       - name: Pick job

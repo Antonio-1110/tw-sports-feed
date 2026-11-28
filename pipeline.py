@@ -138,10 +138,48 @@ def run_stories(days=8):
         print(g["game_id"], g["date"], g["time"], note or f"post {post:%m/%d %H:%M}")
 
 
+def run_leagues():
+    """Pull schedules and the latest finished games for the other Taiwan leagues (PLG, TPVL)."""
+    sys.path.insert(0, str(ROOT / "sources"))
+    import plg, tpvl  # noqa: E401,E402
+    out = ROOT / "data" / "leagues"
+    out.mkdir(parents=True, exist_ok=True)
+    report = {}
+    try:
+        games = plg.schedule()
+        (out / "plg_schedule.json").write_text(json.dumps(games, ensure_ascii=False, indent=1), encoding="utf-8")
+        done = [g for g in games if g["status"] == "COMPLETED"]
+        report["plg"] = {"games": len(games), "completed": len(done)}
+        for g in done[-2:]:
+            r = plg.result(g["id"])
+            r["schedule"] = g
+            r["pbp_rows"] = plg.pbp(g["id"])
+            (out / f"plg_game_{g['id']}.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
+            report["plg"][g["id"]] = {"final": r["is_final"], "checks": r["checks"], "pbp_rows": len(r["pbp_rows"]),
+                                      "score": f"{g['away']} {r['away_score']}-{r['home_score']} {g['home']}"}
+    except Exception as e:  # noqa: BLE001
+        report["plg_error"] = repr(e)[:300]
+    try:
+        ms = tpvl.schedule()
+        (out / "tpvl_schedule.json").write_text(json.dumps(ms, ensure_ascii=False, indent=1), encoding="utf-8")
+        fin = [m for m in ms if m["status"] == "final"]
+        report["tpvl"] = {"matches": len(ms), "final": len(fin)}
+        for m in fin[-2:]:
+            r = tpvl.match(m["slug"])
+            r["schedule"] = m
+            (out / f"tpvl_{m['slug']}.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
+            report["tpvl"][m["slug"]] = {"sets": r["sets"], "final": r["is_final"],
+                                         "players": {k: len(v) for k, v in r["players"].items()}}
+    except Exception as e:  # noqa: BLE001
+        report["tpvl_error"] = repr(e)[:300]
+    (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps(report, ensure_ascii=False, indent=1))
+
+
 if __name__ == "__main__":
     # restore headline history so phrasing variety carries across runs
     if (STATE / "headline_history.json").exists():
         shutil.copy(STATE / "headline_history.json", ROOT / "render" / "headline_history.json")
     cmd = sys.argv[1] if len(sys.argv) > 1 else "results"
     {"results": run_results, "stories": run_stories,
-     "history": lambda: run_history(full=True)}[cmd]()
+     "history": lambda: run_history(full=True), "leagues": run_leagues}[cmd]()
