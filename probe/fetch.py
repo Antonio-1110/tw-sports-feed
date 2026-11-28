@@ -17,7 +17,7 @@ for line in (D / "targets.txt").read_text().splitlines():
         else:
             r = S.get(url, timeout=30)
         ct = r.headers.get("content-type", "")
-        ext = "json" if "json" in ct else "js" if "javascript" in ct else "html"
+        ext = "json" if "json" in ct else "js" if "javascript" in ct else "png" if "image" in ct else "html"
         (OUT / f"{name}.{ext}").write_bytes(r.content[:5_000_000])
         log[name] = {"url": url, "status": r.status_code, "ct": ct, "bytes": len(r.content)}
     except Exception as e:

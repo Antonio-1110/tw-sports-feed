@@ -1,8 +1,4 @@
-plg_box723 https://pleagueofficial.com/api/boxscore.preciser.php?id=723&away_tab=total&home_tab=total
-plg_box723_q1 https://pleagueofficial.com/api/boxscore.preciser.php?id=723&away_tab=q1&home_tab=q1
-plg_game723 https://pleagueofficial.com/game/723
-tpvl_match18 https://tpvl.tw/matches/2026-27-g18
-cpbl_root https://www.cpbl.com.tw/
-cpbl_schedule https://www.cpbl.com.tw/schedule
-cpbl_box https://www.cpbl.com.tw/box
-cpbl_standings https://www.cpbl.com.tw/standings/season
+plglogo_1 https://d36fypkbmmogz6.cloudfront.net/upload/p_team/logo_1_1730454157.png
+plglogo_2 https://d36fypkbmmogz6.cloudfront.net/upload/p_team/logo_2_1730454167.png
+plglogo_7 https://d36fypkbmmogz6.cloudfront.net/upload/p_team/logo_7_1760078282.png
+plglogo_8 https://d36fypkbmmogz6.cloudfront.net/upload/p_team/logo_8_1760078581.png
