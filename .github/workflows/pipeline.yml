@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       job:
-        description: "results, stories or history"
+        description: "results, stories, history or probe"
         default: "results"
 
 concurrency:
@@ -55,13 +55,14 @@ jobs:
           TZ: Asia/Taipei
           CHROME_PATH: /usr/bin/google-chrome
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
-        run: python pipeline.py ${{ steps.job.outputs.name }}
+        run: |
+          if [ "${{ steps.job.outputs.name }}" = "probe" ]; then python probe/probe.py; else python pipeline.py ${{ steps.job.outputs.name }}; fi
 
       - name: Commit outputs
         run: |
           git config user.name "pipeline-bot"
           git config user.email "pipeline-bot@users.noreply.github.com"
-          for d in outputs docs state data; do [ -e "$d" ] && git add -A "$d"; done
+          for d in outputs docs state data probe/out; do [ -e "$d" ] && git add -A "$d"; done
           if git diff --cached --quiet; then echo "nothing new"; else
             git commit -q -m "pipeline: ${{ steps.job.outputs.name }} $(date +%F_%H%M)"
             git pull -q --rebase && git push -q
