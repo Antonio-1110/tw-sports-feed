@@ -1,0 +1,80 @@
+{
+ "plg_game722": {
+  "url": "https://pleagueofficial.com/game/722",
+  "status": 200,
+  "ct": "text/html; charset=utf-8",
+  "bytes": 710247
+ },
+ "plg_gamejs": {
+  "url": "https://pleagueofficial.com/js/game.js?1794935541",
+  "status": 200,
+  "ct": "application/javascript",
+  "bytes": 38680
+ },
+ "plg_box722": {
+  "url": "https://pleagueofficial.com/api/boxscore.preciser.php?id=722",
+  "status": 200,
+  "ct": "text/html; charset=utf-8",
+  "bytes": 769
+ },
+ "plg_schedule_full": {
+  "url": "https://pleagueofficial.com/schedule-regular-season",
+  "status": 200,
+  "ct": "text/html; charset=utf-8",
+  "bytes": 880460
+ },
+ "plg_stats": {
+  "url": "https://pleagueofficial.com/stat-player",
+  "status": 200,
+  "ct": "text/html; charset=utf-8",
+  "bytes": 823977
+ },
+ "tpvl_matches": {
+  "url": "https://tpvl.tw/matches",
+  "status": 200,
+  "ct": "text/html; charset=utf-8",
+  "bytes": 646156
+ },
+ "tpvl_match21": {
+  "url": "https://tpvl.tw/matches/2026-27-g21",
+  "status": 200,
+  "ct": "text/html; charset=utf-8",
+  "bytes": 596112
+ },
+ "tpvl_standings": {
+  "url": "https://tpvl.tw/standings",
+  "status": 200,
+  "ct": "text/html; charset=utf-8",
+  "bytes": 483452
+ },
+ "tpvl_stats": {
+  "url": "https://tpvl.tw/stats",
+  "status": 200,
+  "ct": "text/html; charset=utf-8",
+  "bytes": 633293
+ },
+ "cpbl_root": {
+  "url": "https://www.cpbl.com.tw/",
+  "status": 200,
+  "ct": "text/html; charset=utf-8",
+  "bytes": 174937
+ },
+ "cpbl_nowww": {
+  "url": "https://cpbl.com.tw/",
+  "status": 200,
+  "ct": "text/html; charset=utf-8",
+  "bytes": 174937
+ },
+ "cpbl_en": {
+  "url": "https://en.cpbl.com.tw/",
+  "status": 404,
+  "ct": "text/plain",
+  "bytes": 10
+ },
+ "tvl_schedule": {
+  "url": "https://www.ctvba.org.tw/schedule",
+  "status": 404,
+  "ct": "text/html; charset=UTF-8",
+  "bytes": 1130
+ }
+}
