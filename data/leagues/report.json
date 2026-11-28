@@ -1,0 +1,81 @@
+{
+ "plg": {
+  "games": 60,
+  "completed": 8,
+  "729": {
+   "final": true,
+   "checks": {
+    "periods_sum": true,
+    "box_sum": true
+   },
+   "pbp_rows": 585,
+   "score": "領航猿 94-97 獵鷹"
+  },
+  "730": {
+   "final": true,
+   "checks": {
+    "periods_sum": true,
+    "box_sum": true
+   },
+   "pbp_rows": 767,
+   "score": "方舟 109-106 領航猿"
+  }
+ },
+ "tpvl": {
+  "matches": 38,
+  "final": 18,
+  "2026-27-g19": {
+   "sets": [
+    {
+     "set": 1,
+     "home": 25,
+     "away": 17
+    },
+    {
+     "set": 2,
+     "home": 25,
+     "away": 20
+    },
+    {
+     "set": 3,
+     "home": 25,
+     "away": 15
+    }
+   ],
+   "final": true,
+   "players": {
+    "home": 11,
+    "away": 12
+   }
+  },
+  "2026-27-g20": {
+   "sets": [
+    {
+     "set": 1,
+     "home": 23,
+     "away": 25
+    },
+    {
+     "set": 2,
+     "home": 25,
+     "away": 18
+    },
+    {
+     "set": 3,
+     "home": 25,
+     "away": 19
+    },
+    {
+     "set": 4,
+     "home": 28,
+     "away": 26
+    }
+   ],
+   "final": true,
+   "players": {
+    "home": 11,
+    "away": 14
+   }
+  }
+ }
+}

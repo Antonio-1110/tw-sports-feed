@@ -1,0 +1,11120 @@
+{
+ "league": "plg",
+ "game_id": 730,
+ "status": "complete",
+ "home_score": 106,
+ "away_score": 109,
+ "periods": [
+  {
+   "label": "Q1",
+   "home_pts": 24,
+   "away_pts": 22,
+   "players": {
+    "home": [
+     {
+      "id": "544",
+      "person_id": "149f7e65-e49c-11f1-971c-c3991427fb9f",
+      "name": "史密斯",
+      "number": "0",
+      "starter": true,
+      "mins": "7:07",
+      "pts": 3,
+      "reb": 1,
+      "oreb": 0,
+      "dreb": 1,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 2,
+      "fg2": [
+       1,
+       3
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       1,
+       2
+      ],
+      "eff": 2,
+      "plus_minus": 2
+     },
+     {
+      "id": "92",
+      "person_id": null,
+      "name": "譚傑龍",
+      "number": "13",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "58",
+      "person_id": "2699d12d-3d8d-11ed-a311-994d25ccb590",
+      "name": "關達祐",
+      "number": "6",
+      "starter": true,
+      "mins": "5:43",
+      "pts": 5,
+      "reb": 1,
+      "oreb": 0,
+      "dreb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 1,
+      "pf": 0,
+      "fg2": [
+       1,
+       3
+      ],
+      "fg3": [
+       1,
+       1
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 3,
+      "plus_minus": 0
+     },
+     {
+      "id": "376",
+      "person_id": null,
+      "name": "劉承彥",
+      "number": "78",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "293",
+      "person_id": "80242d25-4554-11ed-9186-1f49181d2d53",
+      "name": "丁恩迪",
+      "number": "1",
+      "starter": false,
+      "mins": "6:50",
+      "pts": 0,
+      "reb": 3,
+      "oreb": 0,
+      "dreb": 3,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       2
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 1,
+      "plus_minus": 2
+     },
+     {
+      "id": "294",
+      "person_id": "802689c8-4554-11ed-b9bc-1f49181d2d53",
+      "name": "林洺威",
+      "number": "10",
+      "starter": true,
+      "mins": "5:43",
+      "pts": 0,
+      "reb": 1,
+      "oreb": 0,
+      "dreb": 1,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "tov": 1,
+      "pf": 1,
+      "fg2": [
+       0,
+       1
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       2
+      ],
+      "eff": -2,
+      "plus_minus": 0
+     },
+     {
+      "id": "252",
+      "person_id": "93e6fd68-9fd8-11ee-8762-d3b17c82d68c",
+      "name": "伯朗",
+      "number": "21",
+      "starter": true,
+      "mins": "10:03",
+      "pts": 3,
+      "reb": 2,
+      "oreb": 1,
+      "dreb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 1,
+      "fg2": [
+       0,
+       2
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       3,
+       4
+      ],
+      "eff": 2,
+      "plus_minus": 0
+     },
+     {
+      "id": "492",
+      "person_id": "a397c221-a070-11f0-bbb9-ed3733b366af",
+      "name": "陳將双",
+      "number": "5",
+      "starter": false,
+      "mins": "6:17",
+      "pts": 5,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       1,
+       1
+      ],
+      "fg3": [
+       1,
+       2
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 5,
+      "plus_minus": 2
+     },
+     {
+      "id": "218",
+      "person_id": "d412e3f5-3d8d-11ed-9be2-c7930d27d079",
+      "name": "李家慷",
+      "number": "12",
+      "starter": false,
+      "mins": "6:17",
+      "pts": 3,
+      "reb": 1,
+      "oreb": 1,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 1,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       1,
+       1
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       1,
+       2
+      ],
+      "eff": 4,
+      "plus_minus": 2
+     },
+     {
+      "id": "64",
+      "person_id": "d4244b2d-3d8d-11ed-9138-c7930d27d079",
+      "name": "林正",
+      "number": "25",
+      "starter": true,
+      "mins": "5:10",
+      "pts": 0,
+      "reb": 2,
+      "oreb": 1,
+      "dreb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       1
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 1,
+      "plus_minus": 0
+     },
+     {
+      "id": "219",
+      "person_id": null,
+      "name": "陳昱瑞",
+      "number": "28",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "494",
+      "person_id": "d594e099-a071-11f0-ba8f-6fd91c468d2f",
+      "name": "米爾納",
+      "number": "2",
+      "starter": false,
+      "mins": "6:50",
+      "pts": 5,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       1,
+       1
+      ],
+      "fg3": [
+       1,
+       2
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 5,
+      "plus_minus": 2
+     }
+    ],
+    "away": [
+     {
+      "id": "497",
+      "person_id": null,
+      "name": "阿拉薩",
+      "number": "7",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "79",
+      "person_id": "26439eef-3d8d-11ed-bd7d-994d25ccb590",
+      "name": "李家瑞",
+      "number": "12",
+      "starter": false,
+      "mins": "0:01",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "493",
+      "person_id": "39fd7867-a0d0-11f0-b6d3-f3705c030191",
+      "name": "葉惟捷",
+      "number": "00",
+      "starter": false,
+      "mins": "6:17",
+      "pts": 3,
+      "reb": 2,
+      "oreb": 0,
+      "dreb": 2,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       1,
+       1
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 5,
+      "plus_minus": -2
+     },
+     {
+      "id": "525",
+      "person_id": null,
+      "name": "王鼎鈞",
+      "number": "6",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "539",
+      "person_id": "63758a26-cb5f-11f1-9a2a-f5e94d9af854",
+      "name": "林秉聖",
+      "number": "0",
+      "starter": true,
+      "mins": "5:43",
+      "pts": 2,
+      "reb": 1,
+      "oreb": 0,
+      "dreb": 1,
+      "ast": 1,
+      "stl": 1,
+      "blk": 0,
+      "tov": 1,
+      "pf": 2,
+      "fg2": [
+       1,
+       3
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 2,
+      "plus_minus": 0
+     },
+     {
+      "id": "524",
+      "person_id": "788ed14d-cb5f-11f1-be47-bf902728b811",
+      "name": "簡家暐",
+      "number": "1",
+      "starter": false,
+      "mins": "8:12",
+      "pts": 3,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 1,
+      "fg2": [
+       0,
+       1
+      ],
+      "fg3": [
+       1,
+       1
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 2,
+      "plus_minus": -5
+     },
+     {
+      "id": "297",
+      "person_id": "802dbc2e-4554-11ed-88ca-1f49181d2d53",
+      "name": "張鎮衙",
+      "number": "27",
+      "starter": true,
+      "mins": "5:43",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 1,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "282",
+      "person_id": "803aafd4-4554-11ed-b663-1f49181d2d53",
+      "name": "張傑瑋",
+      "number": "2",
+      "starter": true,
+      "mins": "3:47",
+      "pts": 2,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 2,
+      "fg2": [
+       1,
+       1
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 2,
+      "plus_minus": 3
+     },
+     {
+      "id": "286",
+      "person_id": null,
+      "name": "林郅為",
+      "number": "15",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "457",
+      "person_id": null,
+      "name": "高偉綸",
+      "number": "13",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "507",
+      "person_id": "aba80679-e7c6-11f0-b929-2bd8b4fa1578",
+      "name": "李漢昇",
+      "number": "4",
+      "starter": false,
+      "mins": "6:17",
+      "pts": 3,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 2,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 1,
+      "fg2": [
+       0,
+       1
+      ],
+      "fg3": [
+       1,
+       2
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 3,
+      "plus_minus": -2
+     },
+     {
+      "id": "527",
+      "person_id": "cbdda666-cb5f-11f1-b9a5-7db8fb4b6686",
+      "name": "莫里斯",
+      "number": "24",
+      "starter": true,
+      "mins": "9:57",
+      "pts": 6,
+      "reb": 2,
+      "oreb": 0,
+      "dreb": 2,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       3,
+       5
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 6,
+      "plus_minus": 2
+     },
+     {
+      "id": "259",
+      "person_id": "d4ac6d50-3d8d-11ed-9d72-c7930d27d079",
+      "name": "洋基維奇",
+      "number": "33",
+      "starter": true,
+      "mins": "9:10",
+      "pts": 1,
+      "reb": 2,
+      "oreb": 0,
+      "dreb": 2,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 2,
+      "pf": 0,
+      "fg2": [
+       0,
+       1
+      ],
+      "fg3": [
+       0,
+       2
+      ],
+      "ft": [
+       1,
+       2
+      ],
+      "eff": -3,
+      "plus_minus": -6
+     },
+     {
+      "id": "528",
+      "person_id": "eb709079-cb5f-11f1-a2da-e76d9cface1f",
+      "name": "湯普森",
+      "number": "32",
+      "starter": false,
+      "mins": "4:53",
+      "pts": 2,
+      "reb": 4,
+      "oreb": 0,
+      "dreb": 4,
+      "ast": 2,
+      "stl": 0,
+      "blk": 0,
+      "tov": 1,
+      "pf": 1,
+      "fg2": [
+       1,
+       1
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 7,
+      "plus_minus": 0
+     }
+    ]
+   },
+   "home_total": 24,
+   "away_total": 22
+  },
+  {
+   "label": "Q2",
+   "home_pts": 21,
+   "away_pts": 25,
+   "players": {
+    "home": [
+     {
+      "id": "544",
+      "person_id": "149f7e65-e49c-11f1-971c-c3991427fb9f",
+      "name": "史密斯",
+      "number": "0",
+      "starter": true,
+      "mins": "8:25",
+      "pts": 6,
+      "reb": 2,
+      "oreb": 0,
+      "dreb": 2,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 3,
+      "pf": 0,
+      "fg2": [
+       2,
+       3
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       2,
+       2
+      ],
+      "eff": 4,
+      "plus_minus": -1
+     },
+     {
+      "id": "92",
+      "person_id": null,
+      "name": "譚傑龍",
+      "number": "13",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "58",
+      "person_id": "2699d12d-3d8d-11ed-a311-994d25ccb590",
+      "name": "關達祐",
+      "number": "6",
+      "starter": true,
+      "mins": "4:51",
+      "pts": 0,
+      "reb": 1,
+      "oreb": 0,
+      "dreb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       1
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": -1
+     },
+     {
+      "id": "376",
+      "person_id": null,
+      "name": "劉承彥",
+      "number": "78",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "293",
+      "person_id": "80242d25-4554-11ed-9186-1f49181d2d53",
+      "name": "丁恩迪",
+      "number": "1",
+      "starter": false,
+      "mins": "4:53",
+      "pts": 3,
+      "reb": 3,
+      "oreb": 3,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       1
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       3,
+       4
+      ],
+      "eff": 4,
+      "plus_minus": -8
+     },
+     {
+      "id": "294",
+      "person_id": null,
+      "name": "林洺威",
+      "number": "10",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "252",
+      "person_id": "93e6fd68-9fd8-11ee-8762-d3b17c82d68c",
+      "name": "伯朗",
+      "number": "21",
+      "starter": true,
+      "mins": "6:10",
+      "pts": 3,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 1,
+      "tov": 0,
+      "pf": 3,
+      "fg2": [
+       0,
+       2
+      ],
+      "fg3": [
+       1,
+       1
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 2,
+      "plus_minus": -1
+     },
+     {
+      "id": "492",
+      "person_id": "a397c221-a070-11f0-bbb9-ed3733b366af",
+      "name": "陳將双",
+      "number": "5",
+      "starter": false,
+      "mins": "7:09",
+      "pts": 2,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 1,
+      "pf": 0,
+      "fg2": [
+       1,
+       1
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 1,
+      "plus_minus": -3
+     },
+     {
+      "id": "218",
+      "person_id": "d412e3f5-3d8d-11ed-9be2-c7930d27d079",
+      "name": "李家慷",
+      "number": "12",
+      "starter": false,
+      "mins": "10:17",
+      "pts": 1,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 1,
+      "blk": 0,
+      "tov": 0,
+      "pf": 2,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       2
+      ],
+      "ft": [
+       1,
+       2
+      ],
+      "eff": -1,
+      "plus_minus": -2
+     },
+     {
+      "id": "64",
+      "person_id": "d4244b2d-3d8d-11ed-9138-c7930d27d079",
+      "name": "林正",
+      "number": "25",
+      "starter": true,
+      "mins": "8:50",
+      "pts": 3,
+      "reb": 1,
+      "oreb": 1,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 1,
+      "blk": 0,
+      "tov": 0,
+      "pf": 2,
+      "fg2": [
+       1,
+       3
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       1,
+       2
+      ],
+      "eff": 2,
+      "plus_minus": 2
+     },
+     {
+      "id": "219",
+      "person_id": null,
+      "name": "陳昱瑞",
+      "number": "28",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "494",
+      "person_id": "d594e099-a071-11f0-ba8f-6fd91c468d2f",
+      "name": "米爾納",
+      "number": "2",
+      "starter": false,
+      "mins": "9:25",
+      "pts": 3,
+      "reb": 3,
+      "oreb": 2,
+      "dreb": 1,
+      "ast": 3,
+      "stl": 1,
+      "blk": 0,
+      "tov": 2,
+      "pf": 0,
+      "fg2": [
+       1,
+       3
+      ],
+      "fg3": [
+       0,
+       1
+      ],
+      "ft": [
+       1,
+       2
+      ],
+      "eff": 4,
+      "plus_minus": -6
+     }
+    ],
+    "away": [
+     {
+      "id": "497",
+      "person_id": null,
+      "name": "阿拉薩",
+      "number": "7",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "79",
+      "person_id": "26439eef-3d8d-11ed-bd7d-994d25ccb590",
+      "name": "李家瑞",
+      "number": "12",
+      "starter": false,
+      "mins": "7:31",
+      "pts": 2,
+      "reb": 1,
+      "oreb": 0,
+      "dreb": 1,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "tov": 1,
+      "pf": 1,
+      "fg2": [
+       0,
+       1
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       2,
+       2
+      ],
+      "eff": 2,
+      "plus_minus": 6
+     },
+     {
+      "id": "493",
+      "person_id": "39fd7867-a0d0-11f0-b6d3-f3705c030191",
+      "name": "葉惟捷",
+      "number": "00",
+      "starter": false,
+      "mins": "8:14",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 1,
+      "fg2": [
+       0,
+       1
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": -1,
+      "plus_minus": 4
+     },
+     {
+      "id": "525",
+      "person_id": "572e3d89-cb5c-11f1-9360-19d8f2bb4b3b",
+      "name": "王鼎鈞",
+      "number": "6",
+      "starter": false,
+      "mins": "3:46",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       1
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": -1,
+      "plus_minus": 0
+     },
+     {
+      "id": "539",
+      "person_id": "63758a26-cb5f-11f1-9a2a-f5e94d9af854",
+      "name": "林秉聖",
+      "number": "0",
+      "starter": true,
+      "mins": "8:50",
+      "pts": 6,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 1,
+      "stl": 2,
+      "blk": 0,
+      "tov": 1,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       2,
+       2
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 8,
+      "plus_minus": -2
+     },
+     {
+      "id": "524",
+      "person_id": null,
+      "name": "簡家暐",
+      "number": "1",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "297",
+      "person_id": null,
+      "name": "張鎮衙",
+      "number": "27",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "282",
+      "person_id": "803aafd4-4554-11ed-b663-1f49181d2d53",
+      "name": "張傑瑋",
+      "number": "2",
+      "starter": true,
+      "mins": "4:29",
+      "pts": 2,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 1,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       1,
+       1
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 3,
+      "plus_minus": -2
+     },
+     {
+      "id": "286",
+      "person_id": null,
+      "name": "林郅為",
+      "number": "15",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "457",
+      "person_id": null,
+      "name": "高偉綸",
+      "number": "13",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "507",
+      "person_id": "aba80679-e7c6-11f0-b929-2bd8b4fa1578",
+      "name": "李漢昇",
+      "number": "4",
+      "starter": false,
+      "mins": "3:10",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 1,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 1,
+      "plus_minus": 6
+     },
+     {
+      "id": "527",
+      "person_id": "cbdda666-cb5f-11f1-b9a5-7db8fb4b6686",
+      "name": "莫里斯",
+      "number": "24",
+      "starter": true,
+      "mins": "7:18",
+      "pts": 6,
+      "reb": 4,
+      "oreb": 2,
+      "dreb": 2,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 1,
+      "pf": 2,
+      "fg2": [
+       1,
+       2
+      ],
+      "fg3": [
+       0,
+       1
+      ],
+      "ft": [
+       4,
+       7
+      ],
+      "eff": 4,
+      "plus_minus": -1
+     },
+     {
+      "id": "259",
+      "person_id": "d4ac6d50-3d8d-11ed-9d72-c7930d27d079",
+      "name": "洋基維奇",
+      "number": "33",
+      "starter": true,
+      "mins": "8:51",
+      "pts": 0,
+      "reb": 2,
+      "oreb": 0,
+      "dreb": 2,
+      "ast": 2,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 1,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       1
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 3,
+      "plus_minus": 6
+     },
+     {
+      "id": "528",
+      "person_id": "eb709079-cb5f-11f1-a2da-e76d9cface1f",
+      "name": "湯普森",
+      "number": "32",
+      "starter": false,
+      "mins": "7:51",
+      "pts": 9,
+      "reb": 2,
+      "oreb": 1,
+      "dreb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 1,
+      "tov": 1,
+      "pf": 1,
+      "fg2": [
+       4,
+       6
+      ],
+      "fg3": [
+       0,
+       1
+      ],
+      "ft": [
+       1,
+       3
+      ],
+      "eff": 6,
+      "plus_minus": 3
+     }
+    ]
+   },
+   "home_total": 45,
+   "away_total": 47
+  },
+  {
+   "label": "Q3",
+   "home_pts": 26,
+   "away_pts": 26,
+   "players": {
+    "home": [
+     {
+      "id": "544",
+      "person_id": "149f7e65-e49c-11f1-971c-c3991427fb9f",
+      "name": "史密斯",
+      "number": "0",
+      "starter": true,
+      "mins": "11:30",
+      "pts": 7,
+      "reb": 5,
+      "oreb": 2,
+      "dreb": 3,
+      "ast": 0,
+      "stl": 2,
+      "blk": 0,
+      "tov": 1,
+      "pf": 0,
+      "fg2": [
+       3,
+       5
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       1,
+       1
+      ],
+      "eff": 11,
+      "plus_minus": 1
+     },
+     {
+      "id": "92",
+      "person_id": null,
+      "name": "譚傑龍",
+      "number": "13",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "58",
+      "person_id": "2699d12d-3d8d-11ed-a311-994d25ccb590",
+      "name": "關達祐",
+      "number": "6",
+      "starter": true,
+      "mins": "12:00",
+      "pts": 2,
+      "reb": 3,
+      "oreb": 1,
+      "dreb": 2,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "tov": 2,
+      "pf": 1,
+      "fg2": [
+       1,
+       4
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 1,
+      "plus_minus": 0
+     },
+     {
+      "id": "376",
+      "person_id": null,
+      "name": "劉承彥",
+      "number": "78",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "293",
+      "person_id": "80242d25-4554-11ed-9186-1f49181d2d53",
+      "name": "丁恩迪",
+      "number": "1",
+      "starter": false,
+      "mins": "3:21",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 1,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": -1,
+      "plus_minus": -7
+     },
+     {
+      "id": "294",
+      "person_id": null,
+      "name": "林洺威",
+      "number": "10",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "252",
+      "person_id": "93e6fd68-9fd8-11ee-8762-d3b17c82d68c",
+      "name": "伯朗",
+      "number": "21",
+      "starter": true,
+      "mins": "5:45",
+      "pts": 2,
+      "reb": 1,
+      "oreb": 0,
+      "dreb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       1
+      ],
+      "ft": [
+       2,
+       2
+      ],
+      "eff": 2,
+      "plus_minus": 7
+     },
+     {
+      "id": "492",
+      "person_id": "a397c221-a070-11f0-bbb9-ed3733b366af",
+      "name": "陳將双",
+      "number": "5",
+      "starter": false,
+      "mins": "8:49",
+      "pts": 8,
+      "reb": 1,
+      "oreb": 0,
+      "dreb": 1,
+      "ast": 2,
+      "stl": 0,
+      "blk": 1,
+      "tov": 1,
+      "pf": 2,
+      "fg2": [
+       2,
+       2
+      ],
+      "fg3": [
+       1,
+       3
+      ],
+      "ft": [
+       1,
+       1
+      ],
+      "eff": 9,
+      "plus_minus": 2
+     },
+     {
+      "id": "218",
+      "person_id": "d412e3f5-3d8d-11ed-9be2-c7930d27d079",
+      "name": "李家慷",
+      "number": "12",
+      "starter": false,
+      "mins": "8:39",
+      "pts": 3,
+      "reb": 1,
+      "oreb": 0,
+      "dreb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 1,
+      "pf": 1,
+      "fg2": [
+       0,
+       1
+      ],
+      "fg3": [
+       1,
+       2
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 1,
+      "plus_minus": 7
+     },
+     {
+      "id": "64",
+      "person_id": "d4244b2d-3d8d-11ed-9138-c7930d27d079",
+      "name": "林正",
+      "number": "25",
+      "starter": true,
+      "mins": "3:11",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 1,
+      "fg2": [
+       0,
+       1
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": -1,
+      "plus_minus": -2
+     },
+     {
+      "id": "219",
+      "person_id": null,
+      "name": "陳昱瑞",
+      "number": "28",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "494",
+      "person_id": "d594e099-a071-11f0-ba8f-6fd91c468d2f",
+      "name": "米爾納",
+      "number": "2",
+      "starter": false,
+      "mins": "6:45",
+      "pts": 4,
+      "reb": 1,
+      "oreb": 1,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       1,
+       2
+      ],
+      "fg3": [
+       0,
+       1
+      ],
+      "ft": [
+       2,
+       2
+      ],
+      "eff": 3,
+      "plus_minus": -8
+     }
+    ],
+    "away": [
+     {
+      "id": "497",
+      "person_id": null,
+      "name": "阿拉薩",
+      "number": "7",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "79",
+      "person_id": "26439eef-3d8d-11ed-bd7d-994d25ccb590",
+      "name": "李家瑞",
+      "number": "12",
+      "starter": false,
+      "mins": "0:21",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": -2
+     },
+     {
+      "id": "493",
+      "person_id": "39fd7867-a0d0-11f0-b6d3-f3705c030191",
+      "name": "葉惟捷",
+      "number": "00",
+      "starter": false,
+      "mins": "6:24",
+      "pts": 2,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       1,
+       2
+      ],
+      "fg3": [
+       0,
+       2
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": -1,
+      "plus_minus": 5
+     },
+     {
+      "id": "525",
+      "person_id": null,
+      "name": "王鼎鈞",
+      "number": "6",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "539",
+      "person_id": "63758a26-cb5f-11f1-9a2a-f5e94d9af854",
+      "name": "林秉聖",
+      "number": "0",
+      "starter": true,
+      "mins": "6:54",
+      "pts": 0,
+      "reb": 1,
+      "oreb": 0,
+      "dreb": 1,
+      "ast": 4,
+      "stl": 1,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       2
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 4,
+      "plus_minus": 1
+     },
+     {
+      "id": "524",
+      "person_id": null,
+      "name": "簡家暐",
+      "number": "1",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "297",
+      "person_id": "802dbc2e-4554-11ed-88ca-1f49181d2d53",
+      "name": "張鎮衙",
+      "number": "27",
+      "starter": true,
+      "mins": "5:36",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 1,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       1
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": -1,
+      "plus_minus": -5
+     },
+     {
+      "id": "282",
+      "person_id": "803aafd4-4554-11ed-b663-1f49181d2d53",
+      "name": "張傑瑋",
+      "number": "2",
+      "starter": true,
+      "mins": "9:56",
+      "pts": 12,
+      "reb": 2,
+      "oreb": 0,
+      "dreb": 2,
+      "ast": 0,
+      "stl": 1,
+      "blk": 0,
+      "tov": 0,
+      "pf": 1,
+      "fg2": [
+       5,
+       6
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       2,
+       2
+      ],
+      "eff": 14,
+      "plus_minus": -1
+     },
+     {
+      "id": "286",
+      "person_id": null,
+      "name": "林郅為",
+      "number": "15",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "457",
+      "person_id": null,
+      "name": "高偉綸",
+      "number": "13",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "507",
+      "person_id": "aba80679-e7c6-11f0-b929-2bd8b4fa1578",
+      "name": "李漢昇",
+      "number": "4",
+      "starter": false,
+      "mins": "7:10",
+      "pts": 3,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "tov": 1,
+      "pf": 1,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       1,
+       1
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 3,
+      "plus_minus": 0
+     },
+     {
+      "id": "527",
+      "person_id": "cbdda666-cb5f-11f1-b9a5-7db8fb4b6686",
+      "name": "莫里斯",
+      "number": "24",
+      "starter": true,
+      "mins": "8:35",
+      "pts": 5,
+      "reb": 3,
+      "oreb": 1,
+      "dreb": 2,
+      "ast": 0,
+      "stl": 0,
+      "blk": 1,
+      "tov": 1,
+      "pf": 1,
+      "fg2": [
+       1,
+       2
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       3,
+       5
+      ],
+      "eff": 5,
+      "plus_minus": -5
+     },
+     {
+      "id": "259",
+      "person_id": "d4ac6d50-3d8d-11ed-9d72-c7930d27d079",
+      "name": "洋基維奇",
+      "number": "33",
+      "starter": true,
+      "mins": "8:15",
+      "pts": 2,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 1,
+      "blk": 1,
+      "tov": 0,
+      "pf": 3,
+      "fg2": [
+       1,
+       2
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 3,
+      "plus_minus": 5
+     },
+     {
+      "id": "528",
+      "person_id": "eb709079-cb5f-11f1-a2da-e76d9cface1f",
+      "name": "湯普森",
+      "number": "32",
+      "starter": false,
+      "mins": "6:49",
+      "pts": 2,
+      "reb": 3,
+      "oreb": 1,
+      "dreb": 2,
+      "ast": 0,
+      "stl": 0,
+      "blk": 1,
+      "tov": 1,
+      "pf": 0,
+      "fg2": [
+       1,
+       2
+      ],
+      "fg3": [
+       0,
+       1
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 3,
+      "plus_minus": 2
+     }
+    ]
+   },
+   "home_total": 71,
+   "away_total": 73
+  },
+  {
+   "label": "Q4",
+   "home_pts": 29,
+   "away_pts": 27,
+   "players": {
+    "home": [
+     {
+      "id": "544",
+      "person_id": "149f7e65-e49c-11f1-971c-c3991427fb9f",
+      "name": "史密斯",
+      "number": "0",
+      "starter": true,
+      "mins": "12:00",
+      "pts": 8,
+      "reb": 6,
+      "oreb": 2,
+      "dreb": 4,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 1,
+      "pf": 1,
+      "fg2": [
+       2,
+       6
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       4,
+       7
+      ],
+      "eff": 6,
+      "plus_minus": 2
+     },
+     {
+      "id": "92",
+      "person_id": null,
+      "name": "譚傑龍",
+      "number": "13",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "58",
+      "person_id": "2699d12d-3d8d-11ed-a311-994d25ccb590",
+      "name": "關達祐",
+      "number": "6",
+      "starter": true,
+      "mins": "5:03",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "tov": 1,
+      "pf": 1,
+      "fg2": [
+       0,
+       2
+      ],
+      "fg3": [
+       0,
+       2
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": -4,
+      "plus_minus": 0
+     },
+     {
+      "id": "376",
+      "person_id": null,
+      "name": "劉承彥",
+      "number": "78",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "293",
+      "person_id": null,
+      "name": "丁恩迪",
+      "number": "1",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "294",
+      "person_id": null,
+      "name": "林洺威",
+      "number": "10",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "252",
+      "person_id": "93e6fd68-9fd8-11ee-8762-d3b17c82d68c",
+      "name": "伯朗",
+      "number": "21",
+      "starter": true,
+      "mins": "0:43",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 2,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "492",
+      "person_id": "a397c221-a070-11f0-bbb9-ed3733b366af",
+      "name": "陳將双",
+      "number": "5",
+      "starter": false,
+      "mins": "10:31",
+      "pts": 4,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 2,
+      "fg2": [
+       1,
+       1
+      ],
+      "fg3": [
+       0,
+       2
+      ],
+      "ft": [
+       2,
+       2
+      ],
+      "eff": 2,
+      "plus_minus": 0
+     },
+     {
+      "id": "218",
+      "person_id": "d412e3f5-3d8d-11ed-9be2-c7930d27d079",
+      "name": "李家慷",
+      "number": "12",
+      "starter": false,
+      "mins": "9:56",
+      "pts": 3,
+      "reb": 3,
+      "oreb": 0,
+      "dreb": 3,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 1,
+      "pf": 3,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       1,
+       2
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 4,
+      "plus_minus": -1
+     },
+     {
+      "id": "64",
+      "person_id": "d4244b2d-3d8d-11ed-9138-c7930d27d079",
+      "name": "林正",
+      "number": "25",
+      "starter": true,
+      "mins": "11:17",
+      "pts": 3,
+      "reb": 2,
+      "oreb": 1,
+      "dreb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 1,
+      "pf": 1,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       1,
+       1
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 4,
+      "plus_minus": 2
+     },
+     {
+      "id": "219",
+      "person_id": null,
+      "name": "陳昱瑞",
+      "number": "28",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "494",
+      "person_id": "d594e099-a071-11f0-ba8f-6fd91c468d2f",
+      "name": "米爾納",
+      "number": "2",
+      "starter": false,
+      "mins": "10:30",
+      "pts": 11,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 2,
+      "stl": 2,
+      "blk": 0,
+      "tov": 2,
+      "pf": 0,
+      "fg2": [
+       2,
+       3
+      ],
+      "fg3": [
+       1,
+       3
+      ],
+      "ft": [
+       4,
+       4
+      ],
+      "eff": 10,
+      "plus_minus": 7
+     }
+    ],
+    "away": [
+     {
+      "id": "497",
+      "person_id": null,
+      "name": "阿拉薩",
+      "number": "7",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "79",
+      "person_id": "26439eef-3d8d-11ed-bd7d-994d25ccb590",
+      "name": "李家瑞",
+      "number": "12",
+      "starter": false,
+      "mins": "4:53",
+      "pts": 0,
+      "reb": 1,
+      "oreb": 0,
+      "dreb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       1
+      ],
+      "ft": [
+       0,
+       2
+      ],
+      "eff": -2,
+      "plus_minus": -4
+     },
+     {
+      "id": "493",
+      "person_id": "39fd7867-a0d0-11f0-b6d3-f3705c030191",
+      "name": "葉惟捷",
+      "number": "00",
+      "starter": false,
+      "mins": "7:50",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 2,
+      "fg2": [
+       0,
+       1
+      ],
+      "fg3": [
+       0,
+       1
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": -2,
+      "plus_minus": 2
+     },
+     {
+      "id": "525",
+      "person_id": null,
+      "name": "王鼎鈞",
+      "number": "6",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "539",
+      "person_id": "63758a26-cb5f-11f1-9a2a-f5e94d9af854",
+      "name": "林秉聖",
+      "number": "0",
+      "starter": true,
+      "mins": "12:00",
+      "pts": 13,
+      "reb": 2,
+      "oreb": 0,
+      "dreb": 2,
+      "ast": 1,
+      "stl": 2,
+      "blk": 0,
+      "tov": 2,
+      "pf": 2,
+      "fg2": [
+       3,
+       3
+      ],
+      "fg3": [
+       1,
+       5
+      ],
+      "ft": [
+       4,
+       7
+      ],
+      "eff": 9,
+      "plus_minus": -2
+     },
+     {
+      "id": "524",
+      "person_id": null,
+      "name": "簡家暐",
+      "number": "1",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "297",
+      "person_id": null,
+      "name": "張鎮衙",
+      "number": "27",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "282",
+      "person_id": "803aafd4-4554-11ed-b663-1f49181d2d53",
+      "name": "張傑瑋",
+      "number": "2",
+      "starter": true,
+      "mins": "11:17",
+      "pts": 7,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 1,
+      "stl": 1,
+      "blk": 0,
+      "tov": 0,
+      "pf": 1,
+      "fg2": [
+       2,
+       2
+      ],
+      "fg3": [
+       1,
+       1
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 9,
+      "plus_minus": -2
+     },
+     {
+      "id": "286",
+      "person_id": null,
+      "name": "林郅為",
+      "number": "15",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "457",
+      "person_id": null,
+      "name": "高偉綸",
+      "number": "13",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "507",
+      "person_id": null,
+      "name": "李漢昇",
+      "number": "4",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "527",
+      "person_id": "cbdda666-cb5f-11f1-b9a5-7db8fb4b6686",
+      "name": "莫里斯",
+      "number": "24",
+      "starter": true,
+      "mins": "10:30",
+      "pts": 2,
+      "reb": 4,
+      "oreb": 1,
+      "dreb": 3,
+      "ast": 1,
+      "stl": 0,
+      "blk": 1,
+      "tov": 1,
+      "pf": 0,
+      "fg2": [
+       0,
+       1
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       2,
+       2
+      ],
+      "eff": 6,
+      "plus_minus": -7
+     },
+     {
+      "id": "259",
+      "person_id": "d4ac6d50-3d8d-11ed-9d72-c7930d27d079",
+      "name": "洋基維奇",
+      "number": "33",
+      "starter": true,
+      "mins": "1:38",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 2,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 1,
+      "plus_minus": 7
+     },
+     {
+      "id": "528",
+      "person_id": "eb709079-cb5f-11f1-a2da-e76d9cface1f",
+      "name": "湯普森",
+      "number": "32",
+      "starter": false,
+      "mins": "11:52",
+      "pts": 5,
+      "reb": 3,
+      "oreb": 0,
+      "dreb": 3,
+      "ast": 1,
+      "stl": 0,
+      "blk": 1,
+      "tov": 2,
+      "pf": 3,
+      "fg2": [
+       1,
+       4
+      ],
+      "fg3": [
+       0,
+       1
+      ],
+      "ft": [
+       3,
+       4
+      ],
+      "eff": 3,
+      "plus_minus": -4
+     }
+    ]
+   },
+   "home_total": 100,
+   "away_total": 100
+  },
+  {
+   "label": "OT",
+   "home_pts": 6,
+   "away_pts": 9,
+   "players": {
+    "home": [
+     {
+      "id": "544",
+      "person_id": "149f7e65-e49c-11f1-971c-c3991427fb9f",
+      "name": "史密斯",
+      "number": "0",
+      "starter": true,
+      "mins": "5:00",
+      "pts": 4,
+      "reb": 2,
+      "oreb": 0,
+      "dreb": 2,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 2,
+      "pf": 2,
+      "fg2": [
+       2,
+       3
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 3,
+      "plus_minus": -3
+     },
+     {
+      "id": "92",
+      "person_id": null,
+      "name": "譚傑龍",
+      "number": "13",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "58",
+      "person_id": "2699d12d-3d8d-11ed-a311-994d25ccb590",
+      "name": "關達祐",
+      "number": "6",
+      "starter": true,
+      "mins": "5:00",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 1,
+      "pf": 2,
+      "fg2": [
+       0,
+       3
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": -4,
+      "plus_minus": -3
+     },
+     {
+      "id": "376",
+      "person_id": null,
+      "name": "劉承彥",
+      "number": "78",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "293",
+      "person_id": null,
+      "name": "丁恩迪",
+      "number": "1",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "294",
+      "person_id": null,
+      "name": "林洺威",
+      "number": "10",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "252",
+      "person_id": null,
+      "name": "伯朗",
+      "number": "21",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "492",
+      "person_id": "a397c221-a070-11f0-bbb9-ed3733b366af",
+      "name": "陳將双",
+      "number": "5",
+      "starter": false,
+      "mins": "5:00",
+      "pts": 0,
+      "reb": 1,
+      "oreb": 0,
+      "dreb": 1,
+      "ast": 1,
+      "stl": 1,
+      "blk": 1,
+      "tov": 1,
+      "pf": 1,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 3,
+      "plus_minus": -3
+     },
+     {
+      "id": "218",
+      "person_id": null,
+      "name": "李家慷",
+      "number": "12",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "64",
+      "person_id": "d4244b2d-3d8d-11ed-9138-c7930d27d079",
+      "name": "林正",
+      "number": "25",
+      "starter": true,
+      "mins": "5:00",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": -3
+     },
+     {
+      "id": "219",
+      "person_id": null,
+      "name": "陳昱瑞",
+      "number": "28",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "494",
+      "person_id": "d594e099-a071-11f0-ba8f-6fd91c468d2f",
+      "name": "米爾納",
+      "number": "2",
+      "starter": false,
+      "mins": "5:00",
+      "pts": 2,
+      "reb": 1,
+      "oreb": 0,
+      "dreb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 1,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       2,
+       2
+      ],
+      "eff": 4,
+      "plus_minus": -3
+     }
+    ],
+    "away": [
+     {
+      "id": "497",
+      "person_id": null,
+      "name": "阿拉薩",
+      "number": "7",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "79",
+      "person_id": null,
+      "name": "李家瑞",
+      "number": "12",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "493",
+      "person_id": "39fd7867-a0d0-11f0-b6d3-f3705c030191",
+      "name": "葉惟捷",
+      "number": "00",
+      "starter": false,
+      "mins": "5:00",
+      "pts": 2,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 1,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       1,
+       1
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 3,
+      "plus_minus": 3
+     },
+     {
+      "id": "525",
+      "person_id": null,
+      "name": "王鼎鈞",
+      "number": "6",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "539",
+      "person_id": "63758a26-cb5f-11f1-9a2a-f5e94d9af854",
+      "name": "林秉聖",
+      "number": "0",
+      "starter": true,
+      "mins": "5:00",
+      "pts": 1,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 1,
+      "blk": 0,
+      "tov": 2,
+      "pf": 1,
+      "fg2": [
+       0,
+       2
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       1,
+       2
+      ],
+      "eff": -3,
+      "plus_minus": 3
+     },
+     {
+      "id": "524",
+      "person_id": null,
+      "name": "簡家暐",
+      "number": "1",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "297",
+      "person_id": null,
+      "name": "張鎮衙",
+      "number": "27",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "282",
+      "person_id": "803aafd4-4554-11ed-b663-1f49181d2d53",
+      "name": "張傑瑋",
+      "number": "2",
+      "starter": true,
+      "mins": "5:00",
+      "pts": 2,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       1,
+       2
+      ],
+      "fg3": [
+       0,
+       1
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 1,
+      "plus_minus": 3
+     },
+     {
+      "id": "286",
+      "person_id": null,
+      "name": "林郅為",
+      "number": "15",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "457",
+      "person_id": null,
+      "name": "高偉綸",
+      "number": "13",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "507",
+      "person_id": null,
+      "name": "李漢昇",
+      "number": "4",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "527",
+      "person_id": "cbdda666-cb5f-11f1-b9a5-7db8fb4b6686",
+      "name": "莫里斯",
+      "number": "24",
+      "starter": true,
+      "mins": "5:00",
+      "pts": 0,
+      "reb": 1,
+      "oreb": 0,
+      "dreb": 1,
+      "ast": 0,
+      "stl": 1,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       1
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 1,
+      "plus_minus": 3
+     },
+     {
+      "id": "259",
+      "person_id": null,
+      "name": "洋基維奇",
+      "number": "33",
+      "starter": false,
+      "mins": "DNP",
+      "pts": 0,
+      "reb": 0,
+      "oreb": 0,
+      "dreb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       0,
+       0
+      ],
+      "eff": 0,
+      "plus_minus": 0
+     },
+     {
+      "id": "528",
+      "person_id": "eb709079-cb5f-11f1-a2da-e76d9cface1f",
+      "name": "湯普森",
+      "number": "32",
+      "starter": false,
+      "mins": "5:00",
+      "pts": 4,
+      "reb": 3,
+      "oreb": 1,
+      "dreb": 2,
+      "ast": 0,
+      "stl": 1,
+      "blk": 0,
+      "tov": 0,
+      "pf": 0,
+      "fg2": [
+       0,
+       0
+      ],
+      "fg3": [
+       0,
+       0
+      ],
+      "ft": [
+       4,
+       6
+      ],
+      "eff": 6,
+      "plus_minus": 3
+     }
+    ]
+   },
+   "home_total": 106,
+   "away_total": 109
+  }
+ ],
+ "players": {
+  "home": [
+   {
+    "id": "544",
+    "person_id": "149f7e65-e49c-11f1-971c-c3991427fb9f",
+    "name": "史密斯",
+    "number": "0",
+    "starter": true,
+    "mins": "44:02",
+    "pts": 28,
+    "reb": 16,
+    "oreb": 4,
+    "dreb": 12,
+    "ast": 1,
+    "stl": 2,
+    "blk": 0,
+    "tov": 7,
+    "pf": 5,
+    "fg2": [
+     10,
+     20
+    ],
+    "fg3": [
+     0,
+     0
+    ],
+    "ft": [
+     8,
+     12
+    ],
+    "eff": 26,
+    "plus_minus": 1
+   },
+   {
+    "id": "92",
+    "person_id": null,
+    "name": "譚傑龍",
+    "number": "13",
+    "starter": false,
+    "mins": "DNP",
+    "pts": 0,
+    "reb": 0,
+    "oreb": 0,
+    "dreb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "tov": 0,
+    "pf": 0,
+    "fg2": [
+     0,
+     0
+    ],
+    "fg3": [
+     0,
+     0
+    ],
+    "ft": [
+     0,
+     0
+    ],
+    "eff": 0,
+    "plus_minus": 0
+   },
+   {
+    "id": "58",
+    "person_id": "2699d12d-3d8d-11ed-a311-994d25ccb590",
+    "name": "關達祐",
+    "number": "6",
+    "starter": true,
+    "mins": "32:37",
+    "pts": 7,
+    "reb": 5,
+    "oreb": 1,
+    "dreb": 4,
+    "ast": 2,
+    "stl": 0,
+    "blk": 0,
+    "tov": 5,
+    "pf": 4,
+    "fg2": [
+     2,
+     13
+    ],
+    "fg3": [
+     1,
+     3
+    ],
+    "ft": [
+     0,
+     0
+    ],
+    "eff": -4,
+    "plus_minus": -4
+   },
+   {
+    "id": "376",
+    "person_id": null,
+    "name": "劉承彥",
+    "number": "78",
+    "starter": false,
+    "mins": "DNP",
+    "pts": 0,
+    "reb": 0,
+    "oreb": 0,
+    "dreb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "tov": 0,
+    "pf": 0,
+    "fg2": [
+     0,
+     0
+    ],
+    "fg3": [
+     0,
+     0
+    ],
+    "ft": [
+     0,
+     0
+    ],
+    "eff": 0,
+    "plus_minus": 0
+   },
+   {
+    "id": "293",
+    "person_id": "80242d25-4554-11ed-9186-1f49181d2d53",
+    "name": "丁恩迪",
+    "number": "1",
+    "starter": false,
+    "mins": "15:04",
+    "pts": 3,
+    "reb": 6,
+    "oreb": 3,
+    "dreb": 3,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "tov": 1,
+    "pf": 0,
+    "fg2": [
+     0,
+     3
+    ],
+    "fg3": [
+     0,
+     0
+    ],
+    "ft": [
+     3,
+     4
+    ],
+    "eff": 4,
+    "plus_minus": -13
+   },
+   {
+    "id": "294",
+    "person_id": "802689c8-4554-11ed-b9bc-1f49181d2d53",
+    "name": "林洺威",
+    "number": "10",
+    "starter": true,
+    "mins": "05:43",
+    "pts": 0,
+    "reb": 1,
+    "oreb": 0,
+    "dreb": 1,
+    "ast": 1,
+    "stl": 0,
+    "blk": 0,
+    "tov": 1,
+    "pf": 1,
+    "fg2": [
+     0,
+     1
+    ],
+    "fg3": [
+     0,
+     0
+    ],
+    "ft": [
+     0,
+     2
+    ],
+    "eff": -2,
+    "plus_minus": 0
+   },
+   {
+    "id": "252",
+    "person_id": "93e6fd68-9fd8-11ee-8762-d3b17c82d68c",
+    "name": "伯朗",
+    "number": "21",
+    "starter": true,
+    "mins": "22:41",
+    "pts": 8,
+    "reb": 3,
+    "oreb": 1,
+    "dreb": 2,
+    "ast": 0,
+    "stl": 0,
+    "blk": 1,
+    "tov": 0,
+    "pf": 6,
+    "fg2": [
+     0,
+     4
+    ],
+    "fg3": [
+     1,
+     2
+    ],
+    "ft": [
+     5,
+     6
+    ],
+    "eff": 6,
+    "plus_minus": 6
+   },
+   {
+    "id": "492",
+    "person_id": "a397c221-a070-11f0-bbb9-ed3733b366af",
+    "name": "陳將双",
+    "number": "5",
+    "starter": false,
+    "mins": "37:46",
+    "pts": 19,
+    "reb": 2,
+    "oreb": 0,
+    "dreb": 2,
+    "ast": 4,
+    "stl": 1,
+    "blk": 2,
+    "tov": 3,
+    "pf": 5,
+    "fg2": [
+     5,
+     5
+    ],
+    "fg3": [
+     2,
+     7
+    ],
+    "ft": [
+     3,
+     3
+    ],
+    "eff": 20,
+    "plus_minus": -2
+   },
+   {
+    "id": "218",
+    "person_id": "d412e3f5-3d8d-11ed-9be2-c7930d27d079",
+    "name": "李家慷",
+    "number": "12",
+    "starter": false,
+    "mins": "35:09",
+    "pts": 10,
+    "reb": 5,
+    "oreb": 1,
+    "dreb": 4,
+    "ast": 0,
+    "stl": 2,
+    "blk": 0,
+    "tov": 2,
+    "pf": 6,
+    "fg2": [
+     1,
+     2
+    ],
+    "fg3": [
+     2,
+     6
+    ],
+    "ft": [
+     2,
+     4
+    ],
+    "eff": 8,
+    "plus_minus": 6
+   },
+   {
+    "id": "64",
+    "person_id": "d4244b2d-3d8d-11ed-9138-c7930d27d079",
+    "name": "林正",
+    "number": "25",
+    "starter": true,
+    "mins": "33:28",
+    "pts": 6,
+    "reb": 5,
+    "oreb": 3,
+    "dreb": 2,
+    "ast": 0,
+    "stl": 1,
+    "blk": 0,
+    "tov": 1,
+    "pf": 4,
+    "fg2": [
+     1,
+     5
+    ],
+    "fg3": [
+     1,
+     1
+    ],
+    "ft": [
+     1,
+     2
+    ],
+    "eff": 6,
+    "plus_minus": -1
+   },
+   {
+    "id": "219",
+    "person_id": null,
+    "name": "陳昱瑞",
+    "number": "28",
+    "starter": false,
+    "mins": "DNP",
+    "pts": 0,
+    "reb": 0,
+    "oreb": 0,
+    "dreb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "tov": 0,
+    "pf": 0,
+    "fg2": [
+     0,
+     0
+    ],
+    "fg3": [
+     0,
+     0
+    ],
+    "ft": [
+     0,
+     0
+    ],
+    "eff": 0,
+    "plus_minus": 0
+   },
+   {
+    "id": "494",
+    "person_id": "d594e099-a071-11f0-ba8f-6fd91c468d2f",
+    "name": "米爾納",
+    "number": "2",
+    "starter": false,
+    "mins": "38:30",
+    "pts": 25,
+    "reb": 5,
+    "oreb": 3,
+    "dreb": 2,
+    "ast": 6,
+    "stl": 3,
+    "blk": 1,
+    "tov": 4,
+    "pf": 0,
+    "fg2": [
+     5,
+     9
+    ],
+    "fg3": [
+     2,
+     7
+    ],
+    "ft": [
+     9,
+     10
+    ],
+    "eff": 26,
+    "plus_minus": -8
+   }
+  ],
+  "away": [
+   {
+    "id": "497",
+    "person_id": null,
+    "name": "阿拉薩",
+    "number": "7",
+    "starter": false,
+    "mins": "DNP",
+    "pts": 0,
+    "reb": 0,
+    "oreb": 0,
+    "dreb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "tov": 0,
+    "pf": 0,
+    "fg2": [
+     0,
+     0
+    ],
+    "fg3": [
+     0,
+     0
+    ],
+    "ft": [
+     0,
+     0
+    ],
+    "eff": 0,
+    "plus_minus": 0
+   },
+   {
+    "id": "79",
+    "person_id": "26439eef-3d8d-11ed-bd7d-994d25ccb590",
+    "name": "李家瑞",
+    "number": "12",
+    "starter": false,
+    "mins": "12:46",
+    "pts": 2,
+    "reb": 2,
+    "oreb": 0,
+    "dreb": 2,
+    "ast": 1,
+    "stl": 0,
+    "blk": 0,
+    "tov": 1,
+    "pf": 1,
+    "fg2": [
+     0,
+     1
+    ],
+    "fg3": [
+     0,
+     1
+    ],
+    "ft": [
+     2,
+     4
+    ],
+    "eff": 0,
+    "plus_minus": 0
+   },
+   {
+    "id": "493",
+    "person_id": "39fd7867-a0d0-11f0-b6d3-f3705c030191",
+    "name": "葉惟捷",
+    "number": "00",
+    "starter": false,
+    "mins": "33:45",
+    "pts": 7,
+    "reb": 2,
+    "oreb": 0,
+    "dreb": 2,
+    "ast": 0,
+    "stl": 0,
+    "blk": 1,
+    "tov": 0,
+    "pf": 3,
+    "fg2": [
+     2,
+     5
+    ],
+    "fg3": [
+     1,
+     4
+    ],
+    "ft": [
+     0,
+     0
+    ],
+    "eff": 4,
+    "plus_minus": 12
+   },
+   {
+    "id": "525",
+    "person_id": "572e3d89-cb5c-11f1-9360-19d8f2bb4b3b",
+    "name": "王鼎鈞",
+    "number": "6",
+    "starter": false,
+    "mins": "03:46",
+    "pts": 0,
+    "reb": 0,
+    "oreb": 0,
+    "dreb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "tov": 0,
+    "pf": 0,
+    "fg2": [
+     0,
+     0
+    ],
+    "fg3": [
+     0,
+     1
+    ],
+    "ft": [
+     0,
+     0
+    ],
+    "eff": -1,
+    "plus_minus": 0
+   },
+   {
+    "id": "539",
+    "person_id": "63758a26-cb5f-11f1-9a2a-f5e94d9af854",
+    "name": "林秉聖",
+    "number": "0",
+    "starter": true,
+    "mins": "38:27",
+    "pts": 22,
+    "reb": 4,
+    "oreb": 0,
+    "dreb": 4,
+    "ast": 7,
+    "stl": 7,
+    "blk": 0,
+    "tov": 6,
+    "pf": 5,
+    "fg2": [
+     4,
+     10
+    ],
+    "fg3": [
+     3,
+     7
+    ],
+    "ft": [
+     5,
+     9
+    ],
+    "eff": 20,
+    "plus_minus": 0
+   },
+   {
+    "id": "524",
+    "person_id": "788ed14d-cb5f-11f1-be47-bf902728b811",
+    "name": "簡家暐",
+    "number": "1",
+    "starter": false,
+    "mins": "08:12",
+    "pts": 3,
+    "reb": 0,
+    "oreb": 0,
+    "dreb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "tov": 0,
+    "pf": 1,
+    "fg2": [
+     0,
+     1
+    ],
+    "fg3": [
+     1,
+     1
+    ],
+    "ft": [
+     0,
+     0
+    ],
+    "eff": 2,
+    "plus_minus": -5
+   },
+   {
+    "id": "297",
+    "person_id": "802dbc2e-4554-11ed-88ca-1f49181d2d53",
+    "name": "張鎮衙",
+    "number": "27",
+    "starter": true,
+    "mins": "11:19",
+    "pts": 0,
+    "reb": 0,
+    "oreb": 0,
+    "dreb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "tov": 0,
+    "pf": 2,
+    "fg2": [
+     0,
+     0
+    ],
+    "fg3": [
+     0,
+     1
+    ],
+    "ft": [
+     0,
+     0
+    ],
+    "eff": -1,
+    "plus_minus": -5
+   },
+   {
+    "id": "282",
+    "person_id": "803aafd4-4554-11ed-b663-1f49181d2d53",
+    "name": "張傑瑋",
+    "number": "2",
+    "starter": true,
+    "mins": "34:29",
+    "pts": 25,
+    "reb": 2,
+    "oreb": 0,
+    "dreb": 2,
+    "ast": 2,
+    "stl": 3,
+    "blk": 0,
+    "tov": 0,
+    "pf": 4,
+    "fg2": [
+     10,
+     12
+    ],
+    "fg3": [
+     1,
+     2
+    ],
+    "ft": [
+     2,
+     2
+    ],
+    "eff": 29,
+    "plus_minus": 1
+   },
+   {
+    "id": "286",
+    "person_id": null,
+    "name": "林郅為",
+    "number": "15",
+    "starter": false,
+    "mins": "DNP",
+    "pts": 0,
+    "reb": 0,
+    "oreb": 0,
+    "dreb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "tov": 0,
+    "pf": 0,
+    "fg2": [
+     0,
+     0
+    ],
+    "fg3": [
+     0,
+     0
+    ],
+    "ft": [
+     0,
+     0
+    ],
+    "eff": 0,
+    "plus_minus": 0
+   },
+   {
+    "id": "457",
+    "person_id": null,
+    "name": "高偉綸",
+    "number": "13",
+    "starter": false,
+    "mins": "DNP",
+    "pts": 0,
+    "reb": 0,
+    "oreb": 0,
+    "dreb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "tov": 0,
+    "pf": 0,
+    "fg2": [
+     0,
+     0
+    ],
+    "fg3": [
+     0,
+     0
+    ],
+    "ft": [
+     0,
+     0
+    ],
+    "eff": 0,
+    "plus_minus": 0
+   },
+   {
+    "id": "507",
+    "person_id": "aba80679-e7c6-11f0-b929-2bd8b4fa1578",
+    "name": "李漢昇",
+    "number": "4",
+    "starter": false,
+    "mins": "16:37",
+    "pts": 6,
+    "reb": 0,
+    "oreb": 0,
+    "dreb": 0,
+    "ast": 4,
+    "stl": 0,
+    "blk": 0,
+    "tov": 1,
+    "pf": 3,
+    "fg2": [
+     0,
+     1
+    ],
+    "fg3": [
+     2,
+     3
+    ],
+    "ft": [
+     0,
+     0
+    ],
+    "eff": 7,
+    "plus_minus": 4
+   },
+   {
+    "id": "527",
+    "person_id": "cbdda666-cb5f-11f1-b9a5-7db8fb4b6686",
+    "name": "莫里斯",
+    "number": "24",
+    "starter": true,
+    "mins": "41:20",
+    "pts": 19,
+    "reb": 14,
+    "oreb": 4,
+    "dreb": 10,
+    "ast": 1,
+    "stl": 1,
+    "blk": 2,
+    "tov": 3,
+    "pf": 3,
+    "fg2": [
+     5,
+     11
+    ],
+    "fg3": [
+     0,
+     1
+    ],
+    "ft": [
+     9,
+     14
+    ],
+    "eff": 22,
+    "plus_minus": -8
+   },
+   {
+    "id": "259",
+    "person_id": "d4ac6d50-3d8d-11ed-9d72-c7930d27d079",
+    "name": "洋基維奇",
+    "number": "33",
+    "starter": true,
+    "mins": "27:54",
+    "pts": 3,
+    "reb": 4,
+    "oreb": 0,
+    "dreb": 4,
+    "ast": 3,
+    "stl": 1,
+    "blk": 1,
+    "tov": 2,
+    "pf": 6,
+    "fg2": [
+     1,
+     3
+    ],
+    "fg3": [
+     0,
+     3
+    ],
+    "ft": [
+     1,
+     2
+    ],
+    "eff": 4,
+    "plus_minus": 12
+   },
+   {
+    "id": "528",
+    "person_id": "eb709079-cb5f-11f1-a2da-e76d9cface1f",
+    "name": "湯普森",
+    "number": "32",
+    "starter": false,
+    "mins": "36:25",
+    "pts": 22,
+    "reb": 15,
+    "oreb": 3,
+    "dreb": 12,
+    "ast": 3,
+    "stl": 1,
+    "blk": 3,
+    "tov": 5,
+    "pf": 5,
+    "fg2": [
+     7,
+     13
+    ],
+    "fg3": [
+     0,
+     3
+    ],
+    "ft": [
+     8,
+     13
+    ],
+    "eff": 25,
+    "plus_minus": 4
+   }
+  ]
+ },
+ "team_totals": {
+  "home": {
+   "mins": "265:00",
+   "two_m": 24,
+   "two": 62,
+   "twop": 38.71,
+   "trey_m": 9,
+   "trey": 26,
+   "treyp": 34.62,
+   "ft_m": 31,
+   "ft": 43,
+   "ftp": 72.09,
+   "points": 106,
+   "reb": 61,
+   "reb_o": 22,
+   "reb_d": 39,
+   "ast": 14,
+   "stl": 9,
+   "blk": 4,
+   "turnover": 25,
+   "pfoul": 31
+  },
+  "away": {
+   "mins": "265:00",
+   "two_m": 29,
+   "two": 57,
+   "twop": 50.88,
+   "trey_m": 8,
+   "trey": 27,
+   "treyp": 29.63,
+   "ft_m": 27,
+   "ft": 44,
+   "ftp": 61.36,
+   "points": 109,
+   "reb": 52,
+   "reb_o": 12,
+   "reb_d": 40,
+   "ast": 21,
+   "stl": 13,
+   "blk": 7,
+   "turnover": 18,
+   "pfoul": 33
+  }
+ },
+ "checks": {
+  "periods_sum": true,
+  "box_sum": true
+ },
+ "is_final": true,
+ "schedule": {
+  "id": 730,
+  "phase": "regular",
+  "date": "2026-11-28",
+  "time": "17:00",
+  "code": "G09",
+  "venue": "桃園市立綜合體育館",
+  "away": "方舟",
+  "home": "領航猿",
+  "away_en": "Yankey Ark",
+  "home_en": "Taoyuan Pauian Pilots",
+  "away_score": 109,
+  "home_score": 106,
+  "attendance": 0,
+  "capacity": 0,
+  "status": "COMPLETED"
+ },
+ "pbp_rows": [
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "Q1",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "12:00 -",
+    "#21 伯朗 跳球 贏 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#24 莫里斯 跳球 輸 +",
+    "12:00 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "11:42 0 - 2",
+    "#6 關達祐 突破上籃得分 +2"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "林秉聖 reverseLayup不進 +",
+    "11:27 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "11:27 -",
+    "#25 林正 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#2 張傑瑋 個人犯規 +",
+    "11:18 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "11:18 -",
+    "史密斯 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "11:04 -",
+    "#25 林正 後仰跳投不進 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "林秉聖 搶到防守籃板 +",
+    "11:04 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "11:02 -",
+    "#10 林洺威 個人犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "林秉聖 造成對手犯規 +",
+    "11:02 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#33 洋基維奇 三分球不進 +",
+    "10:49 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "10:49 -",
+    "搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "10:39 -",
+    "#6 關達祐 backCourt 失誤 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#33 洋基維奇 造成對手犯規 +",
+    "10:26 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "10:26 -",
+    "#21 伯朗 個人犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#33 洋基維奇 得到兩次罰球 第一罰 不進 +",
+    "10:26 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#33 洋基維奇 第二罰 罰進 +1",
+    "10:26 1 - 2",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#27 張鎮衙 個人犯規 +",
+    "10:13 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "10:13 -",
+    "#10 林洺威 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "10:13 -",
+    "#10 林洺威 得到兩次罰球 第一罰 不進 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "10:13 -",
+    "#10 林洺威 第二罰 不進 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#33 洋基維奇 搶到防守籃板 +",
+    "10:13 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "林秉聖 急停跳投不進 +",
+    "09:53 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "09:53 -",
+    "#10 林洺威 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "09:46 -",
+    "#10 林洺威 傳球失誤 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "林秉聖 抄截 +",
+    "09:46 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#24 莫里斯 上籃得分 +2",
+    "09:41 3 - 2",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "林秉聖 助攻 +",
+    "09:41 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "09:18 -",
+    "#10 林洺威 突破上籃不進 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "09:18 -",
+    "#21 伯朗 搶到進攻籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "09:17 -",
+    "#21 伯朗 上籃不進 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "09:17 -",
+    "#25 林正 搶到進攻籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "09:10 -",
+    "#21 伯朗 跳投不進 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#24 莫里斯 搶到防守籃板 +",
+    "09:10 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#2 張傑瑋 突破上籃得分 +2",
+    "09:03 5 - 2",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "08:45 -",
+    "史密斯 突破上籃不進 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#24 莫里斯 搶到防守籃板 +",
+    "08:45 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "林秉聖 拋投得分 +2",
+    "08:33 7 - 2",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "林秉聖 個人犯規 +",
+    "08:21 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "08:21 -",
+    "#6 關達祐 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "08:14 -",
+    "#21 伯朗 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#2 張傑瑋 個人犯規 +",
+    "08:14 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "08:14 7 - 3",
+    "#21 伯朗 得到兩次罰球 第一罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "08:14 7 - 4",
+    "#21 伯朗 第二罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "08:14 -",
+    "史密斯 助攻 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#1 簡家暐 替換上場 +",
+    "08:14 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#2 張傑瑋 下場休息 +",
+    "08:14 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#24 莫里斯 拋投不進 +",
+    "07:54 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "07:54 -",
+    "#6 關達祐 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "07:40 7 - 7",
+    "#6 關達祐 三分球得分 +3"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "07:40 -",
+    "#10 林洺威 助攻 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#1 簡家暐 跳投不進 +",
+    "07:23 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "搶到進攻籃板 +",
+    "07:23 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#33 洋基維奇 球出界 +",
+    "07:15 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "06:52 -",
+    "#6 關達祐 跳投不進 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "搶到防守籃板 +",
+    "06:52 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "06:50 -",
+    "史密斯 個人犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#27 張鎮衙 造成對手犯規 +",
+    "06:50 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "06:50 -",
+    "#1 丁恩迪 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "06:50 -",
+    "#2 米爾納 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "06:50 -",
+    "史密斯 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "06:50 -",
+    "#25 林正 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#24 莫里斯 勾射不進 +",
+    "06:37 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "06:37 -",
+    "#1 丁恩迪 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "06:27 -",
+    "#6 關達祐 突破上籃不進 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#33 洋基維奇 搶到防守籃板 +",
+    "06:27 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "林秉聖 進攻失誤 +",
+    "06:18 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "林秉聖 進攻犯規 +",
+    "06:18 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "06:18 -",
+    "#6 關達祐 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "06:17 -",
+    "#5 陳將双 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "06:17 -",
+    "#6 關達祐 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "06:17 -",
+    "#10 林洺威 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "06:17 -",
+    "#12 李家慷 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#4 李漢昇 替換上場 +",
+    "06:17 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#27 張鎮衙 下場休息 +",
+    "06:17 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "林秉聖 下場休息 +",
+    "06:17 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#00 葉惟捷 替換上場 +",
+    "06:17 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "06:00 7 - 9",
+    "#2 米爾納 上籃得分 +2"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#33 洋基維奇 三分外線後撤步投籃不進 +",
+    "05:49 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "05:49 -",
+    "#21 伯朗 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "05:32 7 - 11",
+    "#12 李家慷 拋投得分 +2"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#00 葉惟捷 三分球得分 +3",
+    "05:10 10 - 11",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#4 李漢昇 助攻 +",
+    "05:10 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "04:54 -",
+    "#21 伯朗 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#4 李漢昇 個人犯規 +",
+    "04:54 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "04:54 10 - 12",
+    "#21 伯朗 得到兩次罰球 第一罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "04:54 -",
+    "#21 伯朗 第二罰 不進 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#33 洋基維奇 下場休息 +",
+    "04:53 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#32 湯普森 替換上場 +",
+    "04:53 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#00 葉惟捷 搶到防守籃板 +",
+    "04:54 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#4 李漢昇 三分外線急停跳投得分 +3",
+    "04:39 13 - 12",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "04:25 -",
+    "#1 丁恩迪 拋投不進 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#32 湯普森 搶到防守籃板 +",
+    "04:25 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#1 簡家暐 三分球得分 +3",
+    "04:19 16 - 12",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#32 湯普森 助攻 +",
+    "04:19 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "04:01 -",
+    "#21 伯朗 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "04:01 -",
+    "史密斯 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#1 簡家暐 個人犯規 +",
+    "04:01 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "04:01 -",
+    "#12 李家慷 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "04:00 16 - 13",
+    "#12 李家慷 得到兩次罰球 第一罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "04:00 -",
+    "#12 李家慷 第二罰 不進 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "04:00 -",
+    "#12 李家慷 搶到進攻籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "03:49 -",
+    "史密斯 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#32 湯普森 個人犯規 +",
+    "03:49 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "03:49 16 - 14",
+    "史密斯 得到兩次罰球 第一罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "03:49 -",
+    "史密斯 第二罰 不進 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#32 湯普森 搶到防守籃板 +",
+    "03:49 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#4 李漢昇 三分球不進 +",
+    "03:35 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "03:35 -",
+    "史密斯 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "03:27 16 - 16",
+    "史密斯 突破上籃得分 +2"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#24 莫里斯 勾射得分 +2",
+    "03:10 18 - 16",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#32 湯普森 助攻 +",
+    "03:10 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "02:59 -",
+    "史密斯 突破上籃不進 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#32 湯普森 搶到防守籃板 +",
+    "02:59 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#24 莫里斯 拋投得分 +2",
+    "02:39 20 - 16",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#4 李漢昇 助攻 +",
+    "02:39 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "02:26 20 - 18",
+    "#5 陳將双 突破上籃得分 +2"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "02:03 -",
+    "史密斯 個人犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#32 湯普森 造成對手犯規 +",
+    "02:03 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "02:03 -",
+    "史密斯 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "02:03 -",
+    "#21 伯朗 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#33 洋基維奇 替換上場 +",
+    "02:03 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#24 莫里斯 下場休息 +",
+    "02:03 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#4 李漢昇 轉身跳投不進 +",
+    "01:55 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "01:55 -",
+    "#1 丁恩迪 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "01:36 20 - 21",
+    "#5 陳將双 三分球得分 +3"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "01:36 -",
+    "#2 米爾納 助攻 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#33 洋基維奇 傳球失誤 +",
+    "01:23 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "01:23 -",
+    "#12 李家慷 抄截 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "01:17 -",
+    "#5 陳將双 三分球不進 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#32 湯普森 搶到防守籃板 +",
+    "01:17 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#32 湯普森 突破上籃得分 +2",
+    "01:09 22 - 21",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "00:48 -",
+    "#1 丁恩迪 灌籃不進 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#00 葉惟捷 搶到防守籃板 +",
+    "00:48 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#33 洋基維奇 突破上籃不進 +",
+    "00:36 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "00:36 -",
+    "#1 丁恩迪 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "00:29 22 - 24",
+    "#2 米爾納 三分球得分 +3"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "00:29 -",
+    "#5 陳將双 助攻 +"
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#32 湯普森 帶球走步 +",
+    "00:01 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#1 簡家暐 下場休息 +",
+    "00:01 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "#12 李家瑞 替換上場 +",
+    "00:01 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q1",
+   "cells": [
+    "",
+    "00:01 -",
+    "#2 米爾納 三分球不進 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "Q2",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#32 湯普森 勾射得分 +2",
+    "11:41 24 - 24",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#12 李家瑞 助攻 +",
+    "11:41 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "11:21 -",
+    "#2 米爾納 帶球走步 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#32 湯普森 跳投得分 +2",
+    "11:08 26 - 24",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#4 李漢昇 助攻 +",
+    "11:08 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "10:48 26 - 27",
+    "#21 伯朗 三分球得分 +3"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "10:48 -",
+    "#2 米爾納 助攻 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#32 湯普森 上籃得分 +2",
+    "10:17 28 - 27",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "09:49 -",
+    "#21 伯朗 跳投不進 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "09:49 -",
+    "#1 丁恩迪 搶到進攻籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "09:44 -",
+    "#2 米爾納 三分外線後撤步投籃不進 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "09:44 -",
+    "#1 丁恩迪 搶到進攻籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "09:37 -",
+    "#21 伯朗 後仰跳投不進 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#12 李家瑞 搶到防守籃板 +",
+    "09:37 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#32 湯普森 突破上籃得分 +2",
+    "09:21 30 - 27",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "09:21 -",
+    "#21 伯朗 個人犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#32 湯普森 造成對手犯規 +",
+    "09:21 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "09:21 -",
+    "#6 關達祐 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "09:21 -",
+    "#5 陳將双 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "09:21 -",
+    "#21 伯朗 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "09:21 -",
+    "史密斯 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#32 湯普森 得到一次罰球 第一罰 罰進 +1",
+    "09:20 31 - 27",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "09:09 -",
+    "#12 李家慷 三分球不進 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#32 湯普森 搶到防守籃板 +",
+    "09:09 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#32 湯普森 傳球失誤 +",
+    "08:52 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "08:52 -",
+    "#2 米爾納 抄截 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#4 李漢昇 個人犯規 +",
+    "08:51 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "08:51 -",
+    "#6 關達祐 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "08:51 -",
+    "#1 丁恩迪 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "08:51 -",
+    "#25 林正 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#24 莫里斯 替換上場 +",
+    "08:51 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#4 李漢昇 下場休息 +",
+    "08:51 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "林秉聖 替換上場 +",
+    "08:51 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#32 湯普森 下場休息 +",
+    "08:51 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "08:39 -",
+    "#2 米爾納 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#24 莫里斯 個人犯規 +",
+    "08:39 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "08:39 -",
+    "#2 米爾納 得到兩次罰球 第一罰 不進 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "08:39 31 - 28",
+    "#2 米爾納 第二罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#24 莫里斯 上籃不進 +",
+    "08:21 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#24 莫里斯 搶到進攻籃板 +",
+    "08:21 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "08:16 -",
+    "#25 林正 個人犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#24 莫里斯 造成對手犯規 +",
+    "08:16 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#24 莫里斯 得到兩次罰球 第一罰 不進 +",
+    "08:15 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#24 莫里斯 第二罰 罰進 +1",
+    "08:15 32 - 28",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#00 葉惟捷 下場休息 +",
+    "08:15 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#6 王鼎鈞 替換上場 +",
+    "08:15 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "08:01 -",
+    "#2 米爾納 控球失誤 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "林秉聖 抄截 +",
+    "08:01 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "07:59 -",
+    "#12 李家慷 個人犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#12 李家瑞 造成對手犯規 +",
+    "07:59 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "07:59 -",
+    "暫停 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "07:59 -",
+    "#12 李家慷 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "07:59 -",
+    "#1 丁恩迪 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#12 李家瑞 得到兩次罰球 第一罰 罰進 +1",
+    "07:59 33 - 28",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#12 李家瑞 第二罰 罰進 +1",
+    "07:59 34 - 28",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "林秉聖 助攻 +",
+    "07:59 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "07:30 -",
+    "#6 關達祐 急停跳投不進 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "07:30 -",
+    "#1 丁恩迪 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "07:30 -",
+    "#1 丁恩迪 搶到進攻籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#33 洋基維奇 個人犯規 +",
+    "07:30 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#24 莫里斯 搶到防守籃板 +",
+    "07:30 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "07:30 34 - 29",
+    "#1 丁恩迪 得到兩次罰球 第一罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "07:30 -",
+    "#1 丁恩迪 第二罰 不進 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#12 李家瑞 突破上籃不進 +",
+    "07:24 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "07:24 -",
+    "#6 關達祐 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "07:15 -",
+    "#1 丁恩迪 上籃不進 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#33 洋基維奇 搶到防守籃板 +",
+    "07:15 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "林秉聖 三分球得分 +3",
+    "06:58 37 - 29",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#33 洋基維奇 助攻 +",
+    "06:58 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "06:48 -",
+    "史密斯 突破上籃不進 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "搶到防守籃板 +",
+    "06:48 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "06:48 -",
+    "videoReview, coachChallenge, +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#12 李家瑞 球出界 +",
+    "06:34 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "06:16 -",
+    "#1 丁恩迪 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#12 李家瑞 個人犯規 +",
+    "06:16 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "06:16 -",
+    "#21 伯朗 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "06:16 -",
+    "史密斯 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "06:16 37 - 30",
+    "#1 丁恩迪 得到兩次罰球 第一罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "06:16 37 - 31",
+    "#1 丁恩迪 第二罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "06:16 -",
+    "#2 米爾納 助攻 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "06:16 -",
+    "#12 李家慷 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "06:16 -",
+    "#1 丁恩迪 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#33 洋基維奇 下場休息 +",
+    "06:16 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#32 湯普森 替換上場 +",
+    "06:16 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#32 湯普森 三分球不進 +",
+    "06:00 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "06:00 -",
+    "搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "05:45 37 - 33",
+    "#25 林正 拋投得分 +2"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "05:45 -",
+    "#2 米爾納 助攻 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#6 王鼎鈞 三分球不進 +",
+    "05:25 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#24 莫里斯 搶到進攻籃板 +",
+    "05:25 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#24 莫里斯 上籃得分 +2",
+    "05:22 39 - 33",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "05:22 -",
+    "#21 伯朗 個人犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#24 莫里斯 造成對手犯規 +",
+    "05:22 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "05:21 -",
+    "#2 米爾納 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "05:21 -",
+    "史密斯 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#24 莫里斯 得到一次罰球 第一罰 罰進 +1",
+    "05:22 40 - 33",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "05:04 -",
+    "#25 林正 上籃不進 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#32 湯普森 阻攻 +",
+    "05:04 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "05:04 -",
+    "搶到進攻籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "04:59 40 - 35",
+    "史密斯 突破上籃得分 +2"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#24 莫里斯 造成對手犯規 +",
+    "04:43 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "04:43 -",
+    "#25 林正 個人犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#24 莫里斯 得到兩次罰球 第一罰 罰進 +1",
+    "04:42 41 - 35",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#24 莫里斯 第二罰 不進 +",
+    "04:42 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "04:42 -",
+    "史密斯 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "04:31 41 - 37",
+    "史密斯 突破上籃得分 +2"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "暫停 +timeOut",
+    "04:30 41 - 37",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "04:30 -",
+    "#6 關達祐 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "04:30 -",
+    "#5 陳將双 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#00 葉惟捷 替換上場 +",
+    "04:30 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#2 張傑瑋 替換上場 +",
+    "04:30 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#6 王鼎鈞 下場休息 +",
+    "04:30 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#12 李家瑞 下場休息 +",
+    "04:30 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#2 張傑瑋 急停跳投得分 +2",
+    "04:15 43 - 37",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "03:59 -",
+    "史密斯 控球失誤 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#24 莫里斯 控球失誤 +",
+    "03:42 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "03:42 -",
+    "#12 李家慷 抄截 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "03:29 -",
+    "史密斯 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#00 葉惟捷 個人犯規 +",
+    "03:29 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "03:29 43 - 38",
+    "史密斯 得到兩次罰球 第一罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "03:29 43 - 39",
+    "史密斯 第二罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#00 葉惟捷 上籃不進 +",
+    "03:07 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "03:07 -",
+    "#21 伯朗 阻攻 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "03:07 -",
+    "跳球 贏 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "03:07 -",
+    "#25 林正 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#33 洋基維奇 替換上場 +",
+    "03:07 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#24 莫里斯 下場休息 +",
+    "03:07 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "03:00 -",
+    "#5 陳將双 控球失誤 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#2 張傑瑋 抄截 +",
+    "03:00 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#32 湯普森 上籃不進 +",
+    "02:49 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#32 湯普森 搶到進攻籃板 +",
+    "02:49 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#32 湯普森 造成對手犯規 +",
+    "02:47 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "02:47 -",
+    "#21 伯朗 個人犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "02:46 -",
+    "#21 伯朗 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "02:46 -",
+    "#2 米爾納 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#32 湯普森 得到兩次罰球 第一罰 不進 +",
+    "02:47 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#32 湯普森 第二罰 不進 +",
+    "02:47 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "02:47 -",
+    "史密斯 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "02:40 -",
+    "史密斯 傳球失誤 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "林秉聖 抄截 +",
+    "02:40 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "林秉聖 傳球失誤 +",
+    "02:35 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "02:35 -",
+    "#25 林正 抄截 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#32 湯普森 犯規flagrant +",
+    "02:35 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "02:35 -",
+    "#25 林正 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "02:35 -",
+    "#25 林正 得到兩次罰球 第一罰 不進 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "02:35 43 - 40",
+    "#25 林正 第二罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "02:26 -",
+    "史密斯 球出界 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#32 湯普森 後仰跳投不進 +",
+    "02:04 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "02:04 -",
+    "#2 米爾納 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "01:54 -",
+    "#2 米爾納 急停跳投不進 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "01:54 -",
+    "#25 林正 搶到進攻籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "01:49 -",
+    "#12 李家慷 三分球不進 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#33 洋基維奇 搶到防守籃板 +",
+    "01:49 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#33 洋基維奇 三分球不進 +",
+    "01:38 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "01:38 -",
+    "搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "01:35 -",
+    "暫停 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#24 莫里斯 替換上場 +",
+    "01:35 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#32 湯普森 下場休息 +",
+    "01:35 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "01:23 -",
+    "#12 李家慷 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#24 莫里斯 個人犯規 +",
+    "01:23 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "01:23 43 - 41",
+    "#12 李家慷 得到兩次罰球 第一罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "01:23 -",
+    "#12 李家慷 第二罰 不進 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#24 莫里斯 搶到防守籃板 +",
+    "01:23 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#24 莫里斯 造成對手犯規 +",
+    "01:04 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "01:04 -",
+    "#12 李家慷 個人犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#24 莫里斯 得到兩次罰球 第一罰 不進 +",
+    "01:04 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#24 莫里斯 第二罰 罰進 +1",
+    "01:04 44 - 41",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "00:53 44 - 43",
+    "#5 陳將双 急停跳投得分 +2"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "林秉聖 三分球得分 +3",
+    "00:30 47 - 43",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#33 洋基維奇 助攻 +",
+    "00:30 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "00:06 -",
+    "#25 林正 reverseLayup不進 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "00:06 -",
+    "#2 米爾納 搶到進攻籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "00:02 -",
+    "#2 米爾納 上籃不進 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "00:02 -",
+    "#2 米爾納 搶到進攻籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "00:02 47 - 45",
+    "#2 米爾納 上籃得分 +2"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "暫停 +timeOut",
+    "00:02 47 - 45",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "00:02 -",
+    "#25 林正 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "",
+    "00:02 -",
+    "#1 丁恩迪 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q2",
+   "cells": [
+    "#24 莫里斯 三分球不進 +",
+    "00:01 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "Q3",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#00 葉惟捷 下場休息 +",
+    "12:00 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#27 張鎮衙 替換上場 +",
+    "12:00 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "12:00 -",
+    "#5 陳將双 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "12:00 -",
+    "#25 林正 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "12:00 -",
+    "#6 關達祐 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "12:00 -",
+    "#1 丁恩迪 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#24 莫里斯 上籃得分 +2",
+    "11:41 49 - 45",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "11:41 -",
+    "#25 林正 個人犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#24 莫里斯 造成對手犯規 +",
+    "11:41 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "林秉聖 助攻 +",
+    "11:41 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#24 莫里斯 得到一次罰球 第一罰 罰進 +1",
+    "11:41 50 - 45",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "11:29 -",
+    "#25 林正 跳投不進 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "11:29 -",
+    "史密斯 搶到進攻籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "11:21 -",
+    "#6 關達祐 突破上籃不進 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#24 莫里斯 阻攻 +",
+    "11:21 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "11:21 -",
+    "#2 米爾納 搶到進攻籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "10:56 -",
+    "#2 米爾納 上籃不進 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#24 莫里斯 搶到防守籃板 +",
+    "10:56 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#2 張傑瑋 突破上籃得分 +2",
+    "10:49 52 - 45",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "10:32 -",
+    "#12 李家慷 傳球失誤 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#33 洋基維奇 抄截 +",
+    "10:32 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "10:23 -",
+    "#12 李家慷 個人犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#24 莫里斯 造成對手犯規 +",
+    "10:23 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#24 莫里斯 得到兩次罰球 第一罰 不進 +",
+    "10:23 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#24 莫里斯 第二罰 罰進 +1",
+    "10:23 53 - 45",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "林秉聖 助攻 +",
+    "10:23 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "10:13 53 - 47",
+    "#6 關達祐 突破上籃得分 +2"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#2 張傑瑋 後撤步投籃不進 +",
+    "09:53 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "09:53 -",
+    "史密斯 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#2 張傑瑋 個人犯規 +",
+    "09:47 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "09:47 -",
+    "史密斯 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "09:35 -",
+    "#2 米爾納 三分外線急停跳投不進 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "搶到防守籃板 +",
+    "09:35 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "林秉聖 跳投不進 +",
+    "09:18 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "09:18 -",
+    "#12 李家慷 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#27 張鎮衙 個人犯規 +",
+    "09:04 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "09:04 -",
+    "史密斯 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "08:54 -",
+    "#5 陳將双 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "08:54 -",
+    "#25 林正 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "08:54 53 - 49",
+    "#2 米爾納 急停跳投得分 +2"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#33 洋基維奇 個人犯規 +",
+    "08:54 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "08:54 -",
+    "#2 米爾納 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "08:53 53 - 50",
+    "#2 米爾納 得到一次罰球 第一罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "08:54 -",
+    "#2 米爾納 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "08:54 -",
+    "#21 伯朗 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#24 莫里斯 傳球失誤 +",
+    "08:40 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "08:40 -",
+    "史密斯 抄截 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "08:36 -",
+    "#5 陳將双 控球失誤 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#2 張傑瑋 抄截 +",
+    "08:36 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#2 張傑瑋 突破上籃得分 +2",
+    "08:31 55 - 50",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "林秉聖 助攻 +",
+    "08:31 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "08:09 -",
+    "#21 伯朗 三分球不進 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#24 莫里斯 搶到防守籃板 +",
+    "08:09 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#27 張鎮衙 三分球不進 +",
+    "07:54 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "07:54 -",
+    "#21 伯朗 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "07:46 55 - 52",
+    "史密斯 拋投得分 +2"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "07:46 -",
+    "史密斯 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#33 洋基維奇 個人犯規 +",
+    "07:46 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "07:46 55 - 53",
+    "史密斯 得到一次罰球 第一罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "林秉聖 後撤步投籃不進 +",
+    "07:28 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "07:28 -",
+    "#6 關達祐 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "07:19 -",
+    "#5 陳將双 三分球不進 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#2 張傑瑋 搶到防守籃板 +",
+    "07:19 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#4 李漢昇 替換上場 +",
+    "07:12 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#33 洋基維奇 下場休息 +",
+    "07:12 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "林秉聖 下場休息 +",
+    "07:12 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#32 湯普森 替換上場 +",
+    "07:12 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#32 湯普森 三分球不進 +",
+    "07:07 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "07:07 -",
+    "史密斯 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "06:54 55 - 55",
+    "#5 陳將双 急停跳投得分 +2"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#24 莫里斯 reverseLayup不進 +",
+    "06:36 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "06:36 -",
+    "史密斯 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "06:26 55 - 58",
+    "#5 陳將双 三分球得分 +3"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "06:26 -",
+    "#6 關達祐 助攻 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "暫停 +",
+    "06:26 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#00 葉惟捷 替換上場 +",
+    "06:26 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#27 張鎮衙 下場休息 +",
+    "06:26 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#00 葉惟捷 三分球不進 +",
+    "06:11 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#24 莫里斯 搶到進攻籃板 +",
+    "06:11 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#24 莫里斯 造成對手犯規 +",
+    "06:07 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "06:07 -",
+    "#5 陳將双 個人犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#24 莫里斯 得到兩次罰球 第一罰 不進 +",
+    "06:07 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#24 莫里斯 第二罰 罰進 +1",
+    "06:07 56 - 58",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "05:55 -",
+    "史密斯 傳球失誤 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#32 湯普森 帶球走步 +",
+    "05:40 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "05:23 56 - 60",
+    "史密斯 alleyOopDunk得分 +2"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "05:23 -",
+    "#5 陳將双 助攻 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#2 張傑瑋 急停跳投得分 +2",
+    "05:04 58 - 60",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "04:49 -",
+    "#12 李家慷 突破上籃不進 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#32 湯普森 搶到防守籃板 +",
+    "04:49 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "04:46 -",
+    "#5 陳將双 個人犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#2 張傑瑋 造成對手犯規 +",
+    "04:46 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#00 葉惟捷 急停跳投不進 +",
+    "04:28 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#32 湯普森 搶到進攻籃板 +",
+    "04:28 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#32 湯普森 上籃得分 +2",
+    "04:23 60 - 60",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "04:06 60 - 63",
+    "#12 李家慷 三分球得分 +3"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "04:06 -",
+    "#5 陳將双 助攻 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#2 張傑瑋 突破上籃得分 +2",
+    "03:50 62 - 63",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "03:43 -",
+    "#12 李家慷 三分球不進 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "03:43 -",
+    "搶到進攻籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "03:42 -",
+    "#21 伯朗 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#24 莫里斯 個人犯規 +",
+    "03:42 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "03:42 62 - 64",
+    "#21 伯朗 得到兩次罰球 第一罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "03:42 62 - 65",
+    "#21 伯朗 第二罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#24 莫里斯 下場休息 +",
+    "03:42 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#33 洋基維奇 替換上場 +",
+    "03:42 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "03:42 -",
+    "#2 米爾納 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "03:42 -",
+    "史密斯 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "03:42 -",
+    "#12 李家慷 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "03:42 -",
+    "#1 丁恩迪 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#4 李漢昇 三分外線急停跳投得分 +3",
+    "03:28 65 - 65",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#4 李漢昇 個人犯規 +",
+    "03:13 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "03:13 -",
+    "#5 陳將双 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "03:13 65 - 67",
+    "#5 陳將双 突破上籃得分 +2"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "03:13 -",
+    "史密斯 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "03:13 -",
+    "#21 伯朗 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "03:13 65 - 68",
+    "#5 陳將双 得到一次罰球 第一罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#2 張傑瑋 急停跳投得分 +2",
+    "03:00 67 - 68",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "02:37 -",
+    "史密斯 急停跳投不進 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "02:37 -",
+    "#6 關達祐 搶到進攻籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "02:30 -",
+    "#5 陳將双 三分球不進 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#2 張傑瑋 搶到防守籃板 +",
+    "02:30 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#2 張傑瑋 造成對手犯規 +",
+    "02:21 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "02:21 -",
+    "#6 關達祐 個人犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#2 張傑瑋 得到兩次罰球 第一罰 罰進 +1",
+    "02:21 68 - 68",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#2 張傑瑋 第二罰 罰進 +1",
+    "02:21 69 - 68",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "林秉聖 替換上場 +",
+    "02:21 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#2 張傑瑋 下場休息 +",
+    "02:21 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "02:04 -",
+    "史密斯 突破上籃不進 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#33 洋基維奇 阻攻 +",
+    "02:04 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#32 湯普森 搶到防守籃板 +",
+    "02:04 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#00 葉惟捷 突破上籃得分 +2",
+    "01:58 71 - 68",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#4 李漢昇 助攻 +",
+    "01:58 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "01:42 -",
+    "#6 關達祐 突破上籃不進 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#32 湯普森 阻攻 +",
+    "01:42 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "01:42 -",
+    "史密斯 搶到進攻籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "01:39 -",
+    "#1 丁恩迪 3Sec 失誤 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#00 葉惟捷 三分球不進 +",
+    "01:23 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "01:23 -",
+    "#6 關達祐 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "01:19 -",
+    "#6 關達祐 控球失誤 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "林秉聖 抄截 +",
+    "01:19 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "00:52 -",
+    "#5 陳將双 阻攻 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "搶到進攻籃板 +",
+    "00:52 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#32 湯普森 上籃不進 +",
+    "00:52 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#33 洋基維奇 拋投不進 +",
+    "00:48 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "00:48 -",
+    "#5 陳將双 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "00:38 -",
+    "#6 關達祐 轉身跳投不進 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "林秉聖 搶到防守籃板 +",
+    "00:38 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#33 洋基維奇 上籃得分 +2",
+    "00:22 73 - 68",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "林秉聖 助攻 +",
+    "00:22 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#33 洋基維奇 犯規categoryTwoTechnical +",
+    "00:21 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "00:21 73 - 69",
+    "#2 米爾納 得到一次罰球 第一罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "00:21 -",
+    "#1 丁恩迪 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "00:21 -",
+    "#12 李家慷 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#24 莫里斯 替換上場 +",
+    "00:21 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#12 李家瑞 替換上場 +",
+    "00:21 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "林秉聖 下場休息 +",
+    "00:21 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#2 張傑瑋 替換上場 +",
+    "00:21 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#32 湯普森 下場休息 +",
+    "00:21 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#33 洋基維奇 下場休息 +",
+    "00:21 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "00:04 -",
+    "#6 關達祐 控球失誤 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#24 莫里斯 下場休息 +",
+    "00:04 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#33 洋基維奇 替換上場 +",
+    "00:04 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "林秉聖 替換上場 +",
+    "00:04 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#2 張傑瑋 下場休息 +",
+    "00:04 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "00:04 -",
+    "#5 陳將双 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "00:04 -",
+    "#25 林正 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "00:04 -",
+    "#2 米爾納 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "00:04 -",
+    "#21 伯朗 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "#4 李漢昇 傳球失誤 +",
+    "00:04 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "00:04 -",
+    "史密斯 抄截 +"
+   ]
+  },
+  {
+   "quarter": "Q3",
+   "cells": [
+    "",
+    "00:04 73 - 71",
+    "史密斯 上籃得分 +2"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "Q4",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#4 李漢昇 下場休息 +",
+    "12:00 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#32 湯普森 替換上場 +",
+    "12:00 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "12:00 -",
+    "#5 陳將双 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "12:00 -",
+    "#25 林正 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "11:48 -",
+    "#6 關達祐 三分球不進 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 搶到防守籃板 +",
+    "11:48 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "11:44 -",
+    "#21 伯朗 個人犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 造成對手犯規 +",
+    "11:44 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#12 李家瑞 三分球不進 +",
+    "11:28 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "搶到進攻籃板 +",
+    "11:28 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#00 葉惟捷 下場休息 +",
+    "11:18 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#2 張傑瑋 替換上場 +",
+    "11:18 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "11:18 -",
+    "#21 伯朗 個人犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#32 湯普森 造成對手犯規 +",
+    "11:18 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "11:18 -",
+    "#25 林正 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "11:18 -",
+    "#21 伯朗 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#32 湯普森 得到兩次罰球 第一罰 罰進 +1",
+    "11:17 74 - 71",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#32 湯普森 第二罰 不進 +",
+    "11:17 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#33 洋基維奇 助攻 +",
+    "11:17 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "11:17 -",
+    "#25 林正 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 個人犯規 +",
+    "11:03 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "11:03 -",
+    "#6 關達祐 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "10:59 -",
+    "#12 李家慷 進攻犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "10:59 -",
+    "#12 李家慷 進攻失誤 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#33 洋基維奇 造成對手犯規 +",
+    "10:59 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "10:40 -",
+    "#25 林正 個人犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 造成對手犯規 +",
+    "10:40 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 三分球得分 +3",
+    "10:40 77 - 71",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 得到一次罰球 第一罰 罰進 +1",
+    "10:40 78 - 71",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#33 洋基維奇 個人犯規 +",
+    "10:30 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "10:30 -",
+    "史密斯 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#24 莫里斯 替換上場 +",
+    "10:30 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#33 洋基維奇 下場休息 +",
+    "10:30 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "10:30 -",
+    "#6 關達祐 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "10:30 -",
+    "#2 米爾納 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#32 湯普森 個人犯規 +",
+    "10:27 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "10:27 -",
+    "#2 米爾納 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "10:27 78 - 72",
+    "#2 米爾納 得到兩次罰球 第一罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "10:27 78 - 73",
+    "#2 米爾納 第二罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#24 莫里斯 3Sec 失誤 +",
+    "10:03 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "09:52 78 - 75",
+    "#5 陳將双 急停跳投得分 +2"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "09:45 -",
+    "#5 陳將双 個人犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#12 李家瑞 造成對手犯規 +",
+    "09:45 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#12 李家瑞 第二罰 不進 +",
+    "09:45 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#12 李家瑞 得到兩次罰球 第一罰 不進 +",
+    "09:45 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "09:45 -",
+    "#12 李家慷 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#2 張傑瑋 個人犯規 +",
+    "09:25 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "09:25 -",
+    "#12 李家慷 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "09:14 78 - 78",
+    "#12 李家慷 三分球得分 +3"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "09:14 -",
+    "#2 米爾納 助攻 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#32 湯普森 造成對手犯規 +",
+    "09:02 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "09:02 -",
+    "史密斯 個人犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#32 湯普森 得到兩次罰球 第一罰 罰進 +1",
+    "09:02 79 - 78",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#32 湯普森 第二罰 罰進 +1",
+    "09:02 80 - 78",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "08:46 80 - 80",
+    "#2 米爾納 後撤步投籃得分 +2"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 三分球不進 +",
+    "08:34 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "08:34 -",
+    "搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "08:09 80 - 82",
+    "#2 米爾納 急停跳投得分 +2"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#32 湯普森 轉身跳投不進 +",
+    "07:41 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "07:41 -",
+    "史密斯 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "07:34 -",
+    "史密斯 控球失誤 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#2 張傑瑋 抄截 +",
+    "07:34 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 三分球不進 +",
+    "07:28 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "07:28 -",
+    "史密斯 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "07:14 -",
+    "#2 米爾納 三分外線急停跳投不進 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#12 李家瑞 搶到防守籃板 +",
+    "07:14 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#24 莫里斯 造成對手犯規 +",
+    "07:08 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "07:08 -",
+    "#12 李家慷 個人犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#33 洋基維奇 替換上場 +",
+    "07:08 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#32 湯普森 下場休息 +",
+    "07:08 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#00 葉惟捷 替換上場 +",
+    "07:08 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#12 李家瑞 下場休息 +",
+    "07:08 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "07:08 -",
+    "#12 李家慷 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "07:08 -",
+    "#6 關達祐 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#24 莫里斯 得到兩次罰球 第一罰 罰進 +1",
+    "07:08 81 - 82",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#24 莫里斯 第二罰 罰進 +1",
+    "07:08 82 - 82",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "06:59 -",
+    "史密斯 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#33 洋基維奇 個人犯規 +",
+    "06:59 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#32 湯普森 替換上場 +",
+    "06:59 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#33 洋基維奇 下場休息 +",
+    "06:59 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "06:59 -",
+    "史密斯 得到兩次罰球 第一罰 不進 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "06:59 -",
+    "史密斯 第二罰 不進 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#32 湯普森 搶到防守籃板 +",
+    "06:59 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#32 湯普森 帶球走步 +",
+    "06:44 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "06:31 82 - 85",
+    "#2 米爾納 三分球得分 +3"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "06:31 -",
+    "#6 關達祐 助攻 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "暫停 +",
+    "06:29 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#32 湯普森 突破上籃得分 +2",
+    "06:13 84 - 85",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "06:00 -",
+    "史密斯 上籃不進 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#32 湯普森 阻攻 +",
+    "06:00 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "06:00 -",
+    "搶到進攻籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "06:00 -",
+    "#5 陳將双 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "06:00 -",
+    "#12 李家慷 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "05:50 -",
+    "#2 米爾納 控球失誤 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 抄截 +",
+    "05:50 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 控球失誤 +",
+    "05:49 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "05:49 -",
+    "#2 米爾納 抄截 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "05:49 -",
+    "#2 米爾納 控球失誤 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 抄截 +",
+    "05:49 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "跳球 贏 +",
+    "05:49 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 突破上籃得分 +2",
+    "05:39 86 - 85",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "05:26 86 - 87",
+    "史密斯 突破上籃得分 +2"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#00 葉惟捷 突破上籃不進 +",
+    "05:03 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "搶到進攻籃板 +",
+    "05:03 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "videoReview, instantReplaySystem, +",
+    "04:59 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#32 湯普森 拋投不進 +",
+    "04:56 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "04:56 -",
+    "#12 李家慷 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "04:46 -",
+    "史密斯 突破上籃不進 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#24 莫里斯 搶到防守籃板 +",
+    "04:46 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#00 葉惟捷 三分球不進 +",
+    "04:36 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "04:36 -",
+    "史密斯 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "04:31 -",
+    "史密斯 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 個人犯規 +",
+    "04:31 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "04:31 86 - 88",
+    "史密斯 得到兩次罰球 第一罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "04:31 86 - 89",
+    "史密斯 第二罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "04:31 -",
+    "#5 陳將双 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "04:31 -",
+    "#6 關達祐 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 videoReview, instantReplaySystem, +",
+    "04:31 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#32 湯普森 三分球不進 +",
+    "04:15 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "04:15 -",
+    "#12 李家慷 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "04:03 -",
+    "史密斯 突破上籃不進 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "04:03 -",
+    "#25 林正 搶到進攻籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "03:52 -",
+    "#5 陳將双 三分外線急停跳投不進 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#24 莫里斯 搶到防守籃板 +",
+    "03:52 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#2 張傑瑋 上籃得分 +2",
+    "03:44 88 - 89",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 助攻 +",
+    "03:44 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "03:40 -",
+    "#25 林正 傳球失誤 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#2 張傑瑋 三分球得分 +3",
+    "03:30 91 - 89",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#24 莫里斯 助攻 +",
+    "03:30 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "03:17 -",
+    "#12 李家慷 三分球不進 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#24 莫里斯 搶到防守籃板 +",
+    "03:17 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 三分外線後仰跳投不進 +",
+    "03:02 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "03:02 -",
+    "搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "03:01 -",
+    "暫停 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "02:46 -",
+    "#2 米爾納 轉身跳投不進 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#32 湯普森 搶到防守籃板 +",
+    "02:46 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#32 湯普森 勾射不進 +",
+    "02:19 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "02:19 -",
+    "史密斯 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "02:13 -",
+    "#2 米爾納 三分球不進 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 搶到防守籃板 +",
+    "02:13 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 跳投得分 +2",
+    "02:02 93 - 89",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#2 張傑瑋 助攻 +",
+    "02:02 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "01:34 -",
+    "暫停 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "01:34 -",
+    "史密斯 拋投不進 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "01:34 -",
+    "搶到進攻籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "01:34 -",
+    "5Sec 失誤 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#2 張傑瑋 後撤步投籃得分 +2",
+    "01:15 95 - 89",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#32 湯普森 助攻 +",
+    "01:15 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "01:10 -",
+    "#5 陳將双 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#00 葉惟捷 個人犯規 +",
+    "01:10 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "01:10 95 - 90",
+    "#5 陳將双 得到兩次罰球 第一罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "01:10 95 - 91",
+    "#5 陳將双 第二罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 造成對手犯規 +",
+    "00:57 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "00:57 -",
+    "#12 李家慷 個人犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "00:57 -",
+    "#6 關達祐 替換上場 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "00:57 -",
+    "#12 李家慷 下場休息 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "搶到進攻籃板 +",
+    "00:57 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 得到兩次罰球 第一罰 罰進 +1",
+    "00:57 96 - 91",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 第二罰 不進 +",
+    "00:57 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 上籃得分 +2",
+    "00:57 98 - 91",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "00:51 -",
+    "#6 關達祐 三分球不進 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "00:51 -",
+    "搶到進攻籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#00 葉惟捷 個人犯規 +",
+    "00:46 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "00:46 -",
+    "#2 米爾納 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "00:46 98 - 92",
+    "#2 米爾納 得到兩次罰球 第一罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "00:46 98 - 93",
+    "#2 米爾納 第二罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 造成對手犯規 +",
+    "00:44 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "00:44 -",
+    "#6 關達祐 個人犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 得到兩次罰球 第一罰 不進 +",
+    "00:44 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 第二罰 罰進 +1",
+    "00:44 99 - 93",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "00:37 -",
+    "#6 關達祐 突破上籃不進 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#24 莫里斯 阻攻 +",
+    "00:37 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "00:37 -",
+    "史密斯 搶到進攻籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "00:34 -",
+    "#5 陳將双 三分球不進 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "00:34 -",
+    "#6 關達祐 搶到進攻籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "00:32 -",
+    "#6 關達祐 上籃不進 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "00:32 -",
+    "史密斯 搶到進攻籃板 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "00:30 99 - 95",
+    "史密斯 上籃得分 +2"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "00:30 -",
+    "史密斯 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "00:30 -",
+    "史密斯 得到一次罰球 第一罰 不進 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#32 湯普森 個人犯規 +",
+    "00:30 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#32 湯普森 搶到防守籃板 +",
+    "00:30 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "00:29 -",
+    "跳球 贏 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "00:29 -",
+    "暫停 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#32 湯普森 控球失誤 +",
+    "00:29 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "00:29 -",
+    "#2 米爾納 抄截 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#32 湯普森 個人犯規 +",
+    "00:26 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "00:26 -",
+    "史密斯 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "00:26 99 - 96",
+    "史密斯 得到兩次罰球 第一罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "00:26 99 - 97",
+    "史密斯 第二罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "00:25 99 - 97",
+    "暫停 +timeOut"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 造成對手犯規 +",
+    "00:24 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "00:24 -",
+    "#5 陳將双 個人犯規 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 得到兩次罰球 第一罰 不進 +",
+    "00:24 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 第二罰 罰進 +1",
+    "00:24 100 - 97",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "00:20 100 - 100",
+    "#25 林正 三分球得分 +3"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "00:20 -",
+    "#2 米爾納 助攻 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 backCourt 失誤 +",
+    "00:08 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "",
+    "00:06 -",
+    "#6 關達祐 backCourt 失誤 +"
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "暫停 +",
+    "00:06 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "林秉聖 三分外線後仰跳投不進 +",
+    "00:01 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#24 莫里斯 搶到進攻籃板 +",
+    "00:01 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "Q4",
+   "cells": [
+    "#24 莫里斯 補籃不進 +",
+    "00:01 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "OT1",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "林秉聖 急停跳投不進 +",
+    "04:46 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "04:46 -",
+    "搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "04:24 -",
+    "#6 關達祐 後仰跳投不進 +"
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "#32 湯普森 搶到防守籃板 +",
+    "04:24 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "#2 張傑瑋 急停跳投不進 +",
+    "04:06 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "04:06 -",
+    "跳球 贏 +"
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "04:06 -",
+    "#2 米爾納 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "03:53 -",
+    "#5 陳將双 控球失誤 +"
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "#24 莫里斯 抄截 +",
+    "03:53 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "03:44 -",
+    "#2 米爾納 阻攻 +"
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "林秉聖 突破上籃不進 +",
+    "03:44 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "#32 湯普森 搶到進攻籃板 +",
+    "03:44 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "#32 湯普森 造成對手犯規 +",
+    "03:42 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "03:42 -",
+    "#5 陳將双 個人犯規 +"
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "#32 湯普森 得到兩次罰球 第一罰 罰進 +1",
+    "03:42 101 - 100",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "#32 湯普森 第二罰 罰進 +1",
+    "03:42 102 - 100",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "03:27 -",
+    "史密斯 傳球失誤 +"
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "#32 湯普森 抄截 +",
+    "03:27 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "#24 莫里斯 上籃不進 +",
+    "03:22 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "03:22 -",
+    "#5 陳將双 阻攻 +"
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "03:22 -",
+    "#5 陳將双 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "03:18 -",
+    "#2 米爾納 造成對手犯規 +"
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "林秉聖 個人犯規 +",
+    "03:18 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "03:18 102 - 101",
+    "#2 米爾納 得到兩次罰球 第一罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "03:18 102 - 102",
+    "#2 米爾納 第二罰 罰進 +1"
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "#2 張傑瑋 拋投得分 +2",
+    "03:00 104 - 102",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "02:42 -",
+    "#6 關達祐 突破上籃不進 +"
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "搶到防守籃板 +",
+    "02:42 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "#2 張傑瑋 三分球不進 +",
+    "02:17 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "02:17 -",
+    "史密斯 搶到防守籃板 +"
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "02:12 -",
+    "#6 關達祐 突破上籃不進 +"
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "#00 葉惟捷 阻攻 +",
+    "02:12 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "#24 莫里斯 搶到防守籃板 +",
+    "02:12 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "林秉聖 控球失誤 +",
+    "01:57 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "01:57 -",
+    "#5 陳將双 抄截 +"
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "01:49 -",
+    "#6 關達祐 進攻犯規 +"
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "01:49 -",
+    "#6 關達祐 進攻失誤 +"
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "#00 葉惟捷 造成對手犯規 +",
+    "01:49 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "林秉聖 控球失誤 +",
+    "01:35 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "01:16 104 - 104",
+    "史密斯 後仰跳投得分 +2"
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "00:53 -",
+    "史密斯 個人犯規 +"
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "#32 湯普森 造成對手犯規 +",
+    "00:53 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "#32 湯普森 得到兩次罰球 第一罰 不進 +",
+    "00:53 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "#32 湯普森 第二罰 罰進 +1",
+    "00:53 105 - 104",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "#2 張傑瑋 助攻 +",
+    "00:53 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "00:33 105 - 104",
+    "暫停 +timeOut"
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "00:30 105 - 106",
+    "史密斯 跳投得分 +2"
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "00:30 -",
+    "#5 陳將双 助攻 +"
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "暫停 +",
+    "00:31 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "#00 葉惟捷 急停跳投得分 +2",
+    "00:19 107 - 106",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "00:14 -",
+    "史密斯 後仰跳投不進 +"
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "#32 湯普森 搶到防守籃板 +",
+    "00:14 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "#32 湯普森 造成對手犯規 +",
+    "00:12 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "00:12 -",
+    "#6 關達祐 個人犯規 +"
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "#32 湯普森 得到兩次罰球 第一罰 不進 +",
+    "00:12 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "#32 湯普森 第二罰 罰進 +1",
+    "00:12 108 - 106",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "00:05 -",
+    "史密斯 控球失誤 +"
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "林秉聖 抄截 +",
+    "00:05 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "林秉聖 造成對手犯規 +",
+    "00:03 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "videoReview, coachChallenge, +",
+    "00:03 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "00:03 -",
+    "史密斯 個人犯規 +"
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "林秉聖 造成對手犯規 +",
+    "00:03 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "林秉聖 得到兩次罰球 第一罰 罰進 +1",
+    "00:03 109 - 106",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "林秉聖 第二罰 不進 +",
+    "00:03 -",
+    ""
+   ]
+  },
+  {
+   "quarter": "OT1",
+   "cells": [
+    "",
+    "00:03 -",
+    "史密斯 搶到防守籃板 +"
+   ]
+  }
+ ]
+}
