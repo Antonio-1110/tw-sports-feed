@@ -1,50 +1,26 @@
 {
- "plg_box723": {
-  "url": "https://pleagueofficial.com/api/boxscore.preciser.php?id=723&away_tab=total&home_tab=total",
+ "plglogo_1": {
+  "url": "https://d36fypkbmmogz6.cloudfront.net/upload/p_team/logo_1_1730454157.png",
   "status": 200,
-  "ct": "text/html; charset=utf-8",
-  "bytes": 18455
+  "ct": "image/png",
+  "bytes": 5950
  },
- "plg_box723_q1": {
-  "url": "https://pleagueofficial.com/api/boxscore.preciser.php?id=723&away_tab=q1&home_tab=q1",
+ "plglogo_2": {
+  "url": "https://d36fypkbmmogz6.cloudfront.net/upload/p_team/logo_2_1730454167.png",
   "status": 200,
-  "ct": "text/html; charset=utf-8",
-  "bytes": 18040
+  "ct": "image/png",
+  "bytes": 10211
  },
- "plg_game723": {
-  "url": "https://pleagueofficial.com/game/723",
+ "plglogo_7": {
+  "url": "https://d36fypkbmmogz6.cloudfront.net/upload/p_team/logo_7_1760078282.png",
   "status": 200,
-  "ct": "text/html; charset=utf-8",
-  "bytes": 710963
+  "ct": "image/png",
+  "bytes": 22730
  },
- "tpvl_match18": {
-  "url": "https://tpvl.tw/matches/2026-27-g18",
+ "plglogo_8": {
+  "url": "https://d36fypkbmmogz6.cloudfront.net/upload/p_team/logo_8_1760078581.png",
   "status": 200,
-  "ct": "text/html; charset=utf-8",
-  "bytes": 1038828
- },
- "cpbl_root": {
-  "url": "https://www.cpbl.com.tw/",
-  "status": 200,
-  "ct": "text/html; charset=utf-8",
-  "bytes": 174937
- },
- "cpbl_schedule": {
-  "url": "https://www.cpbl.com.tw/schedule",
-  "status": 404,
-  "ct": "text/plain",
-  "bytes": 10
- },
- "cpbl_box": {
-  "url": "https://www.cpbl.com.tw/box",
-  "status": 404,
-  "ct": "text/plain",
-  "bytes": 10
- },
- "cpbl_standings": {
-  "url": "https://www.cpbl.com.tw/standings/season",
-  "status": 404,
-  "ct": "text/plain",
-  "bytes": 10
+  "ct": "image/png",
+  "bytes": 13604
  }
 }
