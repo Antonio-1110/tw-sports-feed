@@ -70,12 +70,50 @@ def run_results(lookback_days=2):
         rotation["n"] += 1
         posted.append(g["id"])
         new.append((g["id"], layout, len(paths)))
+    new += run_plg_results(posted, rotation, today, lookback_days)
     save("posted_results.json", posted)
     save("layout_rotation.json", rotation)
     hist = ROOT / "render" / "headline_history.json"
     if hist.exists():
         shutil.copy(hist, STATE / "headline_history.json")
     print("new result posts:", new or "none")
+
+
+def run_plg_results(posted, rotation, today, lookback_days):
+    """PLG result carousels, same renderer (PLG ids are stored as "plg-<id>" in posted_results)."""
+    import render  # noqa: E402
+    sys.path.insert(0, str(ROOT / "sources"))
+    import plg, plg_adapter  # noqa: E401,E402
+    new = []
+    try:
+        sched = plg.schedule()
+    except Exception as e:  # noqa: BLE001
+        print("plg schedule failed", e)
+        return new
+    for g in sched:
+        key = f"plg-{g['id']}"
+        if g["status"] != "COMPLETED" or key in posted or (today - dt.date.fromisoformat(g["date"])).days > lookback_days:
+            continue
+        try:
+            res = plg.result(g["id"])
+        except Exception as e:  # noqa: BLE001
+            print("skip", key, e)
+            continue
+        if not res["is_final"]:
+            print("not final yet", key, res["checks"])
+            continue
+        r = plg_adapter.to_result(res, g, sched)
+        folder = OUT / "results" / f"{g['date']}_plg_{g['id']}"
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "data.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
+        layout = render.LAYOUTS[rotation["n"] % len(render.LAYOUTS)]
+        os.chdir(ROOT / "render")
+        paths = render.render(str(folder / "data.json"), str(folder), layout=layout)
+        os.chdir(ROOT)
+        rotation["n"] += 1
+        posted.append(key)
+        new.append((key, layout, len(paths)))
+    return new
 
 
 def add_history(r, game_id):

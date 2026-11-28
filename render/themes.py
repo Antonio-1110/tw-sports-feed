@@ -72,7 +72,7 @@ def paper_cover(r):
 <div style="position:absolute;left:64px;right:64px;top:850px">{lead_tracker(r)}</div>
 <div style="position:absolute;left:64px;right:64px;bottom:48px;display:flex;justify-content:space-between;font-size:24px;color:#555;
  border-top:2px solid #111;padding-top:18px"><span>{r['venue']}{att}</span><span class="brand" style="color:#111">@YOUR_ACCOUNT　滑看每節 →</span></div>"""
-    return paper_frame(body, "FINAL", f"TPBL · {r['date'].replace('-', '.')}")
+    return paper_frame(body, "FINAL", f"{r.get('league_label', 'TPBL')} · {r['date'].replace('-', '.')}")
 
 
 def paper_quarter(r, i):
@@ -125,7 +125,7 @@ def poster_cover(r):
 <div class="bg" style="background:linear-gradient(160deg,rgba(255,255,255,.12) 0 38%,transparent 38% 100%)"></div>
 <div class="streaks" style="opacity:.08"></div>
 <div style="position:absolute;left:0;right:0;top:0;height:120px;background:#0a0a0d;display:flex;align-items:center;justify-content:space-between;padding:0 64px;
- font-family:Chakra;font-size:28px;letter-spacing:4px"><span>FINAL</span><span>TPBL · {r['date'].replace('-', '.')}</span></div>
+ font-family:Chakra;font-size:28px;letter-spacing:4px"><span>FINAL</span><span>{r.get('league_label', 'TPBL')} · {r['date'].replace('-', '.')}</span></div>
 <div style="position:absolute;left:64px;right:64px;top:170px">
  <div style="display:inline-block;background:#0a0a0d;padding:10px 24px;font-size:{fit(head, 84, 900)}px;font-weight:900;white-space:nowrap">{head}</div>
  <div style="font-size:{fit(sub, 34)}px;white-space:nowrap;margin-top:20px;font-weight:700">{sub}</div></div>

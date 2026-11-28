@@ -23,6 +23,11 @@ TEAM_STYLE = {  # short name, main colour (backgrounds), accent (text/pills on d
     "lioneers": ("攻城獅", "#6b3fa0", "#c9a8ff"),
     "dreamers": ("夢想家", "#0f4d34", "#f2f2f2"),
     "aquas":    ("海神",   "#0e9fc4", "#7ee8ff"),
+    # PLG (colours sampled from each club's logo)
+    "braves":     ("勇士",   "#0b2a63", "#3fd3d3"),
+    "pilots":     ("領航猿", "#e05a00", "#ffb27a"),
+    "ghosthawks": ("獵鷹",   "#a81830", "#ff8a9a"),
+    "ark":        ("方舟",   "#18a878", "#8ff0c8"),
 }
 
 # Each team's colour combination, main colour first (used for stripes and bands)
@@ -34,6 +39,10 @@ TEAM_PALETTE = {
     "lioneers": ["#6b3fa0", "#ffffff"],              # purple / white
     "dreamers": ["#0f4d34", "#f2f2f2", "#111111"],   # deep green / white / black
     "aquas":    ["#0e9fc4", "#0b2545"],              # cyan / navy
+    "braves":     ["#0b2a63", "#00a3a3", "#ffffff"],   # navy / teal / white
+    "pilots":     ["#e05a00", "#0b0b4f", "#ffffff"],   # orange / navy / white
+    "ghosthawks": ["#a81830", "#111111"],              # crimson / black
+    "ark":        ["#18a878", "#111111", "#f2f2f2"],   # green / black / white
 }
 
 
@@ -90,7 +99,7 @@ def short(r, side):
 
 
 def header(r, label, cover=False):
-    right = f"<span>TPBL · {r['date'].replace('-', '.')}</span>" if cover else ""
+    right = f"<span>{r.get('league_label', 'TPBL')} · {r['date'].replace('-', '.')}</span>" if cover else ""
     return f"""<div class="top"><span class="pill">{label}</span>{right}</div>"""
 
 

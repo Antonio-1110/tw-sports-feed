@@ -9,6 +9,7 @@ add facts.
 TEAM_SHORT = {
     "lioneers": "攻城獅", "dreamers": "夢想家", "kings": "國王", "dea": "特攻",
     "aquas": "海神", "mars": "戰神", "leopards": "雲豹",
+    "braves": "勇士", "pilots": "領航猿", "ghosthawks": "獵鷹", "ark": "方舟",
 }
 NUM = "零一二三四五六七八九十"
 
@@ -137,7 +138,7 @@ def player_insights(r, i, accent):
                 else:
                     cands.append(("threes", f"{nm}單節 {tm} 記三分", tm * 6, f"{nm}外線{zh_num(tm)}響"))
             if fm >= 4 and fm / fa >= 0.75:
-                cands.append(("eff", f"{nm}出手 {fa} 次命中 {fm} 球", fm * 4, f"{nm} {fa} 投 {fm} 中"))
+                cands.append(("eff", f"{nm}出手 {fa} 次命中 {fm} 球", fm * 4, f"{nm}彈無虛發" if fm == fa else f"{nm}出手精準"))
             if x["pts"] >= 8 and nm not in shown:
                 cands.append(("second", f"{nm}也拿下 {x['pts']} 分", x["pts"], f"{nm}挺身而出"))
             if x["reb"] >= 5:
