@@ -1,57 +1,27 @@
 {
- "plg_game722": {
-  "url": "https://pleagueofficial.com/game/722",
+ "plg_box723": {
+  "url": "https://pleagueofficial.com/api/boxscore.preciser.php?id=723&away_tab=total&home_tab=total",
   "status": 200,
   "ct": "text/html; charset=utf-8",
-  "bytes": 710247
+  "bytes": 18455
  },
- "plg_gamejs": {
-  "url": "https://pleagueofficial.com/js/game.js?1794935541",
-  "status": 200,
-  "ct": "application/javascript",
-  "bytes": 38680
- },
- "plg_box722": {
-  "url": "https://pleagueofficial.com/api/boxscore.preciser.php?id=722",
+ "plg_box723_q1": {
+  "url": "https://pleagueofficial.com/api/boxscore.preciser.php?id=723&away_tab=q1&home_tab=q1",
   "status": 200,
   "ct": "text/html; charset=utf-8",
-  "bytes": 769
+  "bytes": 18040
  },
- "plg_schedule_full": {
-  "url": "https://pleagueofficial.com/schedule-regular-season",
+ "plg_game723": {
+  "url": "https://pleagueofficial.com/game/723",
   "status": 200,
   "ct": "text/html; charset=utf-8",
-  "bytes": 880460
+  "bytes": 710963
  },
- "plg_stats": {
-  "url": "https://pleagueofficial.com/stat-player",
+ "tpvl_match18": {
+  "url": "https://tpvl.tw/matches/2026-27-g18",
   "status": 200,
   "ct": "text/html; charset=utf-8",
-  "bytes": 823977
- },
- "tpvl_matches": {
-  "url": "https://tpvl.tw/matches",
-  "status": 200,
-  "ct": "text/html; charset=utf-8",
-  "bytes": 646156
- },
- "tpvl_match21": {
-  "url": "https://tpvl.tw/matches/2026-27-g21",
-  "status": 200,
-  "ct": "text/html; charset=utf-8",
-  "bytes": 596112
- },
- "tpvl_standings": {
-  "url": "https://tpvl.tw/standings",
-  "status": 200,
-  "ct": "text/html; charset=utf-8",
-  "bytes": 483452
- },
- "tpvl_stats": {
-  "url": "https://tpvl.tw/stats",
-  "status": 200,
-  "ct": "text/html; charset=utf-8",
-  "bytes": 633293
+  "bytes": 1038828
  },
  "cpbl_root": {
   "url": "https://www.cpbl.com.tw/",
@@ -59,22 +29,22 @@
   "ct": "text/html; charset=utf-8",
   "bytes": 174937
  },
- "cpbl_nowww": {
-  "url": "https://cpbl.com.tw/",
-  "status": 200,
-  "ct": "text/html; charset=utf-8",
-  "bytes": 174937
- },
- "cpbl_en": {
-  "url": "https://en.cpbl.com.tw/",
+ "cpbl_schedule": {
+  "url": "https://www.cpbl.com.tw/schedule",
   "status": 404,
   "ct": "text/plain",
   "bytes": 10
  },
- "tvl_schedule": {
-  "url": "https://www.ctvba.org.tw/schedule",
+ "cpbl_box": {
+  "url": "https://www.cpbl.com.tw/box",
   "status": 404,
-  "ct": "text/html; charset=UTF-8",
-  "bytes": 1130
+  "ct": "text/plain",
+  "bytes": 10
+ },
+ "cpbl_standings": {
+  "url": "https://www.cpbl.com.tw/standings/season",
+  "status": 404,
+  "ct": "text/plain",
+  "bytes": 10
  }
 }
