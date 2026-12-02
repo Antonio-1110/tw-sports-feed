@@ -106,7 +106,7 @@ def game_angles(db, game_id):
             facts.append(best_fact)
 
     # ---- game flow from play-by-play
-    flow = history.game_flow(db, game_id)
+    flow = checked_flow(db, game_id, g)
     if flow:
         d = flow["winner_max_deficit"]
         if d >= 10:
@@ -121,6 +121,18 @@ def game_angles(db, game_id):
             facts.append(dict(kind="run", score=6, side=br["side"], player=None,
                               head=f"{T}打出{br['pts']}比0攻勢", sub=f"{T}一波 {br['pts']}–0 攻勢"))
     return sorted(facts, key=lambda f: (-f["score"], -f.get("val", 0)))
+
+
+def checked_flow(db, game_id, g=None):
+    """Play-by-play facts only if replaying it lands on the official final score."""
+    flow = history.game_flow(db, game_id)
+    if not flow:
+        return None
+    g = g or dict(db.execute("SELECT home_pts, away_pts FROM games WHERE game_id=?", (game_id,)).fetchone())
+    if list(flow["final"]) != [g["home_pts"], g["away_pts"]]:
+        print(f"pbp for {game_id} ends {flow['final']}, box says {g['home_pts']}-{g['away_pts']}: not used")
+        return None
+    return flow
 
 
 def quarter_runs(flow):
