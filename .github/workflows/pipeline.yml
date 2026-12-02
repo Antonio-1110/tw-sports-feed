@@ -3,7 +3,8 @@ name: pipeline
 on:
   schedule:
     # Taiwan time = UTC+8
-    - cron: "5,35 9-16 * * *"     # results: every 30 min, 17:05–00:35 Taiwan time (games end ~16:30–21:30)
+    - cron: "*/15 9-17 * * *"     # results: every 15 min, 17:00–01:45 Taiwan time (games end ~16:30–21:30)
+    - cron: "40 0,4 * * *"        # results catch-up 08:40 / 12:40 Taiwan time (GitHub often drops scheduled runs)
     - cron: "17 1 * * 1,4"        # stories: Mon + Thu 09:17 Taiwan time
   workflow_dispatch:
     inputs:
