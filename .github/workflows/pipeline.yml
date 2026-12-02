@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       job:
-        description: "results, stories, history, leagues or probe"
+        description: "results, stories, history, leagues, igcheck or probe"
         default: "results"
 
 concurrency:
@@ -36,7 +36,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-cjk-extra > /dev/null
-          pip install -q requests playwright beautifulsoup4
+          pip install -q requests playwright beautifulsoup4 pillow
           cd render && npm install --silent
 
       - name: Pick job
@@ -58,6 +58,10 @@ jobs:
         run: |
           if [ "${{ steps.job.outputs.name }}" = "probe" ]; then python probe/fetch.py; else python pipeline.py ${{ steps.job.outputs.name }}; fi
 
+      - name: Prepare Instagram images
+        if: steps.job.outputs.name == 'results'
+        run: python publish.py prepare
+
       - name: Commit outputs
         run: |
           git config user.name "pipeline-bot"
@@ -67,3 +71,16 @@ jobs:
             git commit -q -m "pipeline: ${{ steps.job.outputs.name }} $(date +%F_%H%M)"
             git pull -q --rebase && git push -q
           fi
+
+      - name: Publish to Instagram
+        if: steps.job.outputs.name == 'results' || steps.job.outputs.name == 'igcheck'
+        env:
+          TZ: Asia/Taipei
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: "17841456820490649"
+          IG_PUBLISH: ${{ vars.IG_PUBLISH }}
+        run: |
+          if [ "${{ steps.job.outputs.name }}" = "igcheck" ]; then python publish.py check; exit 0; fi
+          python publish.py results
+          git add -A state
+          if ! git diff --cached --quiet; then git commit -q -m "pipeline: published $(date +%F_%H%M)"; git pull -q --rebase && git push -q; fi

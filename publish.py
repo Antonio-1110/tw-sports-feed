@@ -1,0 +1,185 @@
+"""
+Publish result carousels to Instagram (Instagram API, Unified login, system-user token).
+
+  python publish.py check      -> verify the token + account, show the publishing quota (no posting)
+  python publish.py results    -> publish result folders not yet published (only when IG_PUBLISH=on;
+                                  otherwise a dry run that prints the caption and image URLs)
+
+Images are served from raw.githubusercontent.com at the pushed commit, so this runs AFTER the
+outputs are committed and pushed. Instagram needs JPEG, so render step slides are converted here.
+Env: IG_TOKEN (secret), IG_USER_ID, GITHUB_REPOSITORY, IG_PUBLISH ("on" to post).
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import os
+import pathlib
+import subprocess
+import sys
+import time
+
+import requests
+
+ROOT = pathlib.Path(__file__).resolve().parent
+STATE = ROOT / "state"
+OUT = ROOT / "outputs" / "results"
+API = "https://graph.facebook.com/v23.0"
+MAX_AGE_DAYS = 2          # never post a result older than this
+HASHTAG_MAX = 5
+
+
+def token():
+    t = os.environ.get("IG_TOKEN", "").strip()
+    if not t:
+        sys.exit("IG_TOKEN secret is not set")
+    return t
+
+
+def ig_user():
+    return os.environ.get("IG_USER_ID", "17841456820490649")
+
+
+def call(method, path, **params):
+    params["access_token"] = token()
+    r = requests.request(method, f"{API}/{path}", params=params if method == "GET" else None,
+                         data=params if method != "GET" else None, timeout=60)
+    try:
+        j = r.json()
+    except ValueError:
+        j = {"raw": r.text[:300]}
+    if r.status_code >= 400 or "error" in j:
+        err = j.get("error", j)
+        raise RuntimeError(f"{method} {path}: {err.get('message', err) if isinstance(err, dict) else err}")
+    return j
+
+
+def check():
+    me = call("GET", ig_user(), fields="username,name,media_count,followers_count")
+    print("account:", {k: me.get(k) for k in ("username", "name", "media_count", "followers_count")})
+    try:
+        lim = call("GET", f"{ig_user()}/content_publishing_limit", fields="config,quota_usage")
+        print("publishing limit:", lim.get("data"))
+    except RuntimeError as e:
+        print("limit check failed:", e)
+    print("IG_PUBLISH =", os.environ.get("IG_PUBLISH", "(not set: dry run)"))
+
+
+# ---------------------------------------------------------------- caption
+def caption(r, plan):
+    L = lambda s: r[s]["name"]  # noqa: E731
+    head, sub = plan.get("cover", ["", ""])
+    a, h = r["away_score"], r["home_score"]
+    lines = [head]
+    if sub:
+        lines.append(sub.replace("　", "\n"))
+    lines.append("")
+    lines.append(f"{L('away')} {a} : {h} {L('home')}（終場）")
+    per = "｜".join(f"{p['label'].replace('OT2', '二延').replace('OT', '延長')} {p['away_pts']}-{p['home_pts']}" for p in r["periods"])
+    lines.append(per)
+    for side in ("away", "home"):
+        box = sorted(r.get("box", {}).get(side, []), key=lambda x: -x["pts"])
+        if box:
+            b = box[0]
+            lines.append(f"{L(side)}｜{b['name']} {b['pts']}分 {b['reb']}籃板 {b['ast']}助攻")
+    where = r.get("venue") or ""
+    if r.get("attendance"):
+        where += f"・觀眾 {r['attendance']:,} 人"
+    lines.append(f"{r['date'].replace('-', '/')} {where}".strip())
+    lines.append("")
+    lines.append("滑看每節重點 →")
+    league = r.get("league_label", "TPBL")
+    tags = [league, "台灣籃球", L("away").replace(" ", ""), L("home").replace(" ", "")]
+    lines.append(" ".join("#" + t for t in tags[:HASHTAG_MAX]))
+    lines.append("（非官方帳號・數據來源：聯盟官網）")
+    return "\n".join(lines)[:2100]
+
+
+# ---------------------------------------------------------------- publish
+def jpegs(folder):
+    from PIL import Image
+    out = []
+    for p in sorted(folder.glob("*.png")):
+        j = p.with_suffix(".jpg")
+        if not j.exists():
+            Image.open(p).convert("RGB").save(j, quality=92)
+        out.append(j)
+    return out
+
+
+def raw_url(path, sha):
+    repo = os.environ.get("GITHUB_REPOSITORY", "Antonio-1110/tw-sports-feed")
+    return f"https://raw.githubusercontent.com/{repo}/{sha}/{path.relative_to(ROOT).as_posix()}"
+
+
+def wait_ready(cid, tries=30):
+    for _ in range(tries):
+        s = call("GET", cid, fields="status_code").get("status_code")
+        if s == "FINISHED":
+            return
+        if s in ("ERROR", "EXPIRED"):
+            raise RuntimeError(f"container {cid} {s}")
+        time.sleep(4)
+    raise RuntimeError(f"container {cid} not ready")
+
+
+def publish_carousel(urls, text):
+    kids = []
+    for u in urls[:20]:
+        kids.append(call("POST", f"{ig_user()}/media", image_url=u, is_carousel_item="true")["id"])
+    for k in kids:
+        wait_ready(k)
+    parent = call("POST", f"{ig_user()}/media", media_type="CAROUSEL", children=",".join(kids), caption=text)["id"]
+    wait_ready(parent)
+    return call("POST", f"{ig_user()}/media_publish", creation_id=parent)["id"]
+
+
+def prepare():
+    """Before commit: make JPEGs for result folders that still need publishing."""
+    done = set(json.loads((STATE / "published_ig.json").read_text()) if (STATE / "published_ig.json").exists() else [])
+    for f in sorted(OUT.glob("*")):
+        if f.is_dir() and f.name not in done:
+            jpegs(f)
+
+
+def results():
+    pub_path = STATE / "published_ig.json"
+    if not pub_path.exists():
+        # first run: everything rendered before publishing existed counts as handled
+        pub_path.write_text(json.dumps(sorted(f.name for f in OUT.glob("*") if f.is_dir()), indent=1))
+        print("initialised published list with existing folders; nothing posted")
+        return
+    done = json.loads(pub_path.read_text())
+    live = os.environ.get("IG_PUBLISH", "").lower() == "on"
+    sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
+    today = dt.date.today()
+    for f in sorted(OUT.glob("*")):
+        if not f.is_dir() or f.name in done:
+            continue
+        r = json.loads((f / "data.json").read_text(encoding="utf-8"))
+        if (today - dt.date.fromisoformat(r["date"])).days > MAX_AGE_DAYS:
+            print("too old, skipping", f.name)
+            done.append(f.name)
+            continue
+        plan = json.loads((f / "plan.json").read_text(encoding="utf-8")) if (f / "plan.json").exists() else {}
+        imgs = sorted(f.glob("*.jpg"))
+        if not imgs:
+            print("no jpgs yet (run prepare before commit)", f.name)
+            continue
+        urls = [raw_url(p, sha) for p in imgs]
+        text = caption(r, plan)
+        print(f"--- {f.name} ({len(urls)} slides)\n{text}\n{urls[0]}")
+        if not live:
+            continue
+        try:
+            mid = publish_carousel(urls, text)
+            print("published", f.name, mid)
+            done.append(f.name)
+        except RuntimeError as e:
+            print("publish failed", f.name, e)   # retried next run
+    pub_path.write_text(json.dumps(done, indent=1))
+
+
+if __name__ == "__main__":
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "check"
+    {"check": check, "results": results, "prepare": prepare}[cmd]()

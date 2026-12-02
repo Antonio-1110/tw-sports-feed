@@ -235,6 +235,9 @@ def render(result_path, out_dir, art=None, layout="auto"):
     recent = [ph for h in hist[-10:] for ph in h["phrases"]]
     plan = narrative.plan(r, recent)
     hist.append({"game_id": r["game_id"], "phrases": plan["phrases"]})
+    pathlib.Path(out_dir).mkdir(parents=True, exist_ok=True)
+    (pathlib.Path(out_dir) / "plan.json").write_text(json.dumps(
+        {"cover": list(plan["cover"]), "periods": [list(x[:2]) for x in plan["periods"]]}, ensure_ascii=False, indent=1), encoding="utf-8")
     hist_path.write_text(json.dumps(hist[-50:], ensure_ascii=False, indent=1), encoding="utf-8")
     layout = pick_layout(r) if layout == "auto" else layout
     if layout == "split":

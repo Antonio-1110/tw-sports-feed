@@ -220,4 +220,4 @@ if __name__ == "__main__":
         shutil.copy(STATE / "headline_history.json", ROOT / "render" / "headline_history.json")
     cmd = sys.argv[1] if len(sys.argv) > 1 else "results"
     {"results": run_results, "stories": run_stories,
-     "history": lambda: run_history(full=True), "leagues": run_leagues}[cmd]()
+     "history": lambda: run_history(full=True), "leagues": run_leagues, "igcheck": lambda: None}[cmd]()
