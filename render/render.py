@@ -105,10 +105,10 @@ def header(r, label, cover=False):
 
 def footer(r, cover=False):
     if not cover:
-        return """<div class="brand" style="position:absolute;bottom:56px;right:64px;font-size:22px;opacity:.55">@YOUR_ACCOUNT</div>"""
+        return """<div class="brand" style="position:absolute;bottom:56px;right:64px;font-size:22px;opacity:.55">@pro_sport.taiwan</div>"""
     att = f" · 觀眾 {r['attendance']:,} 人" if r.get("attendance") else ""
     return f"""<div class="foot"><span>{r['venue']}{att}</span>
-<span class="brand">@YOUR_ACCOUNT　滑看每節 →</span></div>"""
+<span class="brand">@pro_sport.taiwan　滑看每節 →</span></div>"""
 
 
 def score_row(name, score, color, win):

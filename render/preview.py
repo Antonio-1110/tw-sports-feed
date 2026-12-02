@@ -195,7 +195,7 @@ def story_html(g, schedule=(), post=None, asof=None):
 </div>
 <div style="position:absolute;left:72px;right:72px;top:1545px;height:140px;border:3px dashed rgba(255,255,255,.35);border-radius:28px;
  display:flex;align-items:center;justify-content:center;font-size:34px;color:rgba(255,255,255,.75)">點下方連結，一鍵加入行事曆 ↓</div>
-<div class="brand" style="position:absolute;bottom:130px;right:72px;font-size:24px;opacity:.6">@YOUR_ACCOUNT</div>
+<div class="brand" style="position:absolute;bottom:130px;right:72px;font-size:24px;opacity:.6">@pro_sport.taiwan</div>
 </div>"""
 
 
