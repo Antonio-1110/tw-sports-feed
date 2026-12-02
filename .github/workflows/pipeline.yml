@@ -79,7 +79,7 @@ jobs:
           TZ: Asia/Taipei
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: "17841456820490649"
-          IG_PUBLISH: ${{ vars.IG_PUBLISH }}
+          IG_PUBLISH: ${{ vars.IG_PUBLISH || 'on' }}   # set repo variable IG_PUBLISH=off to pause posting
         run: |
           if [ "${{ steps.job.outputs.name }}" = "igcheck" ]; then python publish.py check; exit 0; fi
           python publish.py results
