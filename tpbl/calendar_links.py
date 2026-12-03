@@ -100,7 +100,8 @@ def ics_for_games(games, cal_name="TPBL 賽程"):
 
 def ics_name(g):
     """Readable, ASCII-only file name, e.g. tpbl-20261204-dea-vs-kings.ics (what phones show when saving it)."""
-    return f"tpbl-{g['date'].replace('-', '')}-{g['away']['key']}-vs-{g['home']['key']}.ics"
+    from naming import game_slug
+    return game_slug("tpbl", g["date"], g["away"]["key"], g["home"]["key"]) + ".ics"
 
 
 def write_outputs(games, out_dir, base_url="https://YOUR_SITE"):

@@ -4,7 +4,7 @@ Upcoming-game kit for the weekly Meta Business Suite session.
   python preview.py ../fixtures/upcoming_week.json week_out https://USER.github.io/REPO
 
 Writes into week_out/:
-  stories/<game_id>.png      1080x1920 story, bottom area left free for the link sticker
+  stories/tpbl-YYYYMMDD-<away>-vs-<home>.png      1080x1920 story, bottom area left free for the link sticker
   site/g/<game_id>.html      page the link sticker points to (Google + Apple/Outlook buttons)
   site/games/<id>.ics, site/teams/<team>.ics, site/league.ics   calendar files (calendar_links.py)
   site/index.html            bio page: subscribe to a team's whole season + this week's games
@@ -268,7 +268,7 @@ def checklist(plan, base, story_dir):
             later.append(f"<tr><td><b>{a} vs {h}</b></td><td>{g['date']} {g['time']}</td><td>{note}</td></tr>")
             continue
         link = sticker_url(g, base)
-        rows.append(f"""<tr><td><img src="{story_dir}/{g['game_id']}.png" width="135"></td>
+        rows.append(f"""<tr><td><img src="{story_dir}/{cal.ics_name(g)[:-4]}.png" width="135"></td>
 <td><b>{a} vs {h}</b><br>{g['date']} {g['time']}<br>{html.escape(g['venue'])}</td>
 <td><b>{post:%m/%d %H:%M}</b></td>
 <td><code>{link}</code><br><button onclick="navigator.clipboard.writeText('{link}')">複製連結</button></td>
@@ -308,7 +308,7 @@ def build(games_path, out, base, data_time=None):
             body = story_html(g, games, post, asof=data_time)
             pg.set_content(f"<html><head><meta charset=utf-8><style>{CSS}body{{height:1920px}}</style></head><body>{body}</body></html>")
             pg.wait_for_timeout(150)
-            pg.screenshot(path=f"{out}/stories/{g['game_id']}.png")
+            pg.screenshot(path=f"{out}/stories/{cal.ics_name(g)[:-4]}.png")
         b.close()
     return plan
 

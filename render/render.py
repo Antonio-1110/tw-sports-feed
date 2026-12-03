@@ -10,6 +10,7 @@ behind the score; otherwise a generated team-colour background is drawn.
 import json, sys, os, base64, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent / "tpbl"))
 import narrative
+import naming
 from playwright.sync_api import sync_playwright
 
 HERE = pathlib.Path(__file__).parent
@@ -254,7 +255,7 @@ def render(result_path, out_dir, art=None, layout="auto"):
         for n, body in enumerate(slides, 1):
             pg.set_content(f"<html><head><meta charset=utf-8><style>{CSS}</style></head><body>{body}</body></html>")
             pg.wait_for_timeout(150)
-            path = os.path.join(out_dir, f"{r['game_id']}_{layout}_{n:02d}.png")
+            path = os.path.join(out_dir, f"{naming.result_slug(r)}_{n:02d}.png")
             pg.screenshot(path=path)
             paths.append(path)
         b.close()

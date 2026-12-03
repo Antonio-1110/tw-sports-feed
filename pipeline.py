@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT / "tpbl"))
 sys.path.insert(0, str(ROOT / "render"))
 
 import tpbl_scraper as tpbl  # noqa: E402
+import naming  # noqa: E402
 
 STATE = ROOT / "state"
 OUT = ROOT / "outputs"
@@ -60,7 +61,7 @@ def run_results(lookback_days=2):
             print("not final yet", g["id"], [k for k, v in r["checks"].items() if not v])
             continue
         add_history(r, g["id"])
-        folder = OUT / "results" / f"{g['game_date']}_{g['id']}"
+        folder = OUT / "results" / naming.result_slug(r)
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "data.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
         layout = render.LAYOUTS[rotation["n"] % len(render.LAYOUTS)]
@@ -104,7 +105,7 @@ def run_plg_results(posted, rotation, today, lookback_days):
             print("not final yet", key, res["checks"])
             continue
         r = plg_adapter.to_result(res, g, sched)
-        folder = OUT / "results" / f"{g['date']}_plg_{g['id']}"
+        folder = OUT / "results" / naming.result_slug(r)
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "data.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
         layout = render.LAYOUTS[rotation["n"] % len(render.LAYOUTS)]
