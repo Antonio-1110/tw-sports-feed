@@ -74,6 +74,7 @@ def run_results(lookback_days=2):
     new += run_plg_results(posted, rotation, today, lookback_days)
     new += run_tpvl_results(posted, today, lookback_days)
     new += run_tvl_results(posted, today, lookback_days)
+    prune_outputs()
     write_schedule_cache()
     save("posted_results.json", posted)
     save("layout_rotation.json", rotation)
@@ -228,6 +229,28 @@ def run_history(full=False):
     return db
 
 
+KEEP_DAYS = 7   # result folders and story batches older than this are deleted (they stay in git history)
+
+
+def prune_outputs(keep_days=KEEP_DAYS):
+    """Keep only recent outputs in the repo; anything older than keep_days is removed."""
+    import re
+    import shutil
+    cutoff = dt.date.today() - dt.timedelta(days=keep_days)
+    removed = []
+    for f in (OUT / "results").glob("*"):
+        m = re.search(r"-(\d{8})-", f.name)
+        if f.is_dir() and m and dt.datetime.strptime(m.group(1), "%Y%m%d").date() < cutoff:
+            shutil.rmtree(f)
+            removed.append(f.name)
+    for f in (OUT / "stories").glob("*"):
+        if f.is_dir() and re.fullmatch(r"\d{4}-\d{2}-\d{2}", f.name) and dt.date.fromisoformat(f.name) < cutoff:
+            shutil.rmtree(f)
+            removed.append(f"stories/{f.name}")
+    if removed:
+        print("pruned", removed)
+
+
 def write_schedule_cache():
     """Tip-off times of recent and upcoming games for gate.py (decides when results runs are needed)."""
     now = dt.datetime.now(tpbl.TZ).replace(tzinfo=None)
@@ -276,6 +299,7 @@ def run_stories(days=8):
     import preview  # noqa: E402
     now = dt.datetime.now(tpbl.TZ).replace(tzinfo=None)
     write_schedule_cache()
+    prune_outputs()
     items = tpbl.preview_items(days)
     batch = OUT / "stories" / now.strftime("%Y-%m-%d")
     batch.mkdir(parents=True, exist_ok=True)
@@ -343,4 +367,4 @@ if __name__ == "__main__":
         shutil.copy(STATE / "headline_history.json", ROOT / "render" / "headline_history.json")
     cmd = sys.argv[1] if len(sys.argv) > 1 else "results"
     {"results": run_results, "stories": run_stories,
-     "history": lambda: run_history(full=True), "leagues": run_leagues, "igcheck": lambda: None, "cache": write_schedule_cache}[cmd]()
+     "history": lambda: run_history(full=True), "leagues": run_leagues, "igcheck": lambda: None, "cache": write_schedule_cache, "prune": prune_outputs}[cmd]()
