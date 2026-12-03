@@ -2,14 +2,15 @@ name: pipeline
 
 on:
   schedule:
-    # Taiwan time = UTC+8
-    - cron: "*/15 9-17 * * *"     # results: every 15 min, 17:00–01:45 Taiwan time (games end ~16:30–21:30)
-    - cron: "40 0,4 * * *"        # results catch-up 08:40 / 12:40 Taiwan time (GitHub often drops scheduled runs)
+    # Taiwan time = UTC+8. Results runs only do work when gate.py finds a game in its window
+    # (tip-off + 2h until posted; + 15 min per overtime). Outside the window they stop after a few seconds.
+    - cron: "*/10 6-17 * * *"     # results launcher: 14:00–01:50 Taiwan time
+    - cron: "40 0,4 * * *"        # catch-up 08:40 / 12:40 Taiwan time (GitHub sometimes skips scheduled runs)
     - cron: "17 1 * * 1,4"        # stories: Mon + Thu 09:17 Taiwan time
   workflow_dispatch:
     inputs:
       job:
-        description: "results, stories, history, leagues, igcheck or probe"
+        description: "results, stories, history, leagues, igcheck, cache or probe"
         default: "results"
 
 concurrency:
@@ -22,23 +23,9 @@ permissions:
 jobs:
   run:
     runs-on: ubuntu-latest
+    timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-
-      - name: Install dependencies
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-cjk-extra > /dev/null
-          pip install -q requests playwright beautifulsoup4 pillow
-          cd render && npm install --silent
 
       - name: Pick job
         id: job
@@ -47,41 +34,73 @@ jobs:
             echo "name=${{ github.event.inputs.job }}" >> "$GITHUB_OUTPUT"
           elif [ "${{ github.event.schedule }}" = "17 1 * * 1,4" ]; then
             echo "name=stories" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "40 0,4 * * *" ]; then
+            echo "name=results" >> "$GITHUB_OUTPUT"; echo "catchup=1" >> "$GITHUB_OUTPUT"
           else
             echo "name=results" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Game window check
+        id: gate
+        run: |
+          if [ "${{ steps.job.outputs.name }}" != "results" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "go=1" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if python3 gate.py ${{ steps.job.outputs.catchup == '1' && '--catchup' || '' }}; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "go=0" >> "$GITHUB_OUTPUT"; fi
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.go == '1'
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.go == '1'
+        with:
+          node-version: "20"
+
+      - name: Install dependencies
+        if: steps.gate.outputs.go == '1'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-cjk-extra > /dev/null
+          pip install -q requests playwright beautifulsoup4 pillow
+          cd render && npm install --silent
+
       - name: Run
+        if: steps.gate.outputs.go == '1'
         env:
           TZ: Asia/Taipei
           CHROME_PATH: /usr/bin/google-chrome
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
-        run: |
-          if [ "${{ steps.job.outputs.name }}" = "probe" ]; then python probe/fetch.py; else python pipeline.py ${{ steps.job.outputs.name }}; fi
-
-      - name: Prepare Instagram images
-        if: steps.job.outputs.name == 'results'
-        run: python publish.py prepare
-
-      - name: Commit outputs
-        run: |
-          git config user.name "pipeline-bot"
-          git config user.email "pipeline-bot@users.noreply.github.com"
-          for d in outputs docs state data probe/out; do [ -e "$d" ] && git add -A "$d"; done
-          if git diff --cached --quiet; then echo "nothing new"; else
-            git commit -q -m "pipeline: ${{ steps.job.outputs.name }} $(date +%F_%H%M)"
-            git pull -q --rebase && git push -q
-          fi
-
-      - name: Publish to Instagram
-        if: steps.job.outputs.name == 'results' || steps.job.outputs.name == 'igcheck'
-        env:
-          TZ: Asia/Taipei
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: "17841456820490649"
           IG_PUBLISH: ${{ vars.IG_PUBLISH || 'on' }}   # set repo variable IG_PUBLISH=off to pause posting
         run: |
-          if [ "${{ steps.job.outputs.name }}" = "igcheck" ]; then python publish.py check; exit 0; fi
-          python publish.py results
-          git add -A state
-          if ! git diff --cached --quiet; then git commit -q -m "pipeline: published $(date +%F_%H%M)"; git pull -q --rebase && git push -q; fi
+          git config user.name "pipeline-bot"
+          git config user.email "pipeline-bot@users.noreply.github.com"
+          commit() {
+            for d in outputs docs state data probe/out; do [ -e "$d" ] && git add -A "$d"; done
+            if git diff --cached --quiet; then echo "nothing new"; else
+              git commit -q -m "pipeline: $1 $(date +%F_%H%M)"
+              git pull -q --rebase && git push -q
+            fi
+          }
+          job="${{ steps.job.outputs.name }}"
+          case "$job" in
+            probe)   python probe/fetch.py; commit probe ;;
+            igcheck) python publish.py check ;;
+            results)
+              # stay up and check every 10 minutes while a game is in its window
+              for i in $(seq 1 27); do
+                python pipeline.py results
+                python publish.py prepare
+                commit results
+                python publish.py results
+                commit published
+                if [ "${{ steps.job.outputs.catchup }}" = "1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then break; fi
+                python3 gate.py || break
+                sleep 600
+                git pull -q --rebase
+              done ;;
+            *)       python pipeline.py "$job"; commit "$job" ;;
+          esac

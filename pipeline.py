@@ -71,6 +71,7 @@ def run_results(lookback_days=2):
         posted.append(g["id"])
         new.append((g["id"], layout, len(paths)))
     new += run_plg_results(posted, rotation, today, lookback_days)
+    write_schedule_cache()
     save("posted_results.json", posted)
     save("layout_rotation.json", rotation)
     hist = ROOT / "render" / "headline_history.json"
@@ -150,9 +151,36 @@ def run_history(full=False):
     return db
 
 
+def write_schedule_cache():
+    """Tip-off times of recent and upcoming games for gate.py (decides when results runs are needed)."""
+    now = dt.datetime.now(tpbl.TZ).replace(tzinfo=None)
+    keep = lambda start: start >= now - dt.timedelta(days=3)  # noqa: E731
+    cache = []
+    try:
+        for g in tpbl.season_games():
+            start = dt.datetime.fromisoformat(g["gamed_at"])
+            if keep(start):
+                cache.append({"key": str(g["id"]), "id": g["id"], "league": "tpbl", "start": start.isoformat(timespec="minutes")})
+    except Exception as e:  # noqa: BLE001
+        print("tpbl schedule for cache failed", e)
+    try:
+        sys.path.insert(0, str(ROOT / "sources"))
+        import plg  # noqa: E402
+        for g in plg.schedule():
+            start = dt.datetime.fromisoformat(f"{g['date']}T{g['time']}")
+            if keep(start):
+                cache.append({"key": f"plg-{g['id']}", "id": g["id"], "league": "plg", "start": start.isoformat(timespec="minutes")})
+    except Exception as e:  # noqa: BLE001
+        print("plg schedule for cache failed", e)
+    if cache:
+        save("schedule_cache.json", sorted(cache, key=lambda x: x["start"]))
+        print("schedule cache:", len(cache), "games")
+
+
 def run_stories(days=8):
     import preview  # noqa: E402
     now = dt.datetime.now(tpbl.TZ).replace(tzinfo=None)
+    write_schedule_cache()
     items = tpbl.preview_items(days)
     batch = OUT / "stories" / now.strftime("%Y-%m-%d")
     batch.mkdir(parents=True, exist_ok=True)
@@ -220,4 +248,4 @@ if __name__ == "__main__":
         shutil.copy(STATE / "headline_history.json", ROOT / "render" / "headline_history.json")
     cmd = sys.argv[1] if len(sys.argv) > 1 else "results"
     {"results": run_results, "stories": run_stories,
-     "history": lambda: run_history(full=True), "leagues": run_leagues, "igcheck": lambda: None}[cmd]()
+     "history": lambda: run_history(full=True), "leagues": run_leagues, "igcheck": lambda: None, "cache": write_schedule_cache}[cmd]()
