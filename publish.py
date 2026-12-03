@@ -150,7 +150,7 @@ def results():
         print("initialised published list with existing folders; nothing posted")
         return
     done = json.loads(pub_path.read_text())
-    live = os.environ.get("IG_PUBLISH", "").lower() == "on"
+    live = os.environ.get("IG_PUBLISH", "").strip().lower() in ("on", "true", "1", "yes")
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
     today = dt.date.today()
     for f in sorted(OUT.glob("*")):

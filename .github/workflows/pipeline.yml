@@ -74,7 +74,7 @@ jobs:
           SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: "17841456820490649"
-          IG_PUBLISH: ${{ vars.IG_PUBLISH || 'on' }}   # set repo variable IG_PUBLISH=off to pause posting
+          IG_PUBLISH: ${{ vars.IG_POST || vars.IG_PUBLISH || 'on' }}   # repo variable IG_POST=off pauses posting
         run: |
           git config user.name "pipeline-bot"
           git config user.email "pipeline-bot@users.noreply.github.com"
