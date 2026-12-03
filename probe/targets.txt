@@ -1,3 +1,2 @@
-tvl_wschedule https://tvl.ctvba.org.tw/wschedule
-tvl_schedule https://tvl.ctvba.org.tw/schedule
-tvl_home https://tvl.ctvba.org.tw/
+tvl_mix https://tvl.ctvba.org.tw/schedule-mix
+tvl_game329 https://tvl.ctvba.org.tw/game/329
