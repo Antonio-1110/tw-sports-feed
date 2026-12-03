@@ -1,4 +1,7 @@
-plglogo_1 https://d36fypkbmmogz6.cloudfront.net/upload/p_team/logo_1_1730454157.png
-plglogo_2 https://d36fypkbmmogz6.cloudfront.net/upload/p_team/logo_2_1730454167.png
-plglogo_7 https://d36fypkbmmogz6.cloudfront.net/upload/p_team/logo_7_1760078282.png
-plglogo_8 https://d36fypkbmmogz6.cloudfront.net/upload/p_team/logo_8_1760078581.png
+tpvllogo_hce https://keen-salmon-79456-img-cdn.b-cdn.net/hsinchu-collie-engineers/logo/1790774664720-logo-hce-primary-v2.webp
+tpvllogo_tcw https://keen-salmon-79456-img-cdn.b-cdn.net/taichung-winstreak/logo/1790774669982-logo-tcw-primary-v2.webp
+tpvllogo_tep https://keen-salmon-79456-img-cdn.b-cdn.net/taipei-east-power/logo/1790774673171-logo-tep-primary-v2.webp
+tpvllogo_tyl https://keen-salmon-79456-img-cdn.b-cdn.net/taoyuan-leopards/logo/1795080824015-logo-tyl-primary-v3.webp
+tpvllogo_tsg https://keen-salmon-79456-img-cdn.b-cdn.net/tsg-skyhawks/logo/1790774693427-logo-tsg-primary-v2.webp
+tpvl_matches_now https://tpvl.tw/matches
+tpvl_standings https://tpvl.tw/standings
