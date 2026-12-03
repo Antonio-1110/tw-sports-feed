@@ -1,44 +1,20 @@
 {
- "tpvllogo_hce": {
-  "url": "https://keen-salmon-79456-img-cdn.b-cdn.net/hsinchu-collie-engineers/logo/1790774664720-logo-hce-primary-v2.webp",
-  "status": 200,
-  "ct": "image/webp",
-  "bytes": 42106
- },
- "tpvllogo_tcw": {
-  "url": "https://keen-salmon-79456-img-cdn.b-cdn.net/taichung-winstreak/logo/1790774669982-logo-tcw-primary-v2.webp",
-  "status": 200,
-  "ct": "image/webp",
-  "bytes": 52074
- },
- "tpvllogo_tep": {
-  "url": "https://keen-salmon-79456-img-cdn.b-cdn.net/taipei-east-power/logo/1790774673171-logo-tep-primary-v2.webp",
-  "status": 200,
-  "ct": "image/webp",
-  "bytes": 56640
- },
- "tpvllogo_tyl": {
-  "url": "https://keen-salmon-79456-img-cdn.b-cdn.net/taoyuan-leopards/logo/1795080824015-logo-tyl-primary-v3.webp",
-  "status": 200,
-  "ct": "image/webp",
-  "bytes": 58074
- },
- "tpvllogo_tsg": {
-  "url": "https://keen-salmon-79456-img-cdn.b-cdn.net/tsg-skyhawks/logo/1790774693427-logo-tsg-primary-v2.webp",
-  "status": 200,
-  "ct": "image/webp",
-  "bytes": 62756
- },
- "tpvl_matches_now": {
-  "url": "https://tpvl.tw/matches",
+ "tvl_wschedule": {
+  "url": "https://tvl.ctvba.org.tw/wschedule",
   "status": 200,
   "ct": "text/html; charset=utf-8",
-  "bytes": 691336
+  "bytes": 857532
  },
- "tpvl_standings": {
-  "url": "https://tpvl.tw/standings",
+ "tvl_schedule": {
+  "url": "https://tvl.ctvba.org.tw/schedule",
   "status": 200,
   "ct": "text/html; charset=utf-8",
-  "bytes": 561418
+  "bytes": 913293
+ },
+ "tvl_home": {
+  "url": "https://tvl.ctvba.org.tw/",
+  "status": 200,
+  "ct": "text/html; charset=utf-8",
+  "bytes": 700318
  }
 }
