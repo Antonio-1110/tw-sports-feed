@@ -1,1 +1,11 @@
-tvl_wgame290 https://tvl.ctvba.org.tw/wgame/290
+t1_home https://www.t1league.basketball/
+t1_home2 https://t1league.basketball/
+t1_api_seasons https://api.t1league.basketball/api/seasons
+t1_api2 https://api.t1league.basketball/api/v1/seasons
+tpbl_seasons https://api.tpbl.basketball/api/seasons
+plg_box1 https://pleagueofficial.com/api/boxscore.preciser.php?id=1&away_tab=total&home_tab=total
+plg_box100 https://pleagueofficial.com/api/boxscore.preciser.php?id=100&away_tab=total&home_tab=total
+plg_box723 https://pleagueofficial.com/api/boxscore.preciser.php?id=723&away_tab=total&home_tab=total
+plg_game100 https://pleagueofficial.com/game/100
+plg_sched_2223 https://pleagueofficial.com/schedule-regular-season/2022-23
+plg_sched_2324 https://pleagueofficial.com/schedule-regular-season/2023-24
