@@ -228,7 +228,7 @@ def game_page(g, base):
 <div class="muted">{mo}/{d} {g['weekday']} {g['time']}・{html.escape(g['venue'])}</div>
 <div style="margin-top:22px">
 <a class="btn" id="google" href="{html.escape(cal.google_url(g))}">加入 Google 日曆</a>
-<a class="btn" id="apple" href="{base}/games/{g['game_id']}.ics">加入 iPhone／Outlook 行事曆</a>
+<a class="btn" id="apple" href="{base}/games/{cal.ics_name(g)}">加入 iPhone／Outlook 行事曆</a>
 </div>{extra}
 <div class="muted" style="margin-top:26px">想收到整季賽程？<a style="color:#ffd877" href="{base}/">訂閱球隊賽程</a></div>
 </div>{DETECT}</body></html>"""
@@ -257,7 +257,7 @@ def bio_page(games, base):
 
 def sticker_url(g, base, mode=None):
     mode = mode or STICKER_LINK
-    return f"{base}/games/{g['game_id']}.ics" if mode == "ics" else f"{base}/g/{g['game_id']}.html"
+    return f"{base}/games/{cal.ics_name(g)}" if mode == "ics" else f"{base}/g/{g['game_id']}.html"
 
 
 def checklist(plan, base, story_dir):

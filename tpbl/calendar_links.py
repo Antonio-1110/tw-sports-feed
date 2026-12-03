@@ -98,9 +98,15 @@ def ics_for_games(games, cal_name="TPBL 賽程"):
     return "\r\n".join(_fold(l) for l in lines) + "\r\n"
 
 
+def ics_name(g):
+    """Readable, ASCII-only file name, e.g. tpbl-20261204-dea-vs-kings.ics (what phones show when saving it)."""
+    return f"tpbl-{g['date'].replace('-', '')}-{g['away']['key']}-vs-{g['home']['key']}.ics"
+
+
 def write_outputs(games, out_dir, base_url="https://YOUR_SITE"):
     """Writes:
-      games/<id>.ics         one-tap add for a single game
+      games/tpbl-YYYYMMDD-<away>-vs-<home>.ics   one-tap add for a single game
+                             (games/<id>.ics also kept so links in older stories keep working)
       teams/<team>.ics       subscription feed with all of a team's remaining games
       league.ics             every remaining game
       links.json             per game: google link, ics link, subscribe links (for captions / the link page)
@@ -110,14 +116,16 @@ def write_outputs(games, out_dir, base_url="https://YOUR_SITE"):
     links = {}
     teams = {}
     for g in games:
-        with open(f"{out_dir}/games/{g['game_id']}.ics", "w", encoding="utf-8", newline="") as f:
-            f.write(ics_for_games([g], title(g)))
+        body = ics_for_games([g], title(g))
+        for name in (ics_name(g), f"{g['game_id']}.ics"):
+            with open(f"{out_dir}/games/{name}", "w", encoding="utf-8", newline="") as f:
+                f.write(body)
         for side in ("home", "away"):
             teams.setdefault(g[side]["key"], []).append(g)
         links[g["game_id"]] = {
             "title": title(g),
             "google": google_url(g),
-            "ics": f"{base_url}/games/{g['game_id']}.ics",
+            "ics": f"{base_url}/games/{ics_name(g)}",
             "subscribe": {g[s]["key"]: f"webcal://{base_url.split('://')[-1]}/teams/{g[s]['key']}.ics" for s in ("away", "home")},
         }
     for key, tg in teams.items():
