@@ -106,8 +106,18 @@ def art_bg(path):
 <div class="bg" style="background:linear-gradient(180deg,rgba(0,0,0,.15) 30%,rgba(10,10,13,.95) 70%)"></div>"""
 
 
+def _lighten(hex_colour, amount=0.55):
+    h = (hex_colour or "#888888").lstrip("#")
+    rgb = [int(h[i:i + 2], 16) for i in (0, 2, 4)]
+    return "#" + "".join(f"{int(c + (255 - c) * amount):02x}" for c in rgb)
+
+
 def short(r, side):
-    return TEAM_STYLE.get(r[side]["key"], (r[side]["name"], "#444", "#ccc"))
+    t = r[side]
+    if t["key"] in TEAM_STYLE:
+        return TEAM_STYLE[t["key"]]
+    colour = t.get("color") or "#444444"            # e.g. TVL: the jersey colour listed for the match
+    return (t.get("short") or t["name"], colour, _lighten(colour))
 
 
 def header(r, label, cover=False):

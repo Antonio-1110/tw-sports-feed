@@ -73,6 +73,7 @@ def run_results(lookback_days=2):
         new.append((g["id"], layout, len(paths)))
     new += run_plg_results(posted, rotation, today, lookback_days)
     new += run_tpvl_results(posted, today, lookback_days)
+    new += run_tvl_results(posted, today, lookback_days)
     write_schedule_cache()
     save("posted_results.json", posted)
     save("layout_rotation.json", rotation)
@@ -156,6 +157,42 @@ def run_tpvl_results(posted, today, lookback_days):
     return new
 
 
+def run_tvl_results(posted, today, lookback_days):
+    """TVL 企業排球聯賽 (men + women) result carousels; ids stored as "tvl-<gender>-<id>"."""
+    import render  # noqa: E402
+    sys.path.insert(0, str(ROOT / "sources"))
+    import tvl, tvl_adapter  # noqa: E401,E402
+    new = []
+    for gender in ("men", "women"):
+        try:
+            sched = tvl.schedule(gender)
+        except Exception as e:  # noqa: BLE001
+            print("tvl schedule failed", gender, e)
+            continue
+        for g in sched:
+            key = f"tvl-{gender}-{g['id']}"
+            if g["status"] != "final" or key in posted or (today - dt.date.fromisoformat(g["date"])).days > lookback_days:
+                continue
+            try:
+                res = tvl.match(g["id"], gender)
+            except Exception as e:  # noqa: BLE001
+                print("skip", key, e)
+                continue
+            r = tvl_adapter.to_result(res, g, sched)
+            if not r["is_final"]:
+                print("not final yet", key, r["checks"])
+                continue
+            folder = OUT / "results" / naming.result_slug(r)
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder / "data.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
+            os.chdir(ROOT / "render")
+            paths = render.render(str(folder / "data.json"), str(folder))
+            os.chdir(ROOT)
+            posted.append(key)
+            new.append((key, "split", len(paths)))
+    return new
+
+
 def add_history(r, game_id):
     """Attach history/play-by-play facts (records, TPBL career highs, streaks, runs) to a result."""
     import history, angles  # noqa: E401,E402
@@ -219,6 +256,17 @@ def write_schedule_cache():
                 cache.append({"key": f"tpvl-{m['slug']}", "id": m["slug"], "league": "tpvl", "start": start.isoformat(timespec="minutes")})
     except Exception as e:  # noqa: BLE001
         print("tpvl schedule for cache failed", e)
+    try:
+        import tvl  # noqa: E402
+        for gender in ("men", "women"):
+            for g in tvl.schedule(gender):
+                if not g["time"]:
+                    continue
+                start = dt.datetime.fromisoformat(f"{g['date']}T{g['time']}")
+                if keep(start):
+                    cache.append({"key": f"tvl-{gender}-{g['id']}", "id": g["id"], "league": "tvl", "start": start.isoformat(timespec="minutes")})
+    except Exception as e:  # noqa: BLE001
+        print("tvl schedule for cache failed", e)
     if cache:
         save("schedule_cache.json", sorted(cache, key=lambda x: x["start"]))
         print("schedule cache:", len(cache), "games")

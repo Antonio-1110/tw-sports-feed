@@ -62,8 +62,8 @@ def pending(now, catchup=False):
             if now - start <= dt.timedelta(hours=36):
                 out.append((e, "catch-up"))
             continue
-        close = start + BASE_CLOSE + (dt.timedelta(minutes=30) if e["league"] == "tpvl" else dt.timedelta(0))  # 5-set matches run ~2.5 h
-        if now > close and now < start + HARD_CAP and e["league"] != "tpvl":
+        close = start + BASE_CLOSE + (dt.timedelta(minutes=30) if e["league"] in ("tpvl", "tvl") else dt.timedelta(0))  # 5-set matches run ~2.5 h
+        if now > close and now < start + HARD_CAP and e["league"] not in ("tpvl", "tvl"):
             ot = overtimes(e)
             close = min(start + BASE_CLOSE + ot * PER_OT, start + HARD_CAP)
         if now <= close:
