@@ -1,14 +1,8 @@
 {
- "tvl_mix": {
-  "url": "https://tvl.ctvba.org.tw/schedule-mix",
+ "tvl_wgame290": {
+  "url": "https://tvl.ctvba.org.tw/wgame/290",
   "status": 200,
   "ct": "text/html; charset=utf-8",
-  "bytes": 1144163
- },
- "tvl_game329": {
-  "url": "https://tvl.ctvba.org.tw/game/329",
-  "status": 200,
-  "ct": "text/html; charset=utf-8",
-  "bytes": 767611
+  "bytes": 757113
  }
 }
