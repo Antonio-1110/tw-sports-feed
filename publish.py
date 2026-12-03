@@ -66,7 +66,27 @@ def check():
 
 
 # ---------------------------------------------------------------- caption
+def caption_volley(r, plan):
+    L = lambda s: r[s]["name"]  # noqa: E731
+    head, sub = plan.get("cover", ["", ""])
+    lines = [head] + ([sub.replace("\u3000", "\n")] if sub else []) + [""]
+    lines.append(f"{L('away')} {r['away_score']} : {r['home_score']} {L('home')}（終場）")
+    lines.append("｜".join(f"第{i}局 {p['away_pts']}-{p['home_pts']}" for i, p in enumerate(r["periods"], 1)))
+    for side in ("away", "home"):
+        box = sorted(r.get("box", {}).get(side, []), key=lambda x: -x["points"])
+        if box:
+            b = box[0]
+            lines.append(f"{L(side)}｜{b['name']} {b['points']}分（攻擊{b['attack']} 攔網{b['block']} 發球{b['ace']}）")
+    lines.append(f"{r['date'].replace('-', '/')} {r.get('venue') or ''}".strip())
+    lines += ["", "滑看每局重點 →",
+              " ".join("#" + t for t in ["TPVL", "台灣排球", L("away").replace(" ", ""), L("home").replace(" ", "")][:HASHTAG_MAX]),
+              "（非官方帳號・數據來源：聯盟官網）"]
+    return "\n".join(lines)[:2100]
+
+
 def caption(r, plan):
+    if r.get("sport") == "volleyball":
+        return caption_volley(r, plan)
     L = lambda s: r[s]["name"]  # noqa: E731
     head, sub = plan.get("cover", ["", ""])
     a, h = r["away_score"], r["home_score"]

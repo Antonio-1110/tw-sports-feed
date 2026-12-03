@@ -72,6 +72,7 @@ def run_results(lookback_days=2):
         posted.append(g["id"])
         new.append((g["id"], layout, len(paths)))
     new += run_plg_results(posted, rotation, today, lookback_days)
+    new += run_tpvl_results(posted, today, lookback_days)
     write_schedule_cache()
     save("posted_results.json", posted)
     save("layout_rotation.json", rotation)
@@ -115,6 +116,43 @@ def run_plg_results(posted, rotation, today, lookback_days):
         rotation["n"] += 1
         posted.append(key)
         new.append((key, layout, len(paths)))
+    return new
+
+
+def run_tpvl_results(posted, today, lookback_days):
+    """TPVL volleyball result carousels (ids stored as "tpvl-<slug>" in posted_results)."""
+    import render  # noqa: E402
+    sys.path.insert(0, str(ROOT / "sources"))
+    import tpvl, tpvl_adapter  # noqa: E401,E402
+    new = []
+    try:
+        sched = tpvl.schedule()
+    except Exception as e:  # noqa: BLE001
+        print("tpvl schedule failed", e)
+        return new
+    for m in sched:
+        key = f"tpvl-{m['slug']}"
+        if m["status"] != "final" or key in posted:
+            continue
+        if (today - dt.date.fromisoformat(m["start_time"][:10])).days > lookback_days:
+            continue
+        try:
+            res = tpvl.match(m["slug"])
+        except Exception as e:  # noqa: BLE001
+            print("skip", key, e)
+            continue
+        r = tpvl_adapter.to_result(res, m, sched)
+        if not r["is_final"]:
+            print("not final yet", key, r["checks"])
+            continue
+        folder = OUT / "results" / naming.result_slug(r)
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "data.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
+        os.chdir(ROOT / "render")
+        paths = render.render(str(folder / "data.json"), str(folder))
+        os.chdir(ROOT)
+        posted.append(key)
+        new.append((key, "split", len(paths)))
     return new
 
 
@@ -173,6 +211,14 @@ def write_schedule_cache():
                 cache.append({"key": f"plg-{g['id']}", "id": g["id"], "league": "plg", "start": start.isoformat(timespec="minutes")})
     except Exception as e:  # noqa: BLE001
         print("plg schedule for cache failed", e)
+    try:
+        import tpvl  # noqa: E402
+        for m in tpvl.schedule():
+            start = dt.datetime.fromisoformat(m["start_time"])
+            if keep(start):
+                cache.append({"key": f"tpvl-{m['slug']}", "id": m["slug"], "league": "tpvl", "start": start.isoformat(timespec="minutes")})
+    except Exception as e:  # noqa: BLE001
+        print("tpvl schedule for cache failed", e)
     if cache:
         save("schedule_cache.json", sorted(cache, key=lambda x: x["start"]))
         print("schedule cache:", len(cache), "games")

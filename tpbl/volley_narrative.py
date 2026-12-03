@@ -1,0 +1,149 @@
+"""
+Volleyball (TPVL) headlines for result carousels. Same contract as narrative.plan():
+  plan(r, recent) -> r["_plan"] = {"cover": (head, sub), "periods": [(head, sub, accent_side)], "phrases": [...]}
+
+Periods are sets (labels S1..S5); "totals" are sets won so far. Headlines are words only (the slide
+shows the numbers); sublines add what the numbers don't say (match situation, deuce length, who
+closed it out, the top scorer). Phrases already used in this post or recent posts are avoided.
+"""
+from __future__ import annotations
+
+ZH_SET = {"S1": "第一局", "S2": "第二局", "S3": "第三局", "S4": "第四局", "S5": "決勝局"}
+NUM = "零一二三四五"
+
+
+def short(r, side):
+    return r[side].get("short") or r[side]["name"]
+
+
+def other(s):
+    return "home" if s == "away" else "away"
+
+
+def set_kind(w, l, deciding):
+    """Classify one set from the winner's and loser's points."""
+    target = 15 if deciding else 25
+    if w > target:
+        return "deuce"                    # went past 25 (or 15): extra points
+    if w - l >= 8:
+        return "rout"
+    if w - l <= 3:
+        return "close"
+    return "normal"
+
+
+POOL = {
+    # (kind, situation) -> headline templates; {W} winner short name, {L} loser, {N} set number in Chinese
+    "deuce": ["{W}鏖戰拿下第{N}局", "{W}纏鬥中勝出", "{W}關鍵分站穩", "{W}頂住壓力收下此局"],
+    "rout": ["{W}強勢壓制", "{W}火力全開", "{W}一路領先輕取", "{W}完全掌控節奏"],
+    "close": ["{W}驚險過關", "{W}咬住比分勝出", "{W}關鍵時刻拉開", "{W}小勝一局"],
+    "normal": ["{W}拿下第{N}局", "{W}穩穩收下", "{W}按部就班取分", "{W}掌握主動"],
+}
+SITUATION = {
+    "lead1": ["{W}先馳得點", "{W}開局搶下一局"],
+    "level": ["{W}扳平戰局", "{W}追平局數"],
+    "match_point": ["{W}聽牌", "{W}再一局就贏"],
+    "sweep": ["{W}直落三橫掃", "{W}三局收工"],
+    "win": ["{W}收下勝利", "{W}拿下比賽"],
+    "decider_win": ["{W}決勝局勝出", "{W}五局大戰笑到最後"],
+    "comeback": ["{W}落後兩局大逆轉", "{W}從0比2逆轉"],
+}
+
+
+def plan(r, recent=()):
+    recent = set(recent)
+    used = set()
+    sets = r["periods"]
+    n = len(sets)
+    W_side = "away" if r["away_score"] > r["home_score"] else "home"
+    W, L = short(r, W_side), short(r, other(W_side))
+    lost_first_two = n >= 4 and all(s[f"{other(W_side)}_pts"] > s[f"{W_side}_pts"] for s in sets[:2])
+
+    def pick(cands, **kw):
+        for avoid_recent in (True, False):
+            for c in cands:
+                t = c.format(**kw)
+                if t not in used and not (avoid_recent and t in recent):
+                    used.add(t)
+                    return t
+        return cands[0].format(**kw)
+
+    periods = []
+    for i, s in enumerate(sets):
+        a, h = s["away_pts"], s["home_pts"]
+        win = "away" if a > h else "home"
+        w, l = max(a, h), min(a, h)
+        ws, ls = short(r, win), short(r, other(win))
+        deciding = s["label"] == "S5"
+        kind = set_kind(w, l, deciding)
+        aw, hw = s["away_total"], s["home_total"]
+        lead = aw - hw
+        last = i == n - 1
+        # situation after this set decides the headline family; the set's character goes to the subline
+        if last:
+            if lost_first_two:
+                sit = "comeback"
+            elif n == 3:
+                sit = "win"          # the cover already says 橫掃
+            elif deciding:
+                sit = "decider_win"
+            else:
+                sit = "win"
+        elif lead == 0:
+            sit = "level"
+        elif max(aw, hw) == 2:
+            sit = "match_point"
+        elif i == 0:
+            sit = "lead1"
+        else:
+            sit = None
+        fmt = dict(W=ws, L=ls, N=NUM[i + 1])
+        head = pick(SITUATION[sit] + POOL[kind], **fmt) if sit and kind != "deuce" else pick(POOL[kind] + (SITUATION[sit] if sit else []), **fmt)
+        # subline: what the numbers on the slide don't say
+        parts = []
+        if kind == "deuce":
+            parts.append("一路纏鬥到 deuce 才分勝負")
+        if sit == "match_point":
+            parts.append(f"{ws}再拿一局就能收下比賽")
+        elif sit == "level" and aw + hw == 4:
+            parts.append("戰成 2–2，比賽進入決勝局")
+        elif sit == "level":
+            parts.append("局數回到同一起跑線")
+        elif sit == "lead1" and kind != "deuce":
+            parts.append(f"{ws}開局就拉開差距" if kind == "rout" else f"{ws}先取得局數領先")
+        elif last and kind != "deuce":
+            top = top_scorer(r, win)
+            if top:
+                parts.append(f"{top['name']} 全場 {top['points']} 分領軍")
+        if kind == "close" and not parts:
+            parts.append(f"{ls}只差一點就追上")
+        sub = "，".join(p for p in parts if p)[:30] or f"{ws}拿下{ZH_SET.get(s['label'], '')}"
+        periods.append((head, sub, win))
+
+    # cover
+    sw, sl = r[f"{W_side}_score"], r[f"{other(W_side)}_score"]
+    if lost_first_two:
+        cov = [f"{W}落後兩局大逆轉", f"{W}絕地反攻"]
+    elif sw == 3 and sl == 0:
+        cov = [f"{W}橫掃{L}", f"{W}直落三擊退{L}", f"{W}乾淨俐落拿下{L}"]
+    elif n == 5:
+        cov = [f"{W}五局大戰勝出", f"{W}決勝局擊退{L}", f"{W}苦戰五局拿下{L}"]
+    else:
+        cov = [f"{W}擊敗{L}", f"{W}拿下{L}", f"{W}四局收下勝利"]
+    head = pick(cov)
+    sub_parts = []
+    top = top_scorer(r, W_side)
+    if top:
+        sub_parts.append(f"{top['name']} {top['points']} 分")
+    f = (r.get("form") or {}).get(W_side) or {}
+    if f.get("streak_type") == "W" and f.get("streak", 0) >= 3:
+        sub_parts.append(f"{W}{NUM[f['streak']] if f['streak'] <= 5 else f['streak']}連勝")
+    if f:
+        sub_parts.append(f"戰績 {f.get('wins', 0)}勝{f.get('losses', 0)}敗")
+    r["_plan"] = {"cover": (head, "　".join(sub_parts)), "periods": periods, "phrases": sorted(used)}
+    return r["_plan"]
+
+
+def top_scorer(r, side):
+    ps = [p for p in r.get("box", {}).get(side, []) if p.get("points")]
+    return max(ps, key=lambda p: p["points"]) if ps else None

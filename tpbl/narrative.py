@@ -26,7 +26,8 @@ def short(r, side):
     return TEAM_SHORT.get(r[side]["key"], r[side]["name"])
 
 
-ZH_PERIOD = {"Q1": "首節", "Q2": "次節", "Q3": "第三節", "Q4": "末節"}
+ZH_PERIOD = {"Q1": "首節", "Q2": "次節", "Q3": "第三節", "Q4": "末節",
+             "S1": "第一局", "S2": "第二局", "S3": "第三局", "S4": "第四局", "S5": "決勝局"}
 
 
 def zh_period(label):

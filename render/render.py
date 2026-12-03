@@ -29,6 +29,12 @@ TEAM_STYLE = {  # short name, main colour (backgrounds), accent (text/pills on d
     "pilots":     ("領航猿", "#e05a00", "#ffb27a"),
     "ghosthawks": ("獵鷹",   "#a81830", "#ff8a9a"),
     "ark":        ("方舟",   "#18a878", "#8ff0c8"),
+    # TPVL volleyball (colours sampled from each club's logo)
+    "eastpower":  ("伊斯特", "#d84800", "#ffb07a"),
+    "tyleopards": ("雲豹",   "#3a3f44", "#c9ced3"),
+    "engineers":  ("工程師", "#6b2f8f", "#d6a8f0"),
+    "winstreak":  ("連莊",   "#0b2a7a", "#5fd39a"),
+    "skyhawks":   ("天鷹",   "#1878c0", "#8fd0ff"),
 }
 
 # Each team's colour combination, main colour first (used for stripes and bands)
@@ -44,6 +50,11 @@ TEAM_PALETTE = {
     "pilots":     ["#e05a00", "#0b0b4f", "#ffffff"],   # orange / navy / white
     "ghosthawks": ["#a81830", "#111111"],              # crimson / black
     "ark":        ["#18a878", "#111111", "#f2f2f2"],   # green / black / white
+    "eastpower":  ["#111111", "#d84800", "#f2f2f2"],   # black / orange / white
+    "tyleopards": ["#3a3f44", "#c9ced3"],              # charcoal / silver
+    "engineers":  ["#6b2f8f", "#1a0030", "#f2f2f2"],   # purple / deep purple / white
+    "winstreak":  ["#0b2a7a", "#00a860", "#ffffff"],   # navy / green / white
+    "skyhawks":   ["#1878c0", "#0a1f44"],              # blue / navy
 }
 
 
@@ -109,7 +120,7 @@ def footer(r, cover=False):
         return """<div class="brand" style="position:absolute;bottom:56px;right:64px;font-size:22px;opacity:.55">@pro_sport.taiwan</div>"""
     att = f" · 觀眾 {r['attendance']:,} 人" if r.get("attendance") else ""
     return f"""<div class="foot"><span>{r['venue']}{att}</span>
-<span class="brand">@pro_sport.taiwan　滑看每節 →</span></div>"""
+<span class="brand">@pro_sport.taiwan　滑看每{'局' if r.get('sport') == 'volleyball' else '節'} →</span></div>"""
 
 
 def score_row(name, score, color, win):
@@ -171,7 +182,7 @@ def quarter(r, i):
 <div class="bg" style="background:{split_glow(r, i)}"></div>
 <div class="streaks"></div><div class="grain"></div>
 <div class="ghost" style="font-size:760px;top:40px;right:-40px">{p['label']}</div>
-{header(r, p['label'])}
+{header(r, p['label'].replace('S', 'SET ') if r.get('sport') == 'volleyball' else p['label'])}
 <div style="position:absolute;left:64px;right:64px;top:170px;bottom:110px;display:flex;flex-direction:column">
  <div>
   <div style="font-size:{fit(head, 100)}px;font-weight:900;line-height:1.12;white-space:nowrap">{head}</div>
@@ -185,6 +196,29 @@ def quarter(r, i):
   </div></div>
  {star_html}
 </div>
+{footer(r)}</div>"""
+
+
+def volley_leaders(r):
+    """Last volleyball slide: each team's top scorers with how they scored (attack / block / ace)."""
+    W = "away" if r["away_score"] > r["home_score"] else "home"
+    col = short(r, W)[1]
+    blocks = ""
+    for side in (W, "home" if W == "away" else "away"):
+        st = short(r, side)
+        rows = ""
+        for p in sorted(r["box"][side], key=lambda x: -x["points"])[:3]:
+            rows += f"""<div style="display:flex;align-items:baseline;gap:28px;margin-top:10px">
+<span class="anton" style="font-size:80px;line-height:.9;color:{st[2]};width:130px;text-align:right">{p['points']}</span>
+<div><div style="font-size:42px;font-weight:900">{p['name']}<span style="font-size:26px;color:rgba(255,255,255,.55);font-weight:400">　背號 {p['number']}</span></div>
+<div style="font-size:26px;color:rgba(255,255,255,.75)">攻擊 {p['attack']}　攔網 {p['block']}　發球 {p['ace']}</div></div></div>"""
+        blocks += f"""<div style="margin-top:28px"><div style="font-size:40px;font-weight:900;color:{st[2]};border-bottom:2px solid rgba(255,255,255,.2);padding-bottom:10px">{r[side]['name']}</div>{rows}</div>"""
+    return f"""<div class="slide">
+<div class="bg" style="background:radial-gradient(circle at 80% 10%,{col} 0,transparent 60%),#0a0a0d"></div>
+<div class="streaks"></div><div class="grain"></div>
+{header(r, 'Leaders')}
+<div style="position:absolute;left:64px;right:64px;top:150px">
+<div style="font-size:68px;font-weight:900">全場得分王</div>{blocks}</div>
 {footer(r)}</div>"""
 
 
@@ -214,6 +248,8 @@ def leader_colors(r, i):
 
 def period_total_label(r, i):
     p = r["periods"][i]
+    if r.get("sport") == "volleyball":
+        return "最終局數" if i == len(r["periods"]) - 1 else "目前局數"
     if i == len(r["periods"]) - 1:
         return "終場比分"
     return "半場總比分" if p["label"] == "Q2" else narrative.zh_period(p["label"]) + "結束總比分"
@@ -234,15 +270,23 @@ def render(result_path, out_dir, art=None, layout="auto"):
     hist = json.loads(hist_path.read_text(encoding="utf-8")) if hist_path.exists() else []
     hist = [h for h in hist if h["game_id"] != r["game_id"]]  # re-rendering a game ignores its own entry
     recent = [ph for h in hist[-10:] for ph in h["phrases"]]
-    plan = narrative.plan(r, recent)
+    volley = r.get("sport") == "volleyball"
+    if volley:
+        import volley_narrative
+        plan = volley_narrative.plan(r, recent)
+        layout = "split"
+    else:
+        plan = narrative.plan(r, recent)
     hist.append({"game_id": r["game_id"], "phrases": plan["phrases"]})
     pathlib.Path(out_dir).mkdir(parents=True, exist_ok=True)
     (pathlib.Path(out_dir) / "plan.json").write_text(json.dumps(
         {"cover": list(plan["cover"]), "periods": [list(x[:2]) for x in plan["periods"]]}, ensure_ascii=False, indent=1), encoding="utf-8")
     hist_path.write_text(json.dumps(hist[-50:], ensure_ascii=False, indent=1), encoding="utf-8")
-    layout = pick_layout(r) if layout == "auto" else layout
+    layout = "split" if volley else (pick_layout(r) if layout == "auto" else layout)
     if layout == "split":
         slides = [cover(r, art)] + [quarter(r, i) for i in range(len(r["periods"]))]
+        if volley:
+            slides.append(volley_leaders(r))
     else:
         import themes
         c, q = themes.THEMES[layout]

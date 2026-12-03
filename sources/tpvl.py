@@ -108,6 +108,11 @@ def parse_match(html, slug=None):
             out["players"][side] = rows
     hdr = soup.find(attrs={"data-field": "home_team"}), soup.find(attrs={"data-field": "away_team"})
     out["home"], out["away"] = (h.get("data-value") if h else None for h in hdr)
+    out["home_name"], out["away_name"] = (h.get_text(strip=True) if h else None for h in hdr)
+    v = soup.find(attrs={"data-field": "venue"})
+    out["venue_name"] = v.get_text(strip=True) if v else None
+    att = re.search(r"進場\s*([\d,]+)\s*人", text)
+    out["attendance"] = int(att.group(1).replace(",", "")) if att else None
     out["home_sets"] = sum(1 for s in out["sets"] if s["home"] > s["away"])
     out["away_sets"] = sum(1 for s in out["sets"] if s["away"] > s["home"])
     out["is_final"] = max(out["home_sets"], out["away_sets"]) == 3
