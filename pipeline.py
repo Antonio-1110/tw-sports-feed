@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT / "render"))
 
 import tpbl_scraper as tpbl  # noqa: E402
 import naming  # noqa: E402
+sys.path.insert(0, str(ROOT / "sources"))
 
 STATE = ROOT / "state"
 OUT = ROOT / "outputs"
@@ -367,4 +368,4 @@ if __name__ == "__main__":
         shutil.copy(STATE / "headline_history.json", ROOT / "render" / "headline_history.json")
     cmd = sys.argv[1] if len(sys.argv) > 1 else "results"
     {"results": run_results, "stories": run_stories,
-     "history": lambda: run_history(full=True), "leagues": run_leagues, "igcheck": lambda: None, "cache": write_schedule_cache, "prune": prune_outputs}[cmd]()
+     "history": lambda: run_history(full=True), "leagues": run_leagues, "igcheck": lambda: None, "cache": write_schedule_cache, "prune": prune_outputs, "plghistory": lambda: __import__("plg_history").sync(full=True)}[cmd]()

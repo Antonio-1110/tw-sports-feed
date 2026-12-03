@@ -61,6 +61,10 @@ def connect(path=DB_PATH):
     db = sqlite3.connect(path)
     db.row_factory = sqlite3.Row
     db.executescript(SCHEMA)
+    for table in ("player_games", "team_games"):   # full API stat lines (minutes, OREB/DREB, fouls, +/-, PIR, ...)
+        cols = {r[1] for r in db.execute(f"PRAGMA table_info({table})")}
+        if "extra" not in cols:
+            db.execute(f"ALTER TABLE {table} ADD COLUMN extra TEXT")
     return db
 
 
@@ -102,18 +106,20 @@ def store_game(db, g, phase, stats, flow):
         s = stats[f"{side}_team"]
         t = s["teams"]["total"]
         fgm, fga = _ma(t.get("field_goals")); tpm, tpa = _ma(t.get("three_pointers")); ftm, fta = _ma(t.get("free_throws"))
-        db.execute("REPLACE INTO team_games VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+        db.execute("REPLACE INTO team_games VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                    (gid, team["id"], (team.get("meta") or {}).get("alt_name"), side, team["won_score"], team["lost_score"],
                     int(team["won_score"] > team["lost_score"]), fgm, fga, tpm, tpa, ftm, fta,
-                    _n(t.get("rebounds")), _n(t.get("assists")), _n(t.get("steals")), _n(t.get("blocks")), _n(t.get("turnovers"))))
+                    _n(t.get("rebounds")), _n(t.get("assists")), _n(t.get("steals")), _n(t.get("blocks")), _n(t.get("turnovers")),
+                    json.dumps(t, ensure_ascii=False)))
         for p in s["players"]["total"].values():
             if not (isinstance(p.get("time_on_court"), (int, float)) and p["time_on_court"] > 0):
                 continue
             fgm, fga = _ma(p.get("field_goals")); tpm, tpa = _ma(p.get("three_pointers")); ftm, fta = _ma(p.get("free_throws"))
-            db.execute("REPLACE INTO player_games VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            db.execute("REPLACE INTO player_games VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                        (gid, p["id"], p["name"], team["id"], side, int(bool(p.get("is_starting"))), _n(p.get("time_on_court")),
                         _n(p.get("score")), _n(p.get("rebounds")), _n(p.get("assists")), _n(p.get("steals")),
-                        _n(p.get("blocks")), _n(p.get("turnovers")), tpm, tpa, fgm, fga, ftm, fta))
+                        _n(p.get("blocks")), _n(p.get("turnovers")), tpm, tpa, fgm, fga, ftm, fta,
+                        json.dumps({k: v for k, v in p.items() if not isinstance(v, (dict, list))}, ensure_ascii=False)))
     db.execute("REPLACE INTO game_flow VALUES(?,?)", (gid, json.dumps(flow, ensure_ascii=False) if flow else None))
 
 
