@@ -1,8 +1,68 @@
 {
- "tvl_wgame290": {
-  "url": "https://tvl.ctvba.org.tw/wgame/290",
+ "t1_home": {
+  "url": "https://www.t1league.basketball/",
   "status": 200,
   "ct": "text/html; charset=utf-8",
-  "bytes": 757113
+  "bytes": 35801
+ },
+ "t1_home2": {
+  "url": "https://t1league.basketball/",
+  "status": 200,
+  "ct": "text/html; charset=utf-8",
+  "bytes": 36159
+ },
+ "t1_api_seasons": {
+  "url": "https://api.t1league.basketball/api/seasons",
+  "status": 200,
+  "ct": "text/html; charset=utf-8",
+  "bytes": 36046
+ },
+ "t1_api2": {
+  "url": "https://api.t1league.basketball/api/v1/seasons",
+  "status": 200,
+  "ct": "text/html; charset=utf-8",
+  "bytes": 35859
+ },
+ "tpbl_seasons": {
+  "url": "https://api.tpbl.basketball/api/seasons",
+  "status": 200,
+  "ct": "application/json",
+  "bytes": 444
+ },
+ "plg_box1": {
+  "url": "https://pleagueofficial.com/api/boxscore.preciser.php?id=1&away_tab=total&home_tab=total",
+  "status": 200,
+  "ct": "text/html; charset=utf-8",
+  "bytes": 11849
+ },
+ "plg_box100": {
+  "url": "https://pleagueofficial.com/api/boxscore.preciser.php?id=100&away_tab=total&home_tab=total",
+  "status": 200,
+  "ct": "text/html; charset=utf-8",
+  "bytes": 13240
+ },
+ "plg_box723": {
+  "url": "https://pleagueofficial.com/api/boxscore.preciser.php?id=723&away_tab=total&home_tab=total",
+  "status": 200,
+  "ct": "text/html; charset=utf-8",
+  "bytes": 18455
+ },
+ "plg_game100": {
+  "url": "https://pleagueofficial.com/game/100",
+  "status": 200,
+  "ct": "text/html; charset=utf-8",
+  "bytes": 708695
+ },
+ "plg_sched_2223": {
+  "url": "https://pleagueofficial.com/schedule-regular-season/2022-23",
+  "status": 200,
+  "ct": "text/html; charset=utf-8",
+  "bytes": 1093221
+ },
+ "plg_sched_2324": {
+  "url": "https://pleagueofficial.com/schedule-regular-season/2023-24",
+  "status": 200,
+  "ct": "text/html; charset=utf-8",
+  "bytes": 1093287
  }
 }
