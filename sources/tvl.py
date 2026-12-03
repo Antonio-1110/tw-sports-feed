@@ -1,7 +1,7 @@
 """
 TVL 企業排球聯賽 scraper. Site: tvl.ctvba.org.tw (server-rendered, same platform family as PLG).
 
-  schedule(gender)  -> gender "men" (/schedule) or "women" (/wschedule): games with id, date, time,
+  schedule(gender)  -> "all" (/schedule-mix, default), "men" (/schedule) or "women" (/wschedule): games with id, date, time,
                        home/away names, jersey colours, sets won, venue, game number
   match(game_id, gender) -> /game/<id> (men) or /wgame/<id> (women): set-by-set scores, status, players' attack/block/serve points
 Home = 深色隊 (listed first), away = 淺色隊.
@@ -16,7 +16,7 @@ import requests
 from bs4 import BeautifulSoup
 
 BASE = "https://tvl.ctvba.org.tw"
-PAGES = {"men": "/schedule", "women": "/wschedule"}
+PAGES = {"men": "/schedule", "women": "/wschedule", "all": "/schedule-mix"}
 S = requests.Session()
 S.headers.update({"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
                   "Accept-Language": "zh-TW,zh;q=0.9"})
@@ -69,8 +69,9 @@ def parse_schedule(html, gender="men"):
         game_no = next((x for x in info if x.startswith("Game")), None)
         venue = next((x for x in info if x and not x.startswith("Game") and not re.match(r"\d", x)), None)
         hs, as_ = (scores + [None, None])[:2]
+        g_gender = ("women" if link["href"].startswith("/wgame") else "men") if gender == "all" else gender
         games.append({
-            "id": gid, "gender": gender, "path": link["href"], "game_no": game_no,
+            "id": gid, "gender": g_gender, "path": link["href"], "game_no": game_no,
             "date": dt.date(_season_year(m), m, d).isoformat(), "time": tm, "venue": venue,
             "home": names[0] if names else None, "away": names[1] if len(names) > 1 else None,
             "home_color": colours[0] if colours else None, "away_color": colours[1] if len(colours) > 1 else None,
@@ -80,7 +81,8 @@ def parse_schedule(html, gender="men"):
     return sorted(games, key=lambda g: (g["date"], g["time"] or "", g["id"]))
 
 
-def schedule(gender="men"):
+def schedule(gender="all"):
+    """gender "all" reads /schedule-mix (men + women in one request; gender taken from /game vs /wgame links)."""
     return parse_schedule(get(PAGES[gender]), gender)
 
 

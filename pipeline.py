@@ -163,12 +163,13 @@ def run_tvl_results(posted, today, lookback_days):
     sys.path.insert(0, str(ROOT / "sources"))
     import tvl, tvl_adapter  # noqa: E401,E402
     new = []
+    try:
+        everything = tvl.schedule("all")          # /schedule-mix: men + women in one request
+    except Exception as e:  # noqa: BLE001
+        print("tvl schedule failed", e)
+        return new
     for gender in ("men", "women"):
-        try:
-            sched = tvl.schedule(gender)
-        except Exception as e:  # noqa: BLE001
-            print("tvl schedule failed", gender, e)
-            continue
+        sched = [g for g in everything if g["gender"] == gender]
         for g in sched:
             key = f"tvl-{gender}-{g['id']}"
             if g["status"] != "final" or key in posted or (today - dt.date.fromisoformat(g["date"])).days > lookback_days:
@@ -258,13 +259,12 @@ def write_schedule_cache():
         print("tpvl schedule for cache failed", e)
     try:
         import tvl  # noqa: E402
-        for gender in ("men", "women"):
-            for g in tvl.schedule(gender):
-                if not g["time"]:
-                    continue
-                start = dt.datetime.fromisoformat(f"{g['date']}T{g['time']}")
-                if keep(start):
-                    cache.append({"key": f"tvl-{gender}-{g['id']}", "id": g["id"], "league": "tvl", "start": start.isoformat(timespec="minutes")})
+        for g in tvl.schedule("all"):
+            if not g["time"]:
+                continue
+            start = dt.datetime.fromisoformat(f"{g['date']}T{g['time']}")
+            if keep(start):
+                cache.append({"key": f"tvl-{g['gender']}-{g['id']}", "id": g["id"], "league": "tvl", "start": start.isoformat(timespec="minutes")})
     except Exception as e:  # noqa: BLE001
         print("tvl schedule for cache failed", e)
     if cache:
