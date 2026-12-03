@@ -1,20 +1,14 @@
 {
- "tvl_wschedule": {
-  "url": "https://tvl.ctvba.org.tw/wschedule",
+ "tvl_mix": {
+  "url": "https://tvl.ctvba.org.tw/schedule-mix",
   "status": 200,
   "ct": "text/html; charset=utf-8",
-  "bytes": 857532
+  "bytes": 1144163
  },
- "tvl_schedule": {
-  "url": "https://tvl.ctvba.org.tw/schedule",
+ "tvl_game329": {
+  "url": "https://tvl.ctvba.org.tw/game/329",
   "status": 200,
   "ct": "text/html; charset=utf-8",
-  "bytes": 913293
- },
- "tvl_home": {
-  "url": "https://tvl.ctvba.org.tw/",
-  "status": 200,
-  "ct": "text/html; charset=utf-8",
-  "bytes": 700318
+  "bytes": 767611
  }
 }
