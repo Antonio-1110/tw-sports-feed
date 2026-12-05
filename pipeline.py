@@ -62,6 +62,10 @@ def run_results(lookback_days=2):
             print("not final yet", g["id"], [k for k, v in r["checks"].items() if not v])
             continue
         add_history(r, g["id"])
+        try:
+            r["standings"] = tpbl_standings(g["id"])
+        except Exception as e:  # noqa: BLE001
+            print("standings failed", e)
         folder = OUT / "results" / naming.result_slug(r)
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "data.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -109,6 +113,7 @@ def run_plg_results(posted, rotation, today, lookback_days):
             print("not final yet", key, res["checks"])
             continue
         r = plg_adapter.to_result(res, g, sched)
+        r["standings"] = plg_standings(sched, g)
         folder = OUT / "results" / naming.result_slug(r)
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "data.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -145,6 +150,7 @@ def run_tpvl_results(posted, today, lookback_days):
             print("skip", key, e)
             continue
         r = tpvl_adapter.to_result(res, m, sched)
+        r["standings"] = tpvl_standings(sched, m)
         if not r["is_final"]:
             print("not final yet", key, r["checks"])
             continue
@@ -182,6 +188,7 @@ def run_tvl_results(posted, today, lookback_days):
                 print("skip", key, e)
                 continue
             r = tvl_adapter.to_result(res, g, sched)
+            r["standings"] = tvl_standings(sched, g, gender)
             if not r["is_final"]:
                 print("not final yet", key, r["checks"])
                 continue
@@ -194,6 +201,67 @@ def run_tvl_results(posted, today, lookback_days):
             posted.append(key)
             new.append((key, "split", len(paths)))
     return new
+
+
+BASKET_NOTE = "依勝率排序（勝率相同以勝場數排列）；官方名次以聯盟公布為準"
+VOLLEY_NOTE = "積分：3-0／3-1 勝得 3 分、3-2 勝得 2 分、2-3 敗得 1 分"
+
+
+def _md(date):
+    return f"{int(date[5:7])}/{int(date[8:10])}"
+
+
+def tpbl_standings(game_id):
+    """TPBL regular-season table after game_id, from the history database."""
+    import history, standings  # noqa: E401,E402
+    db = history.connect()
+    g = db.execute("SELECT season_id, gamed_at FROM games WHERE game_id=?", (game_id,)).fetchone()
+    if not g:
+        return None
+    rows = db.execute("""SELECT g.game_id, g.gamed_at, g.home_key, g.away_key, g.home_pts, g.away_pts FROM games g
+                         WHERE g.season_id=? AND g.phase='regular' AND g.gamed_at<=?""", (g["season_id"], g["gamed_at"])).fetchall()
+    import render  # noqa: E402
+    teams = {k: {"name": v[0]} for k, v in render.TEAM_STYLE.items() if k in {r_["home_key"] for r_ in rows} | {r_["away_key"] for r_ in rows}}
+    games = [{"home": x["home_key"], "away": x["away_key"], "home_score": x["home_pts"], "away_score": x["away_pts"],
+              "order": (x["gamed_at"], x["game_id"])} for x in rows]
+    return {"title": "TPBL 戰績", "asof": _md(g["gamed_at"][:10]), "rows": standings.table(games, teams), "note": BASKET_NOTE}
+
+
+def plg_standings(sched, upto):
+    import plg_adapter, standings  # noqa: E401,E402
+    key = {k: v[0] for k, v in plg_adapter.TEAMS.items()}
+    done = [g for g in sched if g["status"] == "COMPLETED" and g.get("phase", "regular") == "regular"
+            and (g["date"], g["id"]) <= (upto["date"], upto["id"])]
+    teams = {key[n]: {"name": n} for n in {g["home"] for g in sched} | {g["away"] for g in sched} if n in key}
+    games = [{"home": key.get(g["home"]), "away": key.get(g["away"]), "home_score": g["home_score"], "away_score": g["away_score"],
+              "order": (g["date"], g["id"])} for g in done]
+    return {"title": "PLG 戰績", "asof": _md(upto["date"]), "rows": standings.table(games, teams), "note": BASKET_NOTE}
+
+
+def tpvl_standings(sched, upto):
+    import tpvl_adapter, standings  # noqa: E401,E402
+    T = tpvl_adapter.TEAMS
+    done = [m for m in sched if m["status"] == "final" and m["start_time"] <= upto["start_time"]]
+    teams = {T[s_][0]: {"name": T[s_][1]} for s_ in {m["home"] for m in sched} | {m["away"] for m in sched} if s_ in T}
+    games = [{"home": T[m["home"]][0], "away": T[m["away"]][0], "home_score": m["home_sets"], "away_score": m["away_sets"],
+              "order": m["start_time"]} for m in done if m["home"] in T and m["away"] in T]
+    return {"title": "TPVL 戰績", "asof": _md(upto["start_time"][:10]), "rows": standings.table(games, teams, volleyball=True),
+            "note": VOLLEY_NOTE}
+
+
+def tvl_standings(sched, upto, gender):
+    import tvl_adapter, standings  # noqa: E401,E402
+    T = tvl_adapter.TEAMS
+    done = [g for g in sched if g["status"] == "final" and (g["date"], g["time"] or "", g["id"]) <= (upto["date"], upto["time"] or "", upto["id"])]
+    teams = {}
+    for g in sched:
+        for side in ("home", "away"):
+            if g[side] in T:
+                teams[T[g[side]][0]] = {"name": T[g[side]][1], "color": g.get(f"{side}_color")}
+    games = [{"home": T[g["home"]][0], "away": T[g["away"]][0], "home_score": g["home_sets"], "away_score": g["away_sets"],
+              "order": (g["date"], g["time"] or "", g["id"])} for g in done if g["home"] in T and g["away"] in T]
+    return {"title": f"企業聯賽{'男' if gender == 'men' else '女'}子組 戰績", "asof": _md(upto["date"]),
+            "rows": standings.table(games, teams, volleyball=True), "note": VOLLEY_NOTE}
 
 
 def add_history(r, game_id):

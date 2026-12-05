@@ -54,7 +54,8 @@ def to_result(m, sched_match, schedule=()):
                         "stats": {"home": {}, "away": {}}, "players": {"home": [], "away": []}})
     box = {side: [{"name": p["name"], "number": p["jersey_number"], "position": p["position"], "points": p["points"] or 0,
                    "attack": p["attack_points"] or 0, "block": p["block_points"] or 0, "ace": p["serve_points"] or 0,
-                   "attack_attempts": p["attack_total"] or 0, "attack_errors": p["attack_fault"] or 0}
+                   "attack_attempts": p["attack_total"] or 0, "attack_errors": p["attack_fault"] or 0,
+                   "raw": {k: v for k, v in p.items() if k not in ("slug", "name")}}
                   for p in m["players"].get(side, [])] for side in ("home", "away")}
     r = {
         "league": "tpvl", "league_label": "TPVL", "sport": "volleyball",

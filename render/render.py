@@ -285,6 +285,96 @@ def volley_stats(r):
 {footer(r)}</div>"""
 
 
+POSITIONS = [  # (position, label, metric label, metric fn, sort key)
+    ("setter", "舉球", "舉球到位率", lambda x: _rate(x, "setting_excellent", "setting_total"), lambda x: x.get("setting_total") or 0),
+    ("outside", "主攻", "攻擊成功率", lambda x: _rate(x, "attack_points", "attack_total"), lambda x: x.get("points") or 0),
+    ("opposite", "舉對", "攻擊成功率", lambda x: _rate(x, "attack_points", "attack_total"), lambda x: x.get("points") or 0),
+    ("middle", "攔中", "攔網得分", lambda x: f"{x.get('block_points') or 0}", lambda x: (x.get("block_points") or 0) * 3 + (x.get("points") or 0)),
+    ("libero", "自由", "接發到位率", lambda x: _rate(x, "reception_excellent", "reception_total"), lambda x: (x.get("reception_total") or 0) + (x.get("dig_total") or 0)),
+]
+
+
+def _rate(x, made, total):
+    t = x.get(total) or 0
+    return f"{(x.get(made) or 0) / t * 100:.0f}%" if t else "—"
+
+
+def volley_positions(r):
+    """Position-by-position comparison (TPVL publishes positions and setting / reception / dig data)."""
+    A, H = short(r, "away"), short(r, "home")
+    rows = ""
+    for pos, lab, metric, fn, key in POSITIONS:
+        cells = []
+        for s in ("away", "home"):
+            cand = [dict(p["raw"], name=p["name"], points=p["points"]) for p in r["box"].get(s, [])
+                    if p.get("raw", {}).get("position") == pos and (p["raw"].get("sets_played") or 0) > 0]
+            best = max(cand, key=key) if cand else None
+            cells.append(best)
+        if not any(cells):
+            continue
+        def cell(x, st, align):
+            if not x:
+                return f'<div style="flex:1;text-align:{align};color:rgba(255,255,255,.35);font-size:28px">—</div>'
+            return f"""<div style="flex:1;text-align:{align}"><div style="font-size:36px;font-weight:900;white-space:nowrap">{x['name']}</div>
+<div style="font-size:24px;color:rgba(255,255,255,.7)">{x['points']} 分・{metric} <b style="color:{st[2]};font-size:30px">{fn(x)}</b></div></div>"""
+        rows += f"""<div style="display:flex;align-items:center;gap:20px;padding:22px 0;border-top:2px solid rgba(255,255,255,.12)">
+{cell(cells[0], A, 'right')}
+<div style="width:120px;text-align:center;font-size:30px;font-weight:900;background:rgba(255,255,255,.1);border-radius:30px;padding:8px 0">{lab}</div>
+{cell(cells[1], H, 'left')}</div>"""
+    return f"""<div class="slide">
+<div class="bg" style="background:linear-gradient(90deg,{A[1]}44 0,transparent 45%,transparent 55%,{H[1]}44 100%),#0a0a0d"></div>
+<div class="streaks"></div><div class="grain"></div>
+{header(r, 'Positions')}
+<div style="position:absolute;left:64px;right:64px;top:150px">
+<div style="font-size:68px;font-weight:900">位置對決</div>
+<div style="display:flex;justify-content:space-between;font-size:34px;font-weight:900;margin:18px 0 6px">
+<span style="color:{A[2]}">{A[0]}</span><span style="color:{H[2]}">{H[0]}</span></div>{rows}
+<div style="font-size:22px;color:rgba(255,255,255,.5);margin-top:18px">每個位置取上場局數中表現最多的球員；數據來源：聯盟官網</div></div>
+{footer(r)}</div>"""
+
+
+def standings_slide(r):
+    """League table after this game; the two teams in the post are highlighted."""
+    st = r.get("standings")
+    if not st or not st.get("rows"):
+        return None
+    volley = r.get("sport") == "volleyball"
+    keys = {r["home"]["key"], r["away"]["key"]}
+    n = len(st["rows"])
+    rowh = 92 if n <= 7 else 76
+    head_cells = ("勝", "敗", "積分", "近況") if volley else ("勝", "敗", "勝率", "勝差", "近況")
+    hdr = "".join(f'<div style="width:{120 if c == "近況" else 96}px;text-align:center">{c}</div>' for c in head_cells)
+    body = ""
+    for t in st["rows"]:
+        sty = TEAM_STYLE.get(t["key"])
+        main = sty[1] if sty else (t.get("color") or "#888")
+        h_ = main.lstrip("#")
+        if sum(int(h_[i:i + 2], 16) for i in (0, 2, 4)) < 200:    # too dark to see on the dark table
+            main = sty[2] if sty else _lighten(main)
+        name = sty[0] if sty else t["name"]
+        hi = t["key"] in keys
+        vals = [t["w"], t["l"], t["pts"]] if volley else [t["w"], t["l"], f"{t['pct']:.3f}".lstrip("0") if t["pct"] < 1 else "1.000",
+                                                           "—" if not t.get("gb") else (f"{t['gb']:.1f}".rstrip("0").rstrip("."))]
+        cells = "".join(f'<div class="anton" style="width:96px;text-align:center;font-size:{44 if hi else 38}px">{v}</div>' for v in vals)
+        cells += f'<div style="width:120px;text-align:center;font-size:24px;color:rgba(255,255,255,.75)">{t["streak"]}</div>'
+        body += f"""<div style="display:flex;align-items:center;height:{rowh}px;border-top:2px solid rgba(255,255,255,.1);
+{'background:linear-gradient(90deg,' + main + '66,transparent 80%);' if hi else ''}">
+<div class="anton" style="width:70px;text-align:center;font-size:40px;color:rgba(255,255,255,{1 if hi else .55})">{t['rank']}</div>
+<div style="width:14px;height:{rowh - 34}px;background:{main};margin-right:20px"></div>
+<div style="flex:1;font-size:{42 if hi else 36}px;font-weight:{900 if hi else 700};white-space:nowrap">{name}</div>{cells}</div>"""
+    return f"""<div class="slide">
+<div class="bg" style="background:#0a0a0d"></div><div class="streaks"></div><div class="grain"></div>
+{header(r, 'Standings')}
+<div style="position:absolute;left:56px;right:56px;top:150px">
+<div style="display:flex;align-items:baseline;justify-content:space-between">
+<div style="font-size:68px;font-weight:900">{st.get('title', '戰績排行')}</div>
+<div style="font-size:26px;color:rgba(255,255,255,.6)">截至 {st['asof']}</div></div>
+<div style="display:flex;align-items:center;height:56px;margin-top:20px;font-size:24px;color:rgba(255,255,255,.55)">
+<div style="width:104px"></div><div style="flex:1"></div>{hdr}</div>{body}
+<div style="font-size:22px;color:rgba(255,255,255,.45);margin-top:16px">{st.get('note', '')}</div></div>
+{footer(r)}</div>"""
+
+
 def volley_leaders(r):
     """Last volleyball slide: each team's top scorers with how they scored (attack / block / ace)."""
     W = "away" if r["away_score"] > r["home_score"] else "home"
@@ -372,12 +462,17 @@ def render(result_path, out_dir, art=None, layout="auto"):
     if layout == "split":
         if volley:   # compact: cover (has every set's score) + team comparison and top players
             slides = [cover(r, art), volley_stats(r)]
+            if any(p.get("raw", {}).get("position") for s_ in ("home", "away") for p in r["box"].get(s_, [])):
+                slides.append(volley_positions(r))
         else:
             slides = [cover(r, art)] + [quarter(r, i) for i in range(len(r["periods"]))]
     else:
         import themes
         c, q = themes.THEMES[layout]
         slides = [c(r)] + [q(r, i) for i in range(len(r["periods"]))]
+    last = standings_slide(r)            # every post ends with the league table
+    if last:
+        slides.append(last)
     os.makedirs(out_dir, exist_ok=True)
     paths = []
     with sync_playwright() as pw:
