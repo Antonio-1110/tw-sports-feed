@@ -195,11 +195,48 @@ def results():
             mid = publish_carousel(urls, text)
             print("published", f.name, mid)
             done.append(f.name)
+            ids_path = STATE / "ig_media_ids.json"     # folder -> Instagram media id (for later cleanup)
+            ids = json.loads(ids_path.read_text()) if ids_path.exists() else {}
+            ids[f.name] = {"id": mid, "game_date": r["date"], "published": dt.datetime.now().isoformat(timespec="minutes")}
+            ids_path.write_text(json.dumps(ids, ensure_ascii=False, indent=1))
         except RuntimeError as e:
             print("publish failed", f.name, e)   # retried next run
     pub_path.write_text(json.dumps(done, indent=1))
 
 
+CLEANUP_DAYS = 28   # result posts older than this are removed from Instagram
+
+
+def cleanup():
+    """Delete game-result carousels older than CLEANUP_DAYS. Dry run (list only) unless IG_DELETE=on.
+    Only posts whose caption contains 「（終場）」 (our result captions) are ever touched."""
+    live = os.environ.get("IG_DELETE", "").strip().lower() in ("on", "true", "1", "yes")
+    cutoff = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=CLEANUP_DAYS)
+    after, old = None, []
+    for _ in range(20):                                  # pages of 50
+        params = {"fields": "id,caption,timestamp,media_type", "limit": 50}
+        if after:
+            params["after"] = after
+        page = call("GET", f"{ig_user()}/media", **params)
+        for m in page.get("data", []):
+            ts = dt.datetime.strptime(m["timestamp"], "%Y-%m-%dT%H:%M:%S%z")
+            if ts < cutoff and "（終場）" in (m.get("caption") or ""):
+                old.append((m["id"], ts, (m.get("caption") or "").split("\n")[0][:30]))
+        after = page.get("paging", {}).get("cursors", {}).get("after")
+        if not page.get("paging", {}).get("next"):
+            break
+    print(f"cleanup: {len(old)} result posts older than {CLEANUP_DAYS} days", "(deleting)" if live else "(dry run)")
+    for mid, ts, head in old:
+        print(" ", mid, ts.date(), head)
+        if live:
+            try:
+                call("DELETE", mid)
+                print("   deleted")
+            except RuntimeError as e:
+                print("   delete failed:", e)
+                break
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "check"
-    {"check": check, "results": results, "prepare": prepare}[cmd]()
+    {"check": check, "results": results, "prepare": prepare, "cleanup": cleanup}[cmd]()

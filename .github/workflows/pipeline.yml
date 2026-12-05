@@ -75,6 +75,7 @@ jobs:
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           IG_USER_ID: "17841456820490649"
           IG_PUBLISH: ${{ vars.IG_POST || vars.IG_PUBLISH || 'on' }}   # repo variable IG_POST=off pauses posting
+          IG_DELETE: ${{ vars.IG_DELETE || 'off' }}   # repo variable IG_DELETE=on lets cleanup delete result posts older than 4 weeks
         run: |
           git config user.name "pipeline-bot"
           git config user.email "pipeline-bot@users.noreply.github.com"
@@ -88,7 +89,7 @@ jobs:
           job="${{ steps.job.outputs.name }}"
           case "$job" in
             probe)   python probe/fetch.py; commit probe ;;
-            igcheck) python publish.py check ;;
+            igcheck) python publish.py check; python publish.py cleanup || true ;;
             results)
               # stay up and check every 10 minutes while a game is in its window
               for i in $(seq 1 27); do
@@ -97,6 +98,7 @@ jobs:
                 commit results
                 python publish.py results
                 commit published
+                [ "$i" = "1" ] && { python publish.py cleanup || true; }
                 if [ "${{ steps.job.outputs.catchup }}" = "1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then break; fi
                 python3 gate.py || break
                 sleep 600
