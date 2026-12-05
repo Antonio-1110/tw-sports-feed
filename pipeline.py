@@ -314,9 +314,9 @@ def run_stories(days=8):
     import calendar_links as cal  # noqa: E402
     # season subscription feeds (docs/teams/*.ics, docs/league.ics) cover every remaining game
     cal.write_outputs(tpbl.upcoming(days=300), str(site), SITE_URL)
-    for sub in ("games", "teams"):
+    for sub in ("games", "teams", "g"):
         (site / sub).mkdir(parents=True, exist_ok=True)
-        for f in (batch / "site" / sub).glob("*.ics"):
+        for f in list((batch / "site" / sub).glob("*.ics")) + list((batch / "site" / sub).glob("*.html")):
             shutil.copy(f, site / sub / f.name)   # keep older game files so links never break
     for f in ("index.html",):
         if (batch / "site" / f).exists():

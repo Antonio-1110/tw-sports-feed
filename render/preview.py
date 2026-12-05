@@ -26,7 +26,7 @@ GAME_LENGTH = dt.timedelta(hours=2, minutes=30)
 # What the story's link sticker opens:
 #   "ics"  -> the game's .ics file directly (one tap, no extra page)   [default]
 #   "page" -> a small page with Google + Apple buttons (fallback if .ics fails inside Instagram's browser)
-STICKER_LINK = "ics"  # stories go up at 10:00 on game day (earlier if the game starts before 13:00)
+STICKER_LINK = "page"  # Instagram's in-app browser hangs on .ics files, so stickers open a small game page  # stories go up at 10:00 on game day (earlier if the game starts before 13:00)
 
 
 def team(g, side):
@@ -208,9 +208,15 @@ background:#fff;color:#0a0a0d}a.btn.alt{background:transparent;color:#fff;border
 a.btn.hl{outline:3px solid #ffd877}.card{border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:16px;margin:12px 0}
 .row{display:flex;justify-content:space-between;gap:12px;align-items:center}.tag{font-size:13px;color:#0a0a0d;background:#ffd877;border-radius:6px;padding:2px 8px}"""
 
-DETECT = """<script>
-var ios=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)&&!/Android/.test(navigator.userAgent);
-var b=document.getElementById(ios?'apple':'google'); if(b){b.classList.add('hl');b.parentNode.insertBefore(b,b.parentNode.querySelector('a.btn'));}
+DETECT = r"""<script>
+var ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua), android=/Android/.test(ua);
+var inapp=/Instagram|FBAN|FBAV|FB_IAB|Barcelona|Line\//i.test(ua);   // Instagram / Facebook / Threads / LINE built-in browsers
+var apple=document.getElementById('apple'), ics=apple.getAttribute('data-ics');
+if(inapp && ios){ apple.href='x-safari-'+ics; }              // reopen the .ics in Safari, which can add it to Calendar
+else if(inapp && android){ apple.textContent='用 Chrome 開啟並加入行事曆'; apple.href='intent://'+ics.replace(/^https:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end'; }
+else if(ios){ location.replace(ics); }                         // real Safari: straight to the "add to Calendar" sheet
+if(inapp){ document.getElementById('hint').style.display='block'; }
+var b=document.getElementById((ios||!android)?'apple':'google'); if(b){b.classList.add('hl');b.parentNode.insertBefore(b,b.parentNode.querySelector('a.btn'));}
 </script>"""
 
 
@@ -228,8 +234,9 @@ def game_page(g, base):
 <div class="muted">{mo}/{d} {g['weekday']} {g['time']}・{html.escape(g['venue'])}</div>
 <div style="margin-top:22px">
 <a class="btn" id="google" href="{html.escape(cal.google_url(g))}">加入 Google 日曆</a>
-<a class="btn" id="apple" href="{base}/games/{cal.ics_name(g)}">加入 iPhone／Outlook 行事曆</a>
-</div>{extra}
+<a class="btn" id="apple" href="{base}/games/{cal.ics_name(g)}" data-ics="{base}/games/{cal.ics_name(g)}">加入 iPhone／Outlook 行事曆</a>
+</div>
+<div id="hint" class="muted" style="display:none;margin-top:14px">按鈕沒反應？點右上角「⋯」選「在外部瀏覽器開啟」再試一次。</div>{extra}
 <div class="muted" style="margin-top:26px">想收到整季賽程？<a style="color:#ffd877" href="{base}/">訂閱球隊賽程</a></div>
 </div>{DETECT}</body></html>"""
 
@@ -257,7 +264,7 @@ def bio_page(games, base):
 
 def sticker_url(g, base, mode=None):
     mode = mode or STICKER_LINK
-    return f"{base}/games/{cal.ics_name(g)}" if mode == "ics" else f"{base}/g/{g['game_id']}.html"
+    return f"{base}/games/{cal.ics_name(g)}" if mode == "ics" else f"{base}/g/{cal.ics_name(g)[:-4]}.html"
 
 
 def checklist(plan, base, story_dir):
@@ -294,7 +301,7 @@ def build(games_path, out, base, data_time=None):
     if STICKER_LINK == "page":
         os.makedirs(f"{out}/site/g", exist_ok=True)
         for g in games:
-            pathlib.Path(f"{out}/site/g/{g['game_id']}.html").write_text(game_page(g, base), encoding="utf-8")
+            pathlib.Path(f"{out}/site/g/{cal.ics_name(g)[:-4]}.html").write_text(game_page(g, base), encoding="utf-8")
     pathlib.Path(f"{out}/site/index.html").write_text(bio_page(games, base), encoding="utf-8")
     games_up = [g for g in games if start_of(g) > data_time]          # games not yet started
     plan = [(g, *post_time(g, games, data_time)) for g in games_up]
