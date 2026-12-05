@@ -431,6 +431,16 @@ def volley_positions(r):
 {footer(r)}</div>"""
 
 
+# league colours for the standings slide (base, accent), sampled from each league's own site/artwork
+LEAGUE_THEME = {
+    "tpbl": ("#0b1c33", "#8fb0d8"),        # TPBL site: deep navy
+    "plg": ("#141414", "#f0d848"),         # PLG 2026-27 key visual: black + yellow
+    "tpvl": ("#005036", "#7fe0b8"),        # TPVL site theme colour: dark green
+    "tvl-men": ("#18407a", "#9cc3ff"),     # TVL site theme colour: navy blue
+    "tvl-women": ("#18407a", "#9cc3ff"),
+}
+
+
 def standings_slide(r):
     """League table after this game; the two teams in the post are highlighted."""
     st = r.get("standings")
@@ -439,7 +449,7 @@ def standings_slide(r):
     volley = r.get("sport") == "volleyball"
     keys = {r["home"]["key"], r["away"]["key"]}
     n = len(st["rows"])
-    rowh = 92 if n <= 7 else 76
+    rowh = max(70, min(130, 700 // max(n, 1)))     # fewer teams (PLG, TPVL) -> taller rows
     head_cells = ("勝", "敗", "積分", "近況") if volley else ("勝", "敗", "勝率", "勝差", "近況")
     hdr = "".join(f'<div style="width:{120 if c == "近況" else 96}px;text-align:center">{c}</div>' for c in head_cells)
     body = ""
@@ -460,12 +470,15 @@ def standings_slide(r):
 <div class="anton" style="width:70px;text-align:center;font-size:40px;color:rgba(255,255,255,{1 if hi else .55})">{t['rank']}</div>
 <div style="width:14px;height:{rowh - 34}px;background:{main};margin-right:20px"></div>
 <div style="flex:1;font-size:{42 if hi else 36}px;font-weight:{900 if hi else 700};white-space:nowrap">{name}</div>{cells}</div>"""
+    base, acc = LEAGUE_THEME.get(r.get("league", "tpbl"), ("#0a0a0d", "#ffffff"))
     return f"""<div class="slide">
-<div class="bg" style="background:#0a0a0d"></div><div class="streaks"></div><div class="grain"></div>
+<div class="bg" style="background:radial-gradient(circle at 85% 0%,{base} 0,transparent 70%),linear-gradient(180deg,{base} 0,#07090d 85%)"></div>
+<div class="streaks"></div><div class="grain"></div>
+<div style="position:absolute;left:0;top:0;right:0;height:14px;background:{acc}"></div>
 {header(r, 'Standings')}
 <div style="position:absolute;left:56px;right:56px;top:150px">
 <div style="display:flex;align-items:baseline;justify-content:space-between">
-<div style="font-size:68px;font-weight:900">{st.get('title', '戰績排行')}</div>
+<div style="font-size:68px;font-weight:900;color:{acc}">{st.get('title', '戰績排行')}</div>
 <div style="font-size:26px;color:rgba(255,255,255,.6)">截至 {st['asof']}</div></div>
 <div style="display:flex;align-items:center;height:56px;margin-top:20px;font-size:24px;color:rgba(255,255,255,.55)">
 <div style="width:104px"></div><div style="flex:1"></div>{hdr}</div>{body}
