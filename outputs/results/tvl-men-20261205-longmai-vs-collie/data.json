@@ -1,0 +1,375 @@
+{
+ "league": "tvl-men",
+ "league_label": "企業聯賽 男子組",
+ "sport": "volleyball",
+ "hashtags": [
+  "企業排球聯賽",
+  "台灣排球"
+ ],
+ "game_id": "tvl-men-347",
+ "date": "2026-12-05",
+ "time": "13:00",
+ "weekday": "(六)",
+ "venue": "國立臺灣體育運動大學體育館|臺灣體大",
+ "status": "COMPLETED",
+ "home": {
+  "id": "collie",
+  "key": "collie",
+  "name": "新竹可利工程師",
+  "short": "可利",
+  "color": "#a2619c",
+  "logo": null
+ },
+ "away": {
+  "id": "longmai",
+  "key": "longmai",
+  "name": "桃園龍邁建設",
+  "short": "龍邁",
+  "color": "#dbcb14",
+  "logo": null
+ },
+ "home_score": 3,
+ "away_score": 0,
+ "attendance": null,
+ "periods": [
+  {
+   "period": 1,
+   "label": "S1",
+   "home_pts": 25,
+   "away_pts": 17,
+   "home_total": 1,
+   "away_total": 0,
+   "top_scorers": {
+    "home": [],
+    "away": []
+   },
+   "stats": {
+    "home": {},
+    "away": {}
+   },
+   "players": {
+    "home": [],
+    "away": []
+   }
+  },
+  {
+   "period": 2,
+   "label": "S2",
+   "home_pts": 25,
+   "away_pts": 19,
+   "home_total": 2,
+   "away_total": 0,
+   "top_scorers": {
+    "home": [],
+    "away": []
+   },
+   "stats": {
+    "home": {},
+    "away": {}
+   },
+   "players": {
+    "home": [],
+    "away": []
+   }
+  },
+  {
+   "period": 3,
+   "label": "S3",
+   "home_pts": 25,
+   "away_pts": 17,
+   "home_total": 3,
+   "away_total": 0,
+   "top_scorers": {
+    "home": [],
+    "away": []
+   },
+   "stats": {
+    "home": {},
+    "away": {}
+   },
+   "players": {
+    "home": [],
+    "away": []
+   }
+  }
+ ],
+ "box": {
+  "home": [
+   {
+    "number": 3,
+    "name": "陳鈺霖",
+    "position": "中間手",
+    "attack": 1,
+    "block": 3,
+    "ace": 0,
+    "points": 4
+   },
+   {
+    "number": 4,
+    "name": "許立農",
+    "position": "自由球員 / 主攻手",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 5,
+    "name": "黃文傑",
+    "position": "主攻手",
+    "attack": 9,
+    "block": 0,
+    "ace": 0,
+    "points": 9
+   },
+   {
+    "number": 6,
+    "name": "余嘉渏",
+    "position": "主攻手",
+    "attack": 2,
+    "block": 0,
+    "ace": 0,
+    "points": 2
+   },
+   {
+    "number": 7,
+    "name": "曾昱軒",
+    "position": "中間手",
+    "attack": 1,
+    "block": 3,
+    "ace": 0,
+    "points": 4
+   },
+   {
+    "number": 9,
+    "name": "黃謙巽",
+    "position": "主攻手",
+    "attack": 1,
+    "block": 1,
+    "ace": 0,
+    "points": 2
+   },
+   {
+    "number": 10,
+    "name": "莊庾翔",
+    "position": "主攻手",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 12,
+    "name": "莊智顯",
+    "position": "中間手",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 18,
+    "name": "周胤政",
+    "position": "舉球員",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 20,
+    "name": "陳冠廷",
+    "position": "舉球員",
+    "attack": 1,
+    "block": 0,
+    "ace": 0,
+    "points": 1
+   },
+   {
+    "number": 24,
+    "name": "潘雅",
+    "position": "主攻手",
+    "attack": 13,
+    "block": 0,
+    "ace": 2,
+    "points": 15
+   },
+   {
+    "number": 33,
+    "name": "楊永偵",
+    "position": "主攻手",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 67,
+    "name": "林義祥",
+    "position": "舉球員",
+    "attack": 0,
+    "block": 0,
+    "ace": 1,
+    "points": 1
+   },
+   {
+    "number": 88,
+    "name": "林博凱",
+    "position": "副攻手",
+    "attack": 8,
+    "block": 2,
+    "ace": 1,
+    "points": 11
+   }
+  ],
+  "away": [
+   {
+    "number": 1,
+    "name": "施宇祥",
+    "position": "主攻手",
+    "attack": 3,
+    "block": 0,
+    "ace": 0,
+    "points": 3
+   },
+   {
+    "number": 3,
+    "name": "潘毅融",
+    "position": "主攻手",
+    "attack": 12,
+    "block": 1,
+    "ace": 0,
+    "points": 13
+   },
+   {
+    "number": 5,
+    "name": "錢毓承",
+    "position": "自由球員",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 7,
+    "name": "劉彥呈",
+    "position": "主攻手",
+    "attack": 0,
+    "block": 0,
+    "ace": 1,
+    "points": 1
+   },
+   {
+    "number": 8,
+    "name": "陳建良",
+    "position": "自由球員",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 10,
+    "name": "蘇子期",
+    "position": "舉球員",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 11,
+    "name": "林庭偉",
+    "position": "副攻手",
+    "attack": 5,
+    "block": 0,
+    "ace": 1,
+    "points": 6
+   },
+   {
+    "number": 12,
+    "name": "劉承諭",
+    "position": "中間手",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 17,
+    "name": "莊子霆",
+    "position": "中間手",
+    "attack": 2,
+    "block": 1,
+    "ace": 0,
+    "points": 3
+   },
+   {
+    "number": 19,
+    "name": "林立森",
+    "position": "主攻手",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 20,
+    "name": "余秉翰",
+    "position": "中間手",
+    "attack": 4,
+    "block": 0,
+    "ace": 0,
+    "points": 4
+   },
+   {
+    "number": 27,
+    "name": "潘尚余",
+    "position": "副攻手",
+    "attack": 7,
+    "block": 0,
+    "ace": 0,
+    "points": 7
+   },
+   {
+    "number": 30,
+    "name": "許悅",
+    "position": "舉球員",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 66,
+    "name": "羅凱彥",
+    "position": "中間手",
+    "attack": 1,
+    "block": 1,
+    "ace": 0,
+    "points": 2
+   }
+  ]
+ },
+ "storylines": [],
+ "checks": {
+  "sets_match_schedule": true,
+  "names_match": true,
+  "has_box": true
+ },
+ "is_final": true,
+ "form": {
+  "home": {
+   "wins": 6,
+   "losses": 2,
+   "streak_type": "W",
+   "streak": 5
+  },
+  "away": {
+   "wins": 2,
+   "losses": 4,
+   "streak_type": "L",
+   "streak": 1
+  }
+ }
+}
