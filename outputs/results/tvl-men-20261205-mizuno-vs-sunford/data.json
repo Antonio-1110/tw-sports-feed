@@ -1,0 +1,395 @@
+{
+ "league": "tvl-men",
+ "league_label": "企業聯賽 男子組",
+ "sport": "volleyball",
+ "hashtags": [
+  "企業排球聯賽",
+  "台灣排球"
+ ],
+ "game_id": "tvl-men-348",
+ "date": "2026-12-05",
+ "time": "15:00",
+ "weekday": "(六)",
+ "venue": "國立臺灣體育運動大學體育館|臺灣體大",
+ "status": "COMPLETED",
+ "home": {
+  "id": "sunford",
+  "key": "sunford",
+  "name": "三福產業",
+  "short": "三福",
+  "color": "#e72410",
+  "logo": null
+ },
+ "away": {
+  "id": "mizuno",
+  "key": "mizuno",
+  "name": "雲林美津濃",
+  "short": "美津濃",
+  "color": "#003883",
+  "logo": null
+ },
+ "home_score": 1,
+ "away_score": 3,
+ "attendance": null,
+ "periods": [
+  {
+   "period": 1,
+   "label": "S1",
+   "home_pts": 22,
+   "away_pts": 25,
+   "home_total": 0,
+   "away_total": 1,
+   "top_scorers": {
+    "home": [],
+    "away": []
+   },
+   "stats": {
+    "home": {},
+    "away": {}
+   },
+   "players": {
+    "home": [],
+    "away": []
+   }
+  },
+  {
+   "period": 2,
+   "label": "S2",
+   "home_pts": 17,
+   "away_pts": 25,
+   "home_total": 0,
+   "away_total": 2,
+   "top_scorers": {
+    "home": [],
+    "away": []
+   },
+   "stats": {
+    "home": {},
+    "away": {}
+   },
+   "players": {
+    "home": [],
+    "away": []
+   }
+  },
+  {
+   "period": 3,
+   "label": "S3",
+   "home_pts": 26,
+   "away_pts": 24,
+   "home_total": 1,
+   "away_total": 2,
+   "top_scorers": {
+    "home": [],
+    "away": []
+   },
+   "stats": {
+    "home": {},
+    "away": {}
+   },
+   "players": {
+    "home": [],
+    "away": []
+   }
+  },
+  {
+   "period": 4,
+   "label": "S4",
+   "home_pts": 19,
+   "away_pts": 25,
+   "home_total": 1,
+   "away_total": 3,
+   "top_scorers": {
+    "home": [],
+    "away": []
+   },
+   "stats": {
+    "home": {},
+    "away": {}
+   },
+   "players": {
+    "home": [],
+    "away": []
+   }
+  }
+ ],
+ "box": {
+  "home": [
+   {
+    "number": 1,
+    "name": "洪培航",
+    "position": "自由球員",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 2,
+    "name": "林信坤",
+    "position": "自由球員",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 3,
+    "name": "沈子桓",
+    "position": "中間手",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 6,
+    "name": "黃家隆",
+    "position": "主攻手",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 8,
+    "name": "陳加哲",
+    "position": "中間手",
+    "attack": 4,
+    "block": 1,
+    "ace": 0,
+    "points": 5
+   },
+   {
+    "number": 13,
+    "name": "韓継綱",
+    "position": "中間手",
+    "attack": 2,
+    "block": 1,
+    "ace": 0,
+    "points": 3
+   },
+   {
+    "number": 14,
+    "name": "姜奕旭",
+    "position": "主攻手",
+    "attack": 16,
+    "block": 2,
+    "ace": 1,
+    "points": 19
+   },
+   {
+    "number": 16,
+    "name": "高修信",
+    "position": "主攻手",
+    "attack": 1,
+    "block": 0,
+    "ace": 1,
+    "points": 2
+   },
+   {
+    "number": 17,
+    "name": "吳沅峻",
+    "position": "副攻手",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 18,
+    "name": "洪培倫",
+    "position": "舉球員",
+    "attack": 0,
+    "block": 0,
+    "ace": 1,
+    "points": 1
+   },
+   {
+    "number": 19,
+    "name": "林昱佐",
+    "position": "舉球員",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 20,
+    "name": "吳昱辰",
+    "position": "主攻手",
+    "attack": 15,
+    "block": 5,
+    "ace": 1,
+    "points": 21
+   },
+   {
+    "number": 34,
+    "name": "許書銘",
+    "position": "主攻手",
+    "attack": 3,
+    "block": 0,
+    "ace": 1,
+    "points": 4
+   },
+   {
+    "number": 94,
+    "name": "胡丞剛",
+    "position": "中間手",
+    "attack": 3,
+    "block": 1,
+    "ace": 0,
+    "points": 4
+   }
+  ],
+  "away": [
+   {
+    "number": 2,
+    "name": "韓愷辰",
+    "position": "中間手",
+    "attack": 4,
+    "block": 3,
+    "ace": 0,
+    "points": 7
+   },
+   {
+    "number": 5,
+    "name": "潘宏洋",
+    "position": "舉球員",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 7,
+    "name": "謝沅驊",
+    "position": "副攻手",
+    "attack": 0,
+    "block": 1,
+    "ace": 0,
+    "points": 1
+   },
+   {
+    "number": 9,
+    "name": "拿耀達夫",
+    "position": "中間手",
+    "attack": 2,
+    "block": 0,
+    "ace": 0,
+    "points": 2
+   },
+   {
+    "number": 11,
+    "name": "黃品諺",
+    "position": "副攻手",
+    "attack": 16,
+    "block": 4,
+    "ace": 0,
+    "points": 20
+   },
+   {
+    "number": 15,
+    "name": "蘇彥辰",
+    "position": "主攻手",
+    "attack": 3,
+    "block": 2,
+    "ace": 0,
+    "points": 5
+   },
+   {
+    "number": 20,
+    "name": "林裕鈞",
+    "position": "中間手",
+    "attack": 6,
+    "block": 4,
+    "ace": 0,
+    "points": 10
+   },
+   {
+    "number": 40,
+    "name": "劉昊",
+    "position": "主攻手",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 55,
+    "name": "伍奧斯定",
+    "position": "主攻手",
+    "attack": 13,
+    "block": 1,
+    "ace": 1,
+    "points": 15
+   },
+   {
+    "number": 77,
+    "name": "胡均祥",
+    "position": "主攻手",
+    "attack": 1,
+    "block": 0,
+    "ace": 0,
+    "points": 1
+   },
+   {
+    "number": 86,
+    "name": "許育翔",
+    "position": "主攻手",
+    "attack": 10,
+    "block": 0,
+    "ace": 0,
+    "points": 10
+   },
+   {
+    "number": 88,
+    "name": "莊皓崴",
+    "position": "舉球員",
+    "attack": 1,
+    "block": 0,
+    "ace": 0,
+    "points": 1
+   },
+   {
+    "number": 94,
+    "name": "李赫軒",
+    "position": "自由球員",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 98,
+    "name": "黃文宇",
+    "position": "自由球員",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   }
+  ]
+ },
+ "storylines": [],
+ "checks": {
+  "sets_match_schedule": true,
+  "names_match": true,
+  "has_box": true
+ },
+ "is_final": true,
+ "form": {
+  "home": {
+   "wins": 0,
+   "losses": 7,
+   "streak_type": "L",
+   "streak": 7
+  },
+  "away": {
+   "wins": 4,
+   "losses": 3,
+   "streak_type": "W",
+   "streak": 1
+  }
+ }
+}

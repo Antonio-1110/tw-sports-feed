@@ -1,0 +1,384 @@
+{
+ "league": "tpvl",
+ "league_label": "TPVL",
+ "sport": "volleyball",
+ "game_id": "tpvl-2026-27-g22",
+ "date": "2026-12-05",
+ "time": "17:00",
+ "weekday": "(六)",
+ "venue": "國立成功大學中正堂",
+ "status": "COMPLETED",
+ "home": {
+  "id": "skyhawks",
+  "key": "skyhawks",
+  "name": "台鋼天鷹",
+  "short": "天鷹",
+  "name_en": "TSG Skyhawks",
+  "slug": "tsg-skyhawks",
+  "logo": null
+ },
+ "away": {
+  "id": "engineers",
+  "key": "engineers",
+  "name": "新竹可利工程師",
+  "short": "工程師",
+  "name_en": "Hsinchu Collie Engineers",
+  "slug": "hsinchu-collie-engineers",
+  "logo": null
+ },
+ "home_score": 3,
+ "away_score": 0,
+ "attendance": null,
+ "periods": [
+  {
+   "period": 1,
+   "label": "S1",
+   "home_pts": 25,
+   "away_pts": 18,
+   "home_total": 1,
+   "away_total": 0,
+   "top_scorers": {
+    "home": [],
+    "away": []
+   },
+   "stats": {
+    "home": {},
+    "away": {}
+   },
+   "players": {
+    "home": [],
+    "away": []
+   }
+  },
+  {
+   "period": 2,
+   "label": "S2",
+   "home_pts": 25,
+   "away_pts": 18,
+   "home_total": 2,
+   "away_total": 0,
+   "top_scorers": {
+    "home": [],
+    "away": []
+   },
+   "stats": {
+    "home": {},
+    "away": {}
+   },
+   "players": {
+    "home": [],
+    "away": []
+   }
+  },
+  {
+   "period": 3,
+   "label": "S3",
+   "home_pts": 26,
+   "away_pts": 24,
+   "home_total": 3,
+   "away_total": 0,
+   "top_scorers": {
+    "home": [],
+    "away": []
+   },
+   "stats": {
+    "home": {},
+    "away": {}
+   },
+   "players": {
+    "home": [],
+    "away": []
+   }
+  }
+ ],
+ "box": {
+  "home": [
+   {
+    "name": "呂慶鴻",
+    "number": 1,
+    "position": "libero",
+    "points": 0,
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "attack_attempts": 0,
+    "attack_errors": 0
+   },
+   {
+    "name": "漢佳",
+    "number": 2,
+    "position": "opposite",
+    "points": 19,
+    "attack": 16,
+    "block": 2,
+    "ace": 1,
+    "attack_attempts": 25,
+    "attack_errors": 4
+   },
+   {
+    "name": "馬可",
+    "number": 3,
+    "position": "outside",
+    "points": 7,
+    "attack": 5,
+    "block": 2,
+    "ace": 0,
+    "attack_attempts": 12,
+    "attack_errors": 0
+   },
+   {
+    "name": "勝鳳山",
+    "number": 4,
+    "position": "middle",
+    "points": 9,
+    "attack": 5,
+    "block": 4,
+    "ace": 0,
+    "attack_attempts": 8,
+    "attack_errors": 1
+   },
+   {
+    "name": "陳玠廷",
+    "number": 7,
+    "position": "setter",
+    "points": 1,
+    "attack": 0,
+    "block": 1,
+    "ace": 0,
+    "attack_attempts": 0,
+    "attack_errors": 0
+   },
+   {
+    "name": "鄭博升",
+    "number": 9,
+    "position": "outside",
+    "points": 0,
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "attack_attempts": 0,
+    "attack_errors": 0
+   },
+   {
+    "name": "蘇厚禎",
+    "number": 10,
+    "position": "libero",
+    "points": 0,
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "attack_attempts": 0,
+    "attack_errors": 0
+   },
+   {
+    "name": "劉昱麟",
+    "number": 12,
+    "position": "outside",
+    "points": 1,
+    "attack": 1,
+    "block": 0,
+    "ace": 0,
+    "attack_attempts": 2,
+    "attack_errors": 0
+   },
+   {
+    "name": "睿克",
+    "number": 14,
+    "position": "outside",
+    "points": 14,
+    "attack": 12,
+    "block": 1,
+    "ace": 1,
+    "attack_attempts": 20,
+    "attack_errors": 1
+   },
+   {
+    "name": "陳建禎",
+    "number": 19,
+    "position": "outside",
+    "points": 0,
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "attack_attempts": 1,
+    "attack_errors": 0
+   },
+   {
+    "name": "禹良聖",
+    "number": 30,
+    "position": "setter",
+    "points": 0,
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "attack_attempts": 0,
+    "attack_errors": 0
+   },
+   {
+    "name": "曾祥銘",
+    "number": 91,
+    "position": "middle",
+    "points": 5,
+    "attack": 2,
+    "block": 3,
+    "ace": 0,
+    "attack_attempts": 5,
+    "attack_errors": 2
+   }
+  ],
+  "away": [
+   {
+    "name": "洪熙鈞",
+    "number": 8,
+    "position": "opposite",
+    "points": 0,
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "attack_attempts": 0,
+    "attack_errors": 0
+   },
+   {
+    "name": "鄭立昇",
+    "number": 15,
+    "position": "setter",
+    "points": 0,
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "attack_attempts": 0,
+    "attack_errors": 0
+   },
+   {
+    "name": "鄭玉森",
+    "number": 16,
+    "position": "libero",
+    "points": 0,
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "attack_attempts": 0,
+    "attack_errors": 0
+   },
+   {
+    "name": "可利俄",
+    "number": 17,
+    "position": "middle",
+    "points": 2,
+    "attack": 2,
+    "block": 0,
+    "ace": 0,
+    "attack_attempts": 8,
+    "attack_errors": 0
+   },
+   {
+    "name": "雷秋",
+    "number": 19,
+    "position": "outside",
+    "points": 12,
+    "attack": 9,
+    "block": 2,
+    "ace": 1,
+    "attack_attempts": 20,
+    "attack_errors": 1
+   },
+   {
+    "name": "陳冠中",
+    "number": 21,
+    "position": "middle",
+    "points": 0,
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "attack_attempts": 0,
+    "attack_errors": 0
+   },
+   {
+    "name": "蕭宜正",
+    "number": 23,
+    "position": "outside",
+    "points": 5,
+    "attack": 5,
+    "block": 0,
+    "ace": 0,
+    "attack_attempts": 9,
+    "attack_errors": 2
+   },
+   {
+    "name": "一条太嘉丸",
+    "number": 26,
+    "position": "outside",
+    "points": 10,
+    "attack": 10,
+    "block": 0,
+    "ace": 0,
+    "attack_attempts": 23,
+    "attack_errors": 1
+   },
+   {
+    "name": "陳朝璽",
+    "number": 28,
+    "position": "setter",
+    "points": 0,
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "attack_attempts": 0,
+    "attack_errors": 0
+   },
+   {
+    "name": "阿列克謝",
+    "number": 29,
+    "position": "middle",
+    "points": 4,
+    "attack": 3,
+    "block": 1,
+    "ace": 0,
+    "attack_attempts": 5,
+    "attack_errors": 1
+   },
+   {
+    "name": "黃意凱",
+    "number": 32,
+    "position": "libero",
+    "points": 0,
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "attack_attempts": 0,
+    "attack_errors": 0
+   },
+   {
+    "name": "李權紘",
+    "number": 77,
+    "position": "opposite",
+    "points": 6,
+    "attack": 6,
+    "block": 0,
+    "ace": 0,
+    "attack_attempts": 15,
+    "attack_errors": 1
+   }
+  ]
+ },
+ "storylines": [],
+ "checks": {
+  "sets_match_schedule": true,
+  "has_box": true
+ },
+ "is_final": true,
+ "form": {
+  "home": {
+   "wins": 7,
+   "losses": 3,
+   "streak_type": "W",
+   "streak": 1
+  },
+  "away": {
+   "wins": 0,
+   "losses": 5,
+   "streak_type": "L",
+   "streak": 5
+  }
+ }
+}
