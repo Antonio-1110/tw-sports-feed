@@ -71,7 +71,7 @@ def paper_cover(r):
 <div style="position:absolute;left:64px;right:64px;top:400px">{rows}</div>
 <div style="position:absolute;left:64px;right:64px;top:850px">{lead_tracker(r)}</div>
 <div style="position:absolute;left:64px;right:64px;bottom:48px;display:flex;justify-content:space-between;font-size:24px;color:#555;
- border-top:2px solid #111;padding-top:18px"><span>{r['venue']}{att}</span><span class="brand" style="color:#111">@pro_sport.taiwan　滑看每節 →</span></div>"""
+ border-top:2px solid #111;padding-top:18px"><span>{r['venue']}{att}</span><span class="brand" style="color:#111">@pro_sport.taiwan　滑看半場與數據 →</span></div>"""
     return paper_frame(body, "FINAL", f"{r.get('league_label', 'TPBL')} · {r['date'].replace('-', '.')}")
 
 
@@ -135,7 +135,7 @@ def poster_cover(r):
  <div style="display:flex;align-items:flex-end;gap:28px;margin-top:20px"><span class="anton" style="font-size:330px;color:transparent;-webkit-text-stroke:5px rgba(255,255,255,.85)">{r[lose + '_score']}</span>
   <span style="font-size:76px;font-weight:900;padding-bottom:30px;opacity:.8">{L[0]}</span></div></div>
 <div style="position:absolute;left:64px;right:64px;bottom:48px;display:flex;justify-content:space-between;font-size:24px;
- border-top:2px solid rgba(255,255,255,.5);padding-top:18px"><span>{r['venue']}{att}</span><span class="brand">@pro_sport.taiwan　滑看每節 →</span></div></div>"""
+ border-top:2px solid rgba(255,255,255,.5);padding-top:18px"><span>{r['venue']}{att}</span><span class="brand">@pro_sport.taiwan　滑看半場與數據 →</span></div></div>"""
 
 
 def poster_quarter(r, i):

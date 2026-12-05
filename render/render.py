@@ -130,7 +130,7 @@ def footer(r, cover=False):
         return """<div class="brand" style="position:absolute;bottom:56px;right:64px;font-size:22px;opacity:.55">@pro_sport.taiwan</div>"""
     att = f" · 觀眾 {r['attendance']:,} 人" if r.get("attendance") else ""
     return f"""<div class="foot"><span>{r['venue']}{att}</span>
-<span class="brand">@pro_sport.taiwan　{'滑看數據' if r.get('sport') == 'volleyball' else '滑看每節'} →</span></div>"""
+<span class="brand">@pro_sport.taiwan　{'滑看數據' if r.get('sport') == 'volleyball' else '滑看半場與數據'} →</span></div>"""
 
 
 def score_row(name, score, color, win):
@@ -282,6 +282,104 @@ def volley_stats(r):
 {rows}
 <div style="font-size:40px;font-weight:900;margin-top:46px">得分王</div>
 <div style="display:flex;gap:40px">{cols}</div></div>
+{footer(r)}</div>"""
+
+
+def half_slide(r, idx, title, tag):
+    """Two (or more, with overtime) quarters on one page: score, headline + subline, top scorer each."""
+    A, H = short(r, "away"), short(r, "home")
+    last = idx[-1]
+    p_end = r["periods"][last]
+    lead = "away" if p_end["away_total"] > p_end["home_total"] else ("home" if p_end["home_total"] > p_end["away_total"] else None)
+    bg = short(r, lead)[1] if lead else "#555"
+    compact = len(idx) > 2
+    blocks = ""
+    for i in idx:
+        p = r["periods"][i]
+        head, sub, accent = narrative.period_headline(r, i)
+        ac = short(r, accent)
+        win = "away" if p["away_pts"] > p["home_pts"] else ("home" if p["home_pts"] > p["away_pts"] else None)
+        tops = [(s_, t) for s_ in ("away", "home") for t in p["top_scorers"][s_][:1]]
+        star = max(tops, key=lambda x: x[1]["pts"]) if tops else None
+        star_html = (f'<div style="font-size:24px;color:rgba(255,255,255,.7);margin-top:10px">本節得分王　'
+                     f'<b style="color:{short(r, star[0])[2]};font-size:30px">{star[1]["name"]} {star[1]["pts"]} 分</b></div>') if star else ""
+        sc = lambda s_: f"color:{short(r, s_)[2]}" if win == s_ else "color:rgba(255,255,255,.5)"  # noqa: E731
+        blocks += f"""<div style="display:flex;gap:30px;align-items:center;padding:{18 if compact else 34}px 0;border-top:2px solid rgba(255,255,255,.14)">
+<div style="width:250px;flex:0 0 250px">
+ <div style="font-size:30px;font-weight:700;color:rgba(255,255,255,.65)">{narrative.zh_period(p['label'])}</div>
+ <div class="anton" style="font-size:{80 if compact else 104}px;line-height:1"><span style="{sc('away')}">{p['away_pts']}</span><span style="color:rgba(255,255,255,.3)">:</span><span style="{sc('home')}">{p['home_pts']}</span></div></div>
+<div style="flex:1;border-left:8px solid {ac[1]};padding-left:26px">
+ <div style="font-size:{fit(head, 52 if not compact else 44, 600)}px;font-weight:900;white-space:nowrap">{head}</div>
+ <div style="font-size:{fit(sub, 28, 600)}px;color:{ac[2]};margin-top:8px;white-space:nowrap">{sub}</div>{star_html}</div></div>"""
+    return f"""<div class="slide">
+<div class="bg" style="background:radial-gradient(circle at 90% 0%,{bg} 0,transparent 60%),#0a0a0d"></div>
+<div class="streaks"></div><div class="grain"></div>
+{header(r, tag)}
+<div style="position:absolute;left:64px;right:64px;top:150px">
+<div style="display:flex;align-items:baseline;justify-content:space-between">
+ <div style="font-size:72px;font-weight:900">{title}</div>
+ <div style="text-align:right"><div style="font-size:24px;color:rgba(255,255,255,.6)">{'半場' if last == 1 else '終場'}比分</div>
+ <div class="anton" style="font-size:64px;line-height:1"><span style="color:{A[2]}">{p_end['away_total']}</span><span style="color:rgba(255,255,255,.35)"> : </span><span style="color:{H[2]}">{p_end['home_total']}</span></div></div></div>
+<div style="display:flex;justify-content:flex-end;gap:26px;font-size:24px;margin:4px 0 10px"><span style="color:{A[2]}">{A[0]}</span><span style="color:{H[2]}">{H[0]}</span></div>
+{blocks}</div>
+{footer(r)}</div>"""
+
+
+def _ma(v):
+    try:
+        m, a = str(v).split("/")
+        return int(m), int(a)
+    except ValueError:
+        return 0, 0
+
+
+def basket_stats(r):
+    """Team comparison + each team's top three players (points, rebounds, assists, shooting)."""
+    A, H = short(r, "away"), short(r, "home")
+    T = r.get("team_stats") or {}
+    ta, th = T.get("away") or {}, T.get("home") or {}
+
+    def pct(t, k):
+        m, a = _ma(t.get(k))
+        return (m / a * 100 if a else 0), f"{m}/{a}"
+    items = [("投籃命中率", *[pct(t, "field_goals") for t in (ta, th)], True),
+             ("三分命中率", *[pct(t, "three_pointers") for t in (ta, th)], True),
+             ("罰球命中率", *[pct(t, "free_throws") for t in (ta, th)], True)]
+    for k, lab in (("rebounds", "籃板"), ("assists", "助攻"), ("steals", "抄截"), ("blocks", "阻攻"), ("turnovers", "失誤"),
+                   ("points_in_paint", "禁區得分"), ("fast_break_points", "快攻得分"), ("second_chance_points", "二波得分")):
+        if k in ta and k in th:
+            items.append((lab, (ta[k], ""), (th[k], ""), False))
+    rows = ""
+    for lab, (a, ad), (h, hd), is_pct in items:
+        m = max(a, h, 1)
+        fa = f"{a:.0f}%" if is_pct else f"{a}"
+        fh = f"{h:.0f}%" if is_pct else f"{h}"
+        rows += f"""<div style="display:flex;align-items:center;gap:14px;margin-top:4px">
+<span style="width:150px;text-align:right"><b class="anton" style="font-size:38px;color:{A[2]}">{fa}</b><span style="font-size:18px;color:rgba(255,255,255,.5)"> {ad}</span></span>
+<div style="flex:1;display:flex;justify-content:flex-end"><div style="height:16px;width:{a / m * 100:.0f}%;background:{A[1]};border-radius:8px 0 0 8px"></div></div>
+<span style="width:150px;text-align:center;font-size:24px;font-weight:700">{lab}</span>
+<div style="flex:1"><div style="height:16px;width:{h / m * 100:.0f}%;background:{H[1]};border-radius:0 8px 8px 0"></div></div>
+<span style="width:150px"><b class="anton" style="font-size:38px;color:{H[2]}">{fh}</b><span style="font-size:18px;color:rgba(255,255,255,.5)"> {hd}</span></span></div>"""
+    cols = ""
+    for s_ in ("away", "home"):
+        st = short(r, s_)
+        ps = ""
+        for x in sorted(r.get("box", {}).get(s_, []), key=lambda x: -x["pts"])[:2]:
+            ps += f"""<div style="margin-top:14px;display:flex;gap:16px;align-items:baseline">
+<span class="anton" style="font-size:58px;line-height:.9;color:{st[2]};width:84px;text-align:right">{x['pts']}</span>
+<div><div style="font-size:32px;font-weight:900;white-space:nowrap">{x['name']}<span style="font-size:20px;color:rgba(255,255,255,.5);font-weight:400">　#{x['number']}</span></div>
+<div style="font-size:21px;color:rgba(255,255,255,.72);white-space:nowrap">{x['reb']}籃板 {x['ast']}助攻・投籃 {x['fg']}・三分 {x['three']}</div></div></div>"""
+        cols += f'<div style="flex:1"><div style="font-size:30px;font-weight:900;color:{st[2]};border-bottom:3px solid {st[1]};padding-bottom:6px">{st[0]}</div>{ps}</div>'
+    return f"""<div class="slide">
+<div class="bg" style="background:linear-gradient(135deg,{A[1]}55 0,transparent 40%,transparent 60%,{H[1]}55 100%),#0a0a0d"></div>
+<div class="streaks"></div><div class="grain"></div>
+{header(r, 'Stats')}
+<div style="position:absolute;left:56px;right:56px;top:120px">
+<div style="display:flex;align-items:baseline;justify-content:space-between"><div style="font-size:64px;font-weight:900">數據對比</div>
+<div style="font-size:28px;font-weight:700"><span style="color:{A[2]}">{A[0]}</span>　vs　<span style="color:{H[2]}">{H[0]}</span></div></div>
+{rows}
+<div style="font-size:34px;font-weight:900;margin-top:22px">得分王</div>
+<div style="display:flex;gap:36px">{cols}</div></div>
 {footer(r)}</div>"""
 
 
@@ -465,11 +563,15 @@ def render(result_path, out_dir, art=None, layout="auto"):
             if any(p.get("raw", {}).get("position") for s_ in ("home", "away") for p in r["box"].get(s_, [])):
                 slides.append(volley_positions(r))
         else:
-            slides = [cover(r, art)] + [quarter(r, i) for i in range(len(r["periods"]))]
+            slides = [cover(r, art)]
     else:
         import themes
         c, q = themes.THEMES[layout]
-        slides = [c(r)] + [q(r, i) for i in range(len(r["periods"]))]
+        slides = [c(r)]
+    if not volley:   # cover (layout rotates) + first half + second half (with OT) + team stats
+        n = len(r["periods"])
+        slides += [half_slide(r, [0, 1], "上半場", "1st Half"), half_slide(r, list(range(2, n)), "下半場", "2nd Half"),
+                   basket_stats(r)]
     last = standings_slide(r)            # every post ends with the league table
     if last:
         slides.append(last)

@@ -107,7 +107,7 @@ def caption(r, plan):
         where += f"・觀眾 {r['attendance']:,} 人"
     lines.append(f"{r['date'].replace('-', '/')} {where}".strip())
     lines.append("")
-    lines.append("滑看每節重點 →")
+    lines.append("滑看上下半場重點、數據與戰績 →")
     league = r.get("league_label", "TPBL")
     tags = [league, "台灣籃球", L("away").replace(" ", ""), L("home").replace(" ", "")]
     lines.append(" ".join("#" + t for t in tags[:HASHTAG_MAX]))
