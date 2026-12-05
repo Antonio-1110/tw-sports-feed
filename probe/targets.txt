@@ -1,11 +1,5 @@
-t1_home https://www.t1league.basketball/
-t1_home2 https://t1league.basketball/
-t1_api_seasons https://api.t1league.basketball/api/seasons
-t1_api2 https://api.t1league.basketball/api/v1/seasons
-tpbl_seasons https://api.tpbl.basketball/api/seasons
-plg_box1 https://pleagueofficial.com/api/boxscore.preciser.php?id=1&away_tab=total&home_tab=total
-plg_box100 https://pleagueofficial.com/api/boxscore.preciser.php?id=100&away_tab=total&home_tab=total
-plg_box723 https://pleagueofficial.com/api/boxscore.preciser.php?id=723&away_tab=total&home_tab=total
-plg_game100 https://pleagueofficial.com/game/100
-plg_sched_2223 https://pleagueofficial.com/schedule-regular-season/2022-23
-plg_sched_2324 https://pleagueofficial.com/schedule-regular-season/2023-24
+tpbl_bg https://assets.tpbl.basketball/frontend/_nuxt/bg.Vm1wR9NE.webp
+tpbl_footer https://assets.tpbl.basketball/frontend/_nuxt/footer.CP12CaCu.webp
+tpbl_innerhead https://assets.tpbl.basketball/frontend/_nuxt/bg-inner-head.Dq85dn11.webp
+plg_kv https://d36fypkbmmogz6.cloudfront.net/upload/cover/plg2627_kv.jpg
+tpvl_wordmark https://keen-salmon-79456-img-cdn.b-cdn.net/league/logo/1790774687422-logo-tpvl-wordmark-white-v2.webp
