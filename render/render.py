@@ -130,7 +130,7 @@ def footer(r, cover=False):
         return """<div class="brand" style="position:absolute;bottom:56px;right:64px;font-size:22px;opacity:.55">@pro_sport.taiwan</div>"""
     att = f" · 觀眾 {r['attendance']:,} 人" if r.get("attendance") else ""
     return f"""<div class="foot"><span>{r['venue']}{att}</span>
-<span class="brand">@pro_sport.taiwan　{'滑看逐局與數據' if r.get('sport') == 'volleyball' else '滑看每節'} →</span></div>"""
+<span class="brand">@pro_sport.taiwan　{'滑看數據' if r.get('sport') == 'volleyball' else '滑看每節'} →</span></div>"""
 
 
 def score_row(name, score, color, win):
@@ -370,8 +370,8 @@ def render(result_path, out_dir, art=None, layout="auto"):
     hist_path.write_text(json.dumps(hist[-50:], ensure_ascii=False, indent=1), encoding="utf-8")
     layout = "split" if volley else (pick_layout(r) if layout == "auto" else layout)
     if layout == "split":
-        if volley:   # compact: cover, all sets on one slide, stats + top players
-            slides = [cover(r, art), volley_sets(r), volley_stats(r)]
+        if volley:   # compact: cover (has every set's score) + team comparison and top players
+            slides = [cover(r, art), volley_stats(r)]
         else:
             slides = [cover(r, art)] + [quarter(r, i) for i in range(len(r["periods"]))]
     else:
