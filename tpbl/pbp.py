@@ -44,6 +44,7 @@ def analyze(broadcasts: dict) -> dict | None:
     best_run_q = {}               # per quarter: best unanswered run that started and ended in it
     timeline = []                 # (quarter, ms_left, home, away) after each basket
     last_change = None            # last time the lead changed hands
+    swings_q = {}                 # per quarter: lead changes + ties (is it really back-and-forth?)
     for e in scoring:
         p = _points(e)
         side = "home" if e["team"]["id"] == home_id else "away"
@@ -59,10 +60,12 @@ def analyze(broadcasts: dict) -> dict | None:
             # a lead change = the lead passes to the other team, directly or through a tie
             if last_leader != 0 and nl != last_leader:
                 lead_changes += 1
+                swings_q[q] = swings_q.get(q, 0) + 1
                 last_change = {"quarter": q, "ms_left": t, "side": side, "score": (h, a)}
             last_leader = nl
         if d == 0 and prev_d != 0:
             ties += 1
+            swings_q[q] = swings_q.get(q, 0) + 1
         prev_d = d
         if d > largest["home"]:
             largest["home"], largest_at["home"] = d, (q, t)
@@ -91,6 +94,7 @@ def analyze(broadcasts: dict) -> dict | None:
         "winner_max_deficit": largest[loser],          # biggest in-game deficit the winner overcame
         "best_run": best_run,
         "best_run_by_quarter": {str(k): v for k, v in best_run_q.items()},
+        "swings_by_quarter": {str(k): v for k, v in swings_q.items()},
         "last_lead_change": last_change,
         "clutch": clutch,
         "n_events": len(events),

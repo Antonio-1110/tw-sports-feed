@@ -203,7 +203,10 @@ def add_history(r, game_id):
     if not db.execute("SELECT 1 FROM games WHERE game_id=?", (game_id,)).fetchone():
         history.sync(db)   # finished after this run's first sync
     r["angles"] = angles.game_angles(db, game_id)
-    r["quarter_runs"] = angles.quarter_runs(angles.checked_flow(db, game_id))
+    flow = angles.checked_flow(db, game_id)
+    r["quarter_runs"] = angles.quarter_runs(flow)
+    if flow and "swings_by_quarter" in flow:
+        r["quarter_swings"] = flow["swings_by_quarter"]
     print("angles", game_id, [a["head"] for a in r["angles"]][:4])
 
 

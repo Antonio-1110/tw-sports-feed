@@ -185,7 +185,20 @@ def streak_text(r, side):
 
 
 # ---------------------------------------------------------------- headlines (words only)
+BACK_AND_FORTH = {"open_close", "tight3", "tight4"}   # 首節互有來回 / 戰況膠著 / 雙方拉鋸
+
+
 def period_candidates(r, i):
+    """Headline candidates; 'back-and-forth' wording only when play-by-play shows the lead
+    actually changing hands or the score being tied at least twice in that quarter."""
+    c = _period_candidates(r, i)
+    sw = r.get("quarter_swings")
+    if sw is not None and sw.get(str(i + 1), 0) < 2:
+        c = [x for x in c if x[0] not in BACK_AND_FORTH] or c
+    return c
+
+
+def _period_candidates(r, i):
     """Headlines that truthfully describe period i, best first, as
     (template_id, headline, accent_side, context_kind_wanted). No numbers that the slide
     already shows; the subline is filled in by plan()."""
@@ -429,7 +442,8 @@ def plan(r, recent=()):
             if want in ctx and want not in used_kind:
                 parts.append(ctx[want]); used_kind.add(want)
         pool = [(k, t, sc, None, "team") for k, t, sc, _ in stat_insights(r, i, accent)]
-        pool += [(k, t, sc, who, "player") for k, t, sc, who, _, _ in player_insights(r, i, accent)]
+        # player facts only for the team in the slide's colour: praising the other team in this colour reads wrong
+        pool += [(k, t, sc, who, "player") for k, t, sc, who, _, sd in player_insights(r, i, accent) if sd == accent]
         pool.sort(key=lambda x: -x[2])
         head_names = {nm for nm in star_names if nm in head}
         st_last = streak_text(r, accent) if i == n - 1 and not cover_has_streak else ""
@@ -447,6 +461,10 @@ def plan(r, recent=()):
                 continue
             if len("，".join(parts + [t])) > 28:
                 continue
+            for side_ in ("away", "home"):     # don't name the same team twice in one subline
+                nm = short(r, side_)
+                if t.startswith(nm) and any(nm in x for x in parts):
+                    t = t[len(nm):]
             parts.append(t); used_here.update((cat, k, THEME.get(k, k))); used_kind.add(k)
             if who:
                 used_players.add(who)
