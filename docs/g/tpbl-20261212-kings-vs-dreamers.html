@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>國王 vs 夢想家｜加入行事曆</title><style>body{margin:0;font-family:-apple-system,'PingFang TC','Noto Sans TC',sans-serif;background:#0a0a0d;color:#fff}
+.wrap{max-width:520px;margin:0 auto;padding:28px 20px 48px}
+h1{font-size:30px;margin:6px 0 4px}.muted{color:rgba(255,255,255,.65);font-size:15px;line-height:1.6}
+a.btn{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:18px;padding:16px;border-radius:14px;margin:12px 0;
+background:#fff;color:#0a0a0d}a.btn.alt{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+a.btn.hl{outline:3px solid #ffd877}.card{border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:16px;margin:12px 0}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.tag{font-size:13px;color:#0a0a0d;background:#ffd877;border-radius:6px;padding:2px 8px}</style></head><body><div class="wrap">
+<div class="muted">TPBL 例行賽</div><h1>國王 vs 夢想家</h1>
+<div class="muted">12/12 (六) 17:00・臺中洲際迷你蛋</div>
+<div style="margin-top:22px">
+<a class="btn" id="google" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=TPBL%EF%BD%9C%E5%9C%8B%E7%8E%8B+vs+%E5%A4%A2%E6%83%B3%E5%AE%B6&amp;dates=20261212T090000Z%2F20261212T113000Z&amp;details=%E6%96%B0%E5%8C%97%E5%9C%8B%E7%8E%8B%EF%BC%88%E5%AE%A2%EF%BC%89vs+%E7%A6%8F%E7%88%BE%E6%91%A9%E6%B2%99%E5%A4%A2%E6%83%B3%E5%AE%B6%EF%BC%88%E4%B8%BB%EF%BC%89%0A%E5%9C%B0%E9%BB%9E%EF%BC%9A%E8%87%BA%E4%B8%AD%E6%B4%B2%E9%9A%9B%E8%BF%B7%E4%BD%A0%E8%9B%8B%0A%E8%B3%BC%E7%A5%A8%EF%BC%9Ahttps%3A%2F%2Fticket.ibon.com.tw%2FActivityInfo%2FDetails%2F39985&amp;location=%E8%87%BA%E4%B8%AD%E6%B4%B2%E9%9A%9B%E8%BF%B7%E4%BD%A0%E8%9B%8B&amp;ctz=Asia%2FTaipei">加入 Google 日曆</a>
+<a class="btn" id="apple" href="https://Antonio-1110.github.io/tw-sports-feed/games/tpbl-20261212-kings-vs-dreamers.ics" data-ics="https://Antonio-1110.github.io/tw-sports-feed/games/tpbl-20261212-kings-vs-dreamers.ics">加入 iPhone／Outlook 行事曆</a>
+</div>
+<div id="hint" class="muted" style="display:none;margin-top:14px">按鈕沒反應？點右上角「⋯」選「在外部瀏覽器開啟」再試一次。</div><a class="btn alt" href="https://ticket.ibon.com.tw/ActivityInfo/Details/39985">購票</a>
+<div class="muted" style="margin-top:26px">想收到整季賽程？<a style="color:#ffd877" href="https://Antonio-1110.github.io/tw-sports-feed/">訂閱球隊賽程</a></div>
+</div><script>
+var ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua), android=/Android/.test(ua);
+var inapp=/Instagram|FBAN|FBAV|FB_IAB|Barcelona|Line\//i.test(ua);   // Instagram / Facebook / Threads / LINE built-in browsers
+var apple=document.getElementById('apple'), ics=apple.getAttribute('data-ics');
+if(inapp && ios){ apple.href='x-safari-'+ics; }              // reopen the .ics in Safari, which can add it to Calendar
+else if(inapp && android){ apple.textContent='用 Chrome 開啟並加入行事曆'; apple.href='intent://'+ics.replace(/^https:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end'; }
+else if(ios){ location.replace(ics); }                         // real Safari: straight to the "add to Calendar" sheet
+if(inapp){ document.getElementById('hint').style.display='block'; }
+var b=document.getElementById((ios||!android)?'apple':'google'); if(b){b.classList.add('hl');b.parentNode.insertBefore(b,b.parentNode.querySelector('a.btn'));}
+</script></body></html>

@@ -1,22 +1,4 @@
 {
- "27564": {
-  "title": "TPBL｜雲豹 vs 海神",
-  "google": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=TPBL%EF%BD%9C%E9%9B%B2%E8%B1%B9+vs+%E6%B5%B7%E7%A5%9E&dates=20261205T063000Z%2F20261205T090000Z&details=%E6%A1%83%E5%9C%92%E5%8F%B0%E5%95%A4%E6%B0%B8%E8%B1%90%E9%9B%B2%E8%B1%B9%EF%BC%88%E5%AE%A2%EF%BC%89vs+%E9%AB%98%E9%9B%84%E5%85%A8%E5%AE%B6%E6%B5%B7%E7%A5%9E%EF%BC%88%E4%B8%BB%EF%BC%89%0A%E5%9C%B0%E9%BB%9E%EF%BC%9A%E9%AB%98%E9%9B%84%E5%B7%A8%E8%9B%8B%0A%E8%B3%BC%E7%A5%A8%EF%BC%9Ahttps%3A%2F%2Fwww.famiticket.com.tw%2FHome%2FActivity%2FInfo%2FMABvAE4ALwBxAEkAcQB3ADkAawB0AHUASgBlAGwAZwA3AGkAOQBsAEwAQQBmAFQAVgBrAHQAegBpAEQARQBFAFUAawBFADgAbgBUAGEAcwA1AE8AOAA9AA2&location=%E9%AB%98%E9%9B%84%E5%B7%A8%E8%9B%8B&ctz=Asia%2FTaipei",
-  "ics": "https://Antonio-1110.github.io/tw-sports-feed/games/tpbl-20261205-leopards-vs-aquas.ics",
-  "subscribe": {
-   "leopards": "webcal://Antonio-1110.github.io/tw-sports-feed/teams/leopards.ics",
-   "aquas": "webcal://Antonio-1110.github.io/tw-sports-feed/teams/aquas.ics"
-  }
- },
- "27565": {
-  "title": "TPBL｜戰神 vs 攻城獅",
-  "google": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=TPBL%EF%BD%9C%E6%88%B0%E7%A5%9E+vs+%E6%94%BB%E5%9F%8E%E7%8D%85&dates=20261205T090000Z%2F20261205T113000Z&details=%E8%87%BA%E5%8C%97%E5%8F%B0%E6%96%B0%E6%88%B0%E7%A5%9E%EF%BC%88%E5%AE%A2%EF%BC%89vs+%E6%96%B0%E7%AB%B9%E5%BE%A1%E5%B5%BF%E6%94%BB%E5%9F%8E%E7%8D%85%EF%BC%88%E4%B8%BB%EF%BC%89%0A%E5%9C%B0%E9%BB%9E%EF%BC%9A%E6%96%B0%E7%AB%B9%E7%B8%A3%E9%AB%94%E8%82%B2%E9%A4%A8%0A%E8%B3%BC%E7%A5%A8%EF%BC%9Ahttps%3A%2F%2Ftixcraft.com%2Factivity%2Fdetail%2F26_lioneers&location=%E6%96%B0%E7%AB%B9%E7%B8%A3%E9%AB%94%E8%82%B2%E9%A4%A8&ctz=Asia%2FTaipei",
-  "ics": "https://Antonio-1110.github.io/tw-sports-feed/games/tpbl-20261205-mars-vs-lioneers.ics",
-  "subscribe": {
-   "mars": "webcal://Antonio-1110.github.io/tw-sports-feed/teams/mars.ics",
-   "lioneers": "webcal://Antonio-1110.github.io/tw-sports-feed/teams/lioneers.ics"
-  }
- },
  "27566": {
   "title": "TPBL｜夢想家 vs 海神",
   "google": "https://calendar.google.com/calendar/render?action=TEMPLATE&text=TPBL%EF%BD%9C%E5%A4%A2%E6%83%B3%E5%AE%B6+vs+%E6%B5%B7%E7%A5%9E&dates=20261206T063000Z%2F20261206T090000Z&details=%E7%A6%8F%E7%88%BE%E6%91%A9%E6%B2%99%E5%A4%A2%E6%83%B3%E5%AE%B6%EF%BC%88%E5%AE%A2%EF%BC%89vs+%E9%AB%98%E9%9B%84%E5%85%A8%E5%AE%B6%E6%B5%B7%E7%A5%9E%EF%BC%88%E4%B8%BB%EF%BC%89%0A%E5%9C%B0%E9%BB%9E%EF%BC%9A%E9%AB%98%E9%9B%84%E5%B7%A8%E8%9B%8B%0A%E8%B3%BC%E7%A5%A8%EF%BC%9Ahttps%3A%2F%2Fwww.famiticket.com.tw%2FHome%2FActivity%2FInfo%2FMABvAE4ALwBxAEkAcQB3ADkAawB0AHUASgBlAGwAZwA3AGkAOQBsAEwAQQBmAFQAVgBrAHQAegBpAEQARQBFAFUAawBFADgAbgBUAGEAcwA1AE8AOAA9AA2&location=%E9%AB%98%E9%9B%84%E5%B7%A8%E8%9B%8B&ctz=Asia%2FTaipei",

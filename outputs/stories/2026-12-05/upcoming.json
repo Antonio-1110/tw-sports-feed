@@ -1,93 +1,5 @@
 [
  {
-  "game_id": 27564,
-  "date": "2026-12-05",
-  "time": "14:30",
-  "weekday": "(六)",
-  "venue": "高雄巨蛋",
-  "status": "NOT_STARTED",
-  "is_live": false,
-  "home": {
-   "id": 2,
-   "name": "高雄全家海神",
-   "key": "aquas",
-   "name_en": "Kaohsiung Aquas",
-   "logo": "https://assets.tpbl.basketball/logos/aquas.webp"
-  },
-  "away": {
-   "id": 5,
-   "name": "桃園台啤永豐雲豹",
-   "key": "leopards",
-   "name_en": "Taoyuan Leopards",
-   "logo": "https://assets.tpbl.basketball/logos/leopards.webp"
-  },
-  "home_score": null,
-  "away_score": null,
-  "live_stream_url": null,
-  "ticket_url": "https://www.famiticket.com.tw/Home/Activity/Info/MABvAE4ALwBxAEkAcQB3ADkAawB0AHUASgBlAGwAZwA3AGkAOQBsAEwAQQBmAFQAVgBrAHQAegBpAEQARQBFAFUAawBFADgAbgBUAGEAcwA1AE8AOAA9AA2",
-  "form": {
-   "home": {
-    "wins": 4,
-    "losses": 2,
-    "streak_type": "W",
-    "streak": 2,
-    "last5": "WWLWW"
-   },
-   "away": {
-    "wins": 2,
-    "losses": 3,
-    "streak_type": "L",
-    "streak": 2,
-    "last5": "WLWLL"
-   }
-  },
-  "h2h": []
- },
- {
-  "game_id": 27565,
-  "date": "2026-12-05",
-  "time": "17:00",
-  "weekday": "(六)",
-  "venue": "新竹縣體育館",
-  "status": "NOT_STARTED",
-  "is_live": false,
-  "home": {
-   "id": 4,
-   "name": "新竹御嵿攻城獅",
-   "key": "lioneers",
-   "name_en": "Hsinchu Lioneers",
-   "logo": "https://assets.tpbl.basketball/logos/lioneers.webp"
-  },
-  "away": {
-   "id": 8,
-   "name": "臺北台新戰神",
-   "key": "mars",
-   "name_en": "Taipei Taishin Mars",
-   "logo": "https://assets.tpbl.basketball/logos/mars.webp"
-  },
-  "home_score": null,
-  "away_score": null,
-  "live_stream_url": null,
-  "ticket_url": "https://tixcraft.com/activity/detail/26_lioneers",
-  "form": {
-   "home": {
-    "wins": 2,
-    "losses": 2,
-    "streak_type": "W",
-    "streak": 1,
-    "last5": "LWLW"
-   },
-   "away": {
-    "wins": 2,
-    "losses": 3,
-    "streak_type": "L",
-    "streak": 2,
-    "last5": "LWWLL"
-   }
-  },
-  "h2h": []
- },
- {
   "game_id": 27566,
   "date": "2026-12-06",
   "time": "14:30",
@@ -115,11 +27,11 @@
   "ticket_url": "https://www.famiticket.com.tw/Home/Activity/Info/MABvAE4ALwBxAEkAcQB3ADkAawB0AHUASgBlAGwAZwA3AGkAOQBsAEwAQQBmAFQAVgBrAHQAegBpAEQARQBFAFUAawBFADgAbgBUAGEAcwA1AE8AOAA9AA2",
   "form": {
    "home": {
-    "wins": 4,
+    "wins": 5,
     "losses": 2,
     "streak_type": "W",
-    "streak": 2,
-    "last5": "WWLWW"
+    "streak": 3,
+    "last5": "WLWWW"
    },
    "away": {
     "wins": 2,
@@ -174,11 +86,11 @@
   "ticket_url": "https://tixcraft.com/activity/detail/26_lioneers",
   "form": {
    "home": {
-    "wins": 2,
+    "wins": 3,
     "losses": 2,
     "streak_type": "W",
-    "streak": 1,
-    "last5": "LWLW"
+    "streak": 2,
+    "last5": "LWLWW"
    },
    "away": {
     "wins": 3,
@@ -226,10 +138,10 @@
    },
    "away": {
     "wins": 2,
-    "losses": 3,
+    "losses": 4,
     "streak_type": "L",
-    "streak": 2,
-    "last5": "WLWLL"
+    "streak": 3,
+    "last5": "LWLLL"
    }
   },
   "h2h": []
@@ -321,11 +233,11 @@
     "last5": "WLWWL"
    },
    "away": {
-    "wins": 4,
+    "wins": 5,
     "losses": 2,
     "streak_type": "W",
-    "streak": 2,
-    "last5": "WWLWW"
+    "streak": 3,
+    "last5": "WLWWW"
    }
   },
   "h2h": [
@@ -381,10 +293,10 @@
    },
    "away": {
     "wins": 2,
-    "losses": 3,
+    "losses": 4,
     "streak_type": "L",
-    "streak": 2,
-    "last5": "LWWLL"
+    "streak": 3,
+    "last5": "WWLLL"
    }
   },
   "h2h": [

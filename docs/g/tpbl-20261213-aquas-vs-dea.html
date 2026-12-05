@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>海神 vs 特攻｜加入行事曆</title><style>body{margin:0;font-family:-apple-system,'PingFang TC','Noto Sans TC',sans-serif;background:#0a0a0d;color:#fff}
+.wrap{max-width:520px;margin:0 auto;padding:28px 20px 48px}
+h1{font-size:30px;margin:6px 0 4px}.muted{color:rgba(255,255,255,.65);font-size:15px;line-height:1.6}
+a.btn{display:block;text-align:center;text-decoration:none;font-weight:700;font-size:18px;padding:16px;border-radius:14px;margin:12px 0;
+background:#fff;color:#0a0a0d}a.btn.alt{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+a.btn.hl{outline:3px solid #ffd877}.card{border:1px solid rgba(255,255,255,.15);border-radius:16px;padding:16px;margin:12px 0}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.tag{font-size:13px;color:#0a0a0d;background:#ffd877;border-radius:6px;padding:2px 8px}</style></head><body><div class="wrap">
+<div class="muted">TPBL 例行賽</div><h1>海神 vs 特攻</h1>
+<div class="muted">12/13 (日) 14:30・新莊體育館</div>
+<div style="margin-top:22px">
+<a class="btn" id="google" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=TPBL%EF%BD%9C%E6%B5%B7%E7%A5%9E+vs+%E7%89%B9%E6%94%BB&amp;dates=20261213T063000Z%2F20261213T090000Z&amp;details=%E9%AB%98%E9%9B%84%E5%85%A8%E5%AE%B6%E6%B5%B7%E7%A5%9E%EF%BC%88%E5%AE%A2%EF%BC%89vs+%E6%96%B0%E5%8C%97%E4%B8%AD%E4%BF%A1%E7%89%B9%E6%94%BB%EF%BC%88%E4%B8%BB%EF%BC%89%0A%E5%9C%B0%E9%BB%9E%EF%BC%9A%E6%96%B0%E8%8E%8A%E9%AB%94%E8%82%B2%E9%A4%A8%0A%E8%B3%BC%E7%A5%A8%EF%BC%9Ahttps%3A%2F%2Ftix.ctbcsports.com%2FDEA%2FUTK0101_&amp;location=%E6%96%B0%E8%8E%8A%E9%AB%94%E8%82%B2%E9%A4%A8&amp;ctz=Asia%2FTaipei">加入 Google 日曆</a>
+<a class="btn" id="apple" href="https://Antonio-1110.github.io/tw-sports-feed/games/tpbl-20261213-aquas-vs-dea.ics" data-ics="https://Antonio-1110.github.io/tw-sports-feed/games/tpbl-20261213-aquas-vs-dea.ics">加入 iPhone／Outlook 行事曆</a>
+</div>
+<div id="hint" class="muted" style="display:none;margin-top:14px">按鈕沒反應？點右上角「⋯」選「在外部瀏覽器開啟」再試一次。</div><a class="btn alt" href="https://tix.ctbcsports.com/DEA/UTK0101_">購票</a>
+<div class="muted" style="margin-top:26px">想收到整季賽程？<a style="color:#ffd877" href="https://Antonio-1110.github.io/tw-sports-feed/">訂閱球隊賽程</a></div>
+</div><script>
+var ua=navigator.userAgent, ios=/iPhone|iPad|iPod/.test(ua), android=/Android/.test(ua);
+var inapp=/Instagram|FBAN|FBAV|FB_IAB|Barcelona|Line\//i.test(ua);   // Instagram / Facebook / Threads / LINE built-in browsers
+var apple=document.getElementById('apple'), ics=apple.getAttribute('data-ics');
+if(inapp && ios){ apple.href='x-safari-'+ics; }              // reopen the .ics in Safari, which can add it to Calendar
+else if(inapp && android){ apple.textContent='用 Chrome 開啟並加入行事曆'; apple.href='intent://'+ics.replace(/^https:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;end'; }
+else if(ios){ location.replace(ics); }                         // real Safari: straight to the "add to Calendar" sheet
+if(inapp){ document.getElementById('hint').style.display='block'; }
+var b=document.getElementById((ios||!android)?'apple':'google'); if(b){b.classList.add('hl');b.parentNode.insertBefore(b,b.parentNode.querySelector('a.btn'));}
+</script></body></html>
