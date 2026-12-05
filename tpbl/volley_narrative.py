@@ -47,6 +47,7 @@ SITUATION = {
     "win": ["{W}收下勝利", "{W}拿下比賽"],
     "decider_win": ["{W}決勝局勝出", "{W}五局大戰笑到最後"],
     "comeback": ["{W}落後兩局大逆轉", "{W}從0比2逆轉"],
+    "pull_back": ["{W}扳回一局", "{W}止血拿下一局"],
 }
 
 
@@ -91,19 +92,24 @@ def plan(r, recent=()):
                 sit = "win"
         elif lead == 0:
             sit = "level"
+        elif max(aw, hw) == 2 and (aw > hw) == (win == "away"):
+            sit = "match_point"              # the set winner is now one set from the match
         elif max(aw, hw) == 2:
-            sit = "match_point"
+            sit = "pull_back"                # the trailing team won this set
         elif i == 0:
             sit = "lead1"
         else:
             sit = None
         fmt = dict(W=ws, L=ls, N=NUM[i + 1])
-        head = pick(SITUATION[sit] + POOL[kind], **fmt) if sit and kind != "deuce" else pick(POOL[kind] + (SITUATION[sit] if sit else []), **fmt)
+        sit_heads = SITUATION.get(sit, []) if sit else []
+        head = pick(sit_heads + POOL[kind], **fmt) if sit_heads and kind != "deuce" else pick(POOL[kind] + sit_heads, **fmt)
         # subline: what the numbers on the slide don't say
         parts = []
         if kind == "deuce":
             parts.append("一路纏鬥到 deuce 才分勝負")
-        if sit == "match_point":
+        if sit == "pull_back":
+            parts.append(f"{ws}扳回一局，比賽繼續")
+        elif sit == "match_point":
             parts.append(f"{ws}再拿一局就能收下比賽")
         elif sit == "level" and aw + hw == 4:
             parts.append("戰成 2–2，比賽進入決勝局")

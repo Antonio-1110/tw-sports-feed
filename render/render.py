@@ -130,7 +130,7 @@ def footer(r, cover=False):
         return """<div class="brand" style="position:absolute;bottom:56px;right:64px;font-size:22px;opacity:.55">@pro_sport.taiwan</div>"""
     att = f" · 觀眾 {r['attendance']:,} 人" if r.get("attendance") else ""
     return f"""<div class="foot"><span>{r['venue']}{att}</span>
-<span class="brand">@pro_sport.taiwan　滑看每{'局' if r.get('sport') == 'volleyball' else '節'} →</span></div>"""
+<span class="brand">@pro_sport.taiwan　{'滑看逐局與數據' if r.get('sport') == 'volleyball' else '滑看每節'} →</span></div>"""
 
 
 def score_row(name, score, color, win):
@@ -206,6 +206,82 @@ def quarter(r, i):
   </div></div>
  {star_html}
 </div>
+{footer(r)}</div>"""
+
+
+def volley_sets(r):
+    """All sets on one slide: score, set count after it, and that set's headline + subline."""
+    W = "away" if r["away_score"] > r["home_score"] else "home"
+    A, H = short(r, "away"), short(r, "home")
+    plan = r.get("_plan", {}).get("periods", [])
+    rows = ""
+    for i, p in enumerate(r["periods"]):
+        win = "away" if p["away_pts"] > p["home_pts"] else "home"
+        wc = short(r, win)
+        head, sub = (plan[i][0], plan[i][1]) if i < len(plan) else ("", "")
+        label = "決勝局" if p["label"] == "S5" else f"第{'一二三四'[i]}局"
+        a_style = f"color:{A[2]}" if win == "away" else "color:rgba(255,255,255,.45)"
+        h_style = f"color:{H[2]}" if win == "home" else "color:rgba(255,255,255,.45)"
+        pad = {3: 52, 4: 34}.get(len(r["periods"]), 22)
+        rows += f"""<div style="display:flex;align-items:center;gap:30px;padding:{pad}px 0;border-top:2px solid rgba(255,255,255,.12)">
+<div style="width:250px;flex:0 0 250px">
+ <div style="font-size:28px;color:rgba(255,255,255,.6);font-weight:700">{label}<span style="margin-left:12px;font-family:Chakra">{p['away_total']}–{p['home_total']}</span></div>
+ <div class="anton" style="font-size:86px;line-height:1"><span style="{a_style}">{p['away_pts']}</span><span style="color:rgba(255,255,255,.3)">:</span><span style="{h_style}">{p['home_pts']}</span></div></div>
+<div style="flex:1;border-left:8px solid {wc[1]};padding-left:24px">
+ <div style="font-size:{fit(head, 46, 620)}px;font-weight:900;white-space:nowrap">{head}</div>
+ <div style="font-size:{fit(sub, 28, 620)}px;color:rgba(255,255,255,.72);margin-top:6px;white-space:nowrap">{sub}</div></div></div>"""
+    return f"""<div class="slide">
+<div class="bg" style="background:radial-gradient(circle at 85% 5%,{short(r, W)[1]} 0,transparent 55%),#0a0a0d"></div>
+<div class="streaks"></div><div class="grain"></div>
+{header(r, 'Sets')}
+<div style="position:absolute;left:64px;right:64px;top:150px">
+<div style="display:flex;align-items:baseline;justify-content:space-between">
+ <div style="font-size:68px;font-weight:900">逐局戰況</div>
+ <div style="font-size:30px;font-weight:700"><span style="color:{A[2]}">{A[0]}</span>　vs　<span style="color:{H[2]}">{H[0]}</span></div></div>
+<div style="margin-top:24px">{rows}</div></div>
+{footer(r)}</div>"""
+
+
+def volley_stats(r):
+    """Team comparison (how each side scored) + each team's top three players."""
+    A, H = short(r, "away"), short(r, "home")
+    tot = {s: sum(p[f"{s}_pts"] for p in r["periods"]) for s in ("away", "home")}
+    agg = {s: {k: sum(x.get(k, 0) for x in r["box"].get(s, [])) for k in ("attack", "block", "ace", "points")} for s in ("away", "home")}
+    for s in ("away", "home"):
+        agg[s]["gift"] = max(0, tot[s] - agg[s]["points"])        # points from the opponent's errors
+    rows = ""
+    for k, lab in (("attack", "攻擊得分"), ("block", "攔網得分"), ("ace", "發球得分"), ("gift", "對手失誤")):
+        a, h = agg["away"][k], agg["home"][k]
+        m = max(a, h, 1)
+        rows += f"""<div style="display:flex;align-items:center;gap:16px;margin-top:14px">
+<span class="anton" style="width:80px;text-align:right;font-size:46px;color:{A[2]}">{a}</span>
+<div style="flex:1;display:flex;justify-content:flex-end"><div style="height:22px;width:{a / m * 100:.0f}%;background:{A[1]};border-radius:11px 0 0 11px"></div></div>
+<span style="width:170px;text-align:center;font-size:28px;font-weight:700">{lab}</span>
+<div style="flex:1"><div style="height:22px;width:{h / m * 100:.0f}%;background:{H[1]};border-radius:0 11px 11px 0"></div></div>
+<span class="anton" style="width:80px;font-size:46px;color:{H[2]}">{h}</span></div>"""
+    cols = ""
+    for s in ("away", "home"):
+        st = short(r, s)
+        ps = ""
+        for x in sorted(r["box"].get(s, []), key=lambda x: -x["points"])[:3]:
+            eff = ""
+            if x.get("attack_attempts"):
+                eff = f"　攻擊成功率 {x['attack'] / x['attack_attempts'] * 100:.0f}%"
+            ps += f"""<div style="margin-top:22px;display:flex;gap:18px;align-items:baseline">
+<span class="anton" style="font-size:70px;line-height:.9;color:{st[2]};width:100px;text-align:right">{x['points']}</span>
+<div><div style="font-size:36px;font-weight:900;white-space:nowrap">{x['name']}<span style="font-size:22px;color:rgba(255,255,255,.5);font-weight:400">　#{x['number']}</span></div>
+<div style="font-size:22px;color:rgba(255,255,255,.72);white-space:nowrap">攻{x['attack']} 攔{x['block']} 發{x['ace']}{eff}</div></div></div>"""
+        cols += f"""<div style="flex:1"><div style="font-size:34px;font-weight:900;color:{st[2]};border-bottom:3px solid {st[1]};padding-bottom:8px">{st[0]}</div>{ps}</div>"""
+    return f"""<div class="slide">
+<div class="bg" style="background:linear-gradient(135deg,{A[1]}55 0,transparent 40%,transparent 60%,{H[1]}55 100%),#0a0a0d"></div>
+<div class="streaks"></div><div class="grain"></div>
+{header(r, 'Stats')}
+<div style="position:absolute;left:64px;right:64px;top:150px">
+<div style="font-size:68px;font-weight:900">數據對比</div>
+<div style="font-size:26px;color:rgba(255,255,255,.6);margin-top:6px">全場得分來源（{A[0]} {tot['away']} 分・{H[0]} {tot['home']} 分）</div>
+{rows}
+<div style="font-size:40px;font-weight:900;margin-top:46px">得分王</div>
+<div style="display:flex;gap:40px">{cols}</div></div>
 {footer(r)}</div>"""
 
 
@@ -294,9 +370,10 @@ def render(result_path, out_dir, art=None, layout="auto"):
     hist_path.write_text(json.dumps(hist[-50:], ensure_ascii=False, indent=1), encoding="utf-8")
     layout = "split" if volley else (pick_layout(r) if layout == "auto" else layout)
     if layout == "split":
-        slides = [cover(r, art)] + [quarter(r, i) for i in range(len(r["periods"]))]
-        if volley:
-            slides.append(volley_leaders(r))
+        if volley:   # compact: cover, all sets on one slide, stats + top players
+            slides = [cover(r, art), volley_sets(r), volley_stats(r)]
+        else:
+            slides = [cover(r, art)] + [quarter(r, i) for i in range(len(r["periods"]))]
     else:
         import themes
         c, q = themes.THEMES[layout]

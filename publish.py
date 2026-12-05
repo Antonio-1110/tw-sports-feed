@@ -78,7 +78,7 @@ def caption_volley(r, plan):
             b = box[0]
             lines.append(f"{L(side)}｜{b['name']} {b['points']}分（攻擊{b['attack']} 攔網{b['block']} 發球{b['ace']}）")
     lines.append(f"{r['date'].replace('-', '/')} {r.get('venue') or ''}".strip())
-    lines += ["", "滑看每局重點 →",
+    lines += ["", "滑看逐局戰況與數據 →",
               " ".join("#" + t for t in (r.get("hashtags") or ["TPVL", "台灣排球"]) + [L("away").replace(" ", ""), L("home").replace(" ", "")]),
               "（非官方帳號・數據來源：聯盟官網）"]
     return "\n".join(lines)[:2100]
