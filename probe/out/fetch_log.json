@@ -1,32 +1,8 @@
 {
- "tpbl_bg": {
-  "url": "https://assets.tpbl.basketball/frontend/_nuxt/bg.Vm1wR9NE.webp",
+ "tvl_wgame292": {
+  "url": "https://tvl.ctvba.org.tw/wgame/292",
   "status": 200,
-  "ct": "binary/octet-stream",
-  "bytes": 22950
- },
- "tpbl_footer": {
-  "url": "https://assets.tpbl.basketball/frontend/_nuxt/footer.CP12CaCu.webp",
-  "status": 200,
-  "ct": "binary/octet-stream",
-  "bytes": 16922
- },
- "tpbl_innerhead": {
-  "url": "https://assets.tpbl.basketball/frontend/_nuxt/bg-inner-head.Dq85dn11.webp",
-  "status": 200,
-  "ct": "binary/octet-stream",
-  "bytes": 48824
- },
- "plg_kv": {
-  "url": "https://d36fypkbmmogz6.cloudfront.net/upload/cover/plg2627_kv.jpg",
-  "status": 200,
-  "ct": "image/jpeg",
-  "bytes": 177648
- },
- "tpvl_wordmark": {
-  "url": "https://keen-salmon-79456-img-cdn.b-cdn.net/league/logo/1790774687422-logo-tpvl-wordmark-white-v2.webp",
-  "status": 200,
-  "ct": "image/webp",
-  "bytes": 15928
+  "ct": "text/html; charset=utf-8",
+  "bytes": 692889
  }
 }
