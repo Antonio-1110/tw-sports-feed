@@ -32,20 +32,32 @@ def set_kind(w, l, deciding):
     return "normal"
 
 
+import hashlib
+
+
+def _rot(lst, seed):
+    """Rotate a candidate list by a per-game seed so different games start from different wordings."""
+    if not lst:
+        return lst
+    k = int(hashlib.md5(str(seed).encode()).hexdigest(), 16) % len(lst)
+    return lst[k:] + lst[:k]
+
+
 POOL = {
     # (kind, situation) -> headline templates; {W} winner short name, {L} loser, {N} set number in Chinese
-    "deuce": ["{W}鏖戰拿下第{N}局", "{W}纏鬥中勝出", "{W}關鍵分站穩", "{W}頂住壓力收下此局"],
-    "rout": ["{W}強勢壓制", "{W}火力全開", "{W}一路領先輕取", "{W}完全掌控節奏"],
-    "close": ["{W}驚險過關", "{W}咬住比分勝出", "{W}關鍵時刻拉開", "{W}小勝一局"],
-    "normal": ["{W}拿下第{N}局", "{W}穩穩收下", "{W}按部就班取分", "{W}掌握主動"],
+    "deuce": ["{W}鏖戰拿下第{N}局", "{W}纏鬥中勝出", "{W}關鍵分站穩", "{W}頂住壓力收下此局", "{W}多回合拉鋸後勝出",
+              "{W}在 deuce 中笑到最後", "{W}咬下一場硬仗"],
+    "rout": ["{W}強勢壓制", "{W}火力全開", "{W}一路領先輕取", "{W}完全掌控節奏", "{W}攻勢如潮", "{W}大比分拿下", "{W}輕鬆收下此局"],
+    "close": ["{W}驚險過關", "{W}咬住比分勝出", "{W}關鍵時刻拉開", "{W}小勝一局", "{W}守住最後幾分", "{W}險中求勝"],
+    "normal": ["{W}拿下第{N}局", "{W}穩穩收下", "{W}按部就班取分", "{W}掌握主動", "{W}穩住節奏取局", "{W}順利收下第{N}局"],
 }
 SITUATION = {
-    "lead1": ["{W}先馳得點", "{W}開局搶下一局"],
-    "level": ["{W}扳平戰局", "{W}追平局數"],
-    "match_point": ["{W}聽牌", "{W}再一局就贏"],
+    "lead1": ["{W}先馳得點", "{W}開局搶下一局", "{W}首局告捷", "{W}先下一城"],
+    "level": ["{W}扳平戰局", "{W}追平局數", "{W}還以顏色", "{W}立刻扳回"],
+    "match_point": ["{W}聽牌", "{W}再一局就贏", "{W}握有賽末點", "{W}離勝利剩一局"],
     "sweep": ["{W}直落三橫掃", "{W}三局收工"],
-    "win": ["{W}收下勝利", "{W}拿下比賽"],
-    "decider_win": ["{W}決勝局勝出", "{W}五局大戰笑到最後"],
+    "win": ["{W}收下勝利", "{W}拿下比賽", "{W}關門成功", "{W}鎖定勝利"],
+    "decider_win": ["{W}決勝局勝出", "{W}五局大戰笑到最後", "{W}決勝局咬下勝利", "{W}拚到最後一分"],
     "comeback": ["{W}落後兩局大逆轉", "{W}從0比2逆轉"],
     "pull_back": ["{W}扳回一局", "{W}止血拿下一局"],
 }
@@ -60,13 +72,21 @@ def plan(r, recent=()):
     W, L = short(r, W_side), short(r, other(W_side))
     lost_first_two = n >= 4 and all(s[f"{other(W_side)}_pts"] > s[f"{W_side}_pts"] for s in sets[:2])
 
+    used_tpl = set()
+
     def pick(cands, **kw):
+        cands = _rot(list(cands), r.get("game_id"))
         for avoid_recent in (True, False):
             for c in cands:
                 t = c.format(**kw)
-                if t not in used and not (avoid_recent and t in recent):
-                    used.add(t)
-                    return t
+                tpl = "T:" + c
+                if t in used or tpl in used_tpl:
+                    continue
+                if avoid_recent and (t in recent or tpl in recent):
+                    continue
+                used.add(t)
+                used_tpl.add(tpl)
+                return t
         return cands[0].format(**kw)
 
     periods = []
@@ -129,14 +149,15 @@ def plan(r, recent=()):
     # cover
     sw, sl = r[f"{W_side}_score"], r[f"{other(W_side)}_score"]
     if lost_first_two:
-        cov = [f"{W}落後兩局大逆轉", f"{W}絕地反攻"]
+        cov = ["{W}落後兩局大逆轉", "{W}絕地反攻", "{W}從0比2逆轉{L}", "{W}連下三局逆轉{L}"]
     elif sw == 3 and sl == 0:
-        cov = [f"{W}橫掃{L}", f"{W}直落三擊退{L}", f"{W}乾淨俐落拿下{L}"]
+        cov = ["{W}橫掃{L}", "{W}直落三擊退{L}", "{W}三局收拾{L}", "{W}乾淨俐落拿下{L}", "{W}一局未失擊敗{L}", "{W}完封{L}"]
     elif n == 5:
-        cov = [f"{W}五局大戰勝出", f"{W}決勝局擊退{L}", f"{W}苦戰五局拿下{L}"]
+        cov = ["{W}五局大戰勝出", "{W}決勝局擊退{L}", "{W}苦戰五局拿下{L}", "{W}鏖戰五局笑到最後", "{W}決勝局咬下勝利",
+               "{W}五局險勝{L}", "{W}拚滿五局奪勝", "{W}熬過五局激戰"]
     else:
-        cov = [f"{W}擊敗{L}", f"{W}拿下{L}", f"{W}四局收下勝利"]
-    head = pick(cov)
+        cov = ["{W}擊敗{L}", "{W}四局收下勝利", "{W}四局擊退{L}", "{W}力退{L}", "{W}掉一局仍收勝", "{W}拿下{L}"]
+    head = pick(cov, W=W, L=L)
     sub_parts = []
     top = top_scorer(r, W_side)
     if top:
@@ -146,7 +167,7 @@ def plan(r, recent=()):
         sub_parts.append(f"{W}{NUM[f['streak']] if f['streak'] <= 5 else f['streak']}連勝")
     if f:
         sub_parts.append(f"戰績 {f.get('wins', 0)}勝{f.get('losses', 0)}敗")
-    r["_plan"] = {"cover": (head, "　".join(sub_parts)), "periods": periods, "phrases": sorted(used)}
+    r["_plan"] = {"cover": (head, "　".join(sub_parts)), "periods": periods, "phrases": sorted(used | used_tpl)}
     return r["_plan"]
 
 
