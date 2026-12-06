@@ -67,9 +67,10 @@ def to_result(m, sched_match, schedule=()):
         "checks": {"sets_match_schedule": (hw, aw) == (g.get("home_sets"), g.get("away_sets")), "has_box": bool(box["home"] and box["away"])},
     }
     r["is_final"] = bool(m.get("is_final")) and all(r["checks"].values())
-    r["form"] = {}
+    r["form"], r["form_before"] = {}, {}
     for side in ("home", "away"):
         f = form(schedule, m[side], g["start_time"])
+        r["form_before"][side] = dict(f)
         won = r[f"{side}_score"] > r[f"{'away' if side == 'home' else 'home'}_score"]
         t = "W" if won else "L"
         f["wins"] += won

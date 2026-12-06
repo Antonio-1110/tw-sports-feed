@@ -572,7 +572,7 @@ def render(result_path, out_dir, art=None, layout="auto"):
     layout = "split" if volley else (pick_layout(r) if layout == "auto" else layout)
     if layout == "split":
         if volley:   # compact: cover (has every set's score) + team comparison and top players
-            slides = [cover(r, art), volley_stats(r)]
+            slides = [cover(r, art)] + ([] if r.get("no_box") else [volley_stats(r)])
             if any(p.get("raw", {}).get("position") for s_ in ("home", "away") for p in r["box"].get(s_, [])):
                 slides.append(volley_positions(r))
         else:

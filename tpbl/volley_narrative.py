@@ -148,7 +148,13 @@ def plan(r, recent=()):
 
     # cover
     sw, sl = r[f"{W_side}_score"], r[f"{other(W_side)}_score"]
-    if lost_first_two:
+    fb = (r.get("form_before") or {}).get(other(W_side)) or {}
+    snapped = fb.get("streak_type") == "W" and fb.get("streak", 0) >= 3
+    first_loss = snapped and fb.get("losses", 0) == 0
+    nz = lambda k: "零一二三四五六七八九十"[k] if k <= 10 else str(k)  # noqa: E731
+    if snapped:
+        cov = [f"{{W}}終結{{L}}{nz(fb['streak'])}連勝", f"{{W}}中斷{{L}}{nz(fb['streak'])}連勝"]
+    elif lost_first_two:
         cov = ["{W}落後兩局大逆轉", "{W}絕地反攻", "{W}從0比2逆轉{L}", "{W}連下三局逆轉{L}"]
     elif sw == 3 and sl == 0:
         cov = ["{W}橫掃{L}", "{W}直落三擊退{L}", "{W}三局收拾{L}", "{W}乾淨俐落拿下{L}", "{W}一局未失擊敗{L}", "{W}完封{L}"]
@@ -159,12 +165,14 @@ def plan(r, recent=()):
         cov = ["{W}擊敗{L}", "{W}四局收下勝利", "{W}四局擊退{L}", "{W}力退{L}", "{W}掉一局仍收勝", "{W}拿下{L}"]
     head = pick(cov, W=W, L=L)
     sub_parts = []
+    if first_loss:
+        sub_parts.append(f"{L}吞本季首敗")
     top = top_scorer(r, W_side)
     if top:
         sub_parts.append(f"{top['name']} {top['points']} 分")
     f = (r.get("form") or {}).get(W_side) or {}
     if f.get("streak_type") == "W" and f.get("streak", 0) >= 3:
-        sub_parts.append(f"{W}{NUM[f['streak']] if f['streak'] <= 5 else f['streak']}連勝")
+        sub_parts.append(f"{W}{'零一二三四五六七八九十'[f['streak']] if f['streak'] <= 10 else f['streak']}連勝")
     if f:
         sub_parts.append(f"戰績 {f.get('wins', 0)}勝{f.get('losses', 0)}敗")
     r["_plan"] = {"cover": (head, "　".join(sub_parts)), "periods": periods, "phrases": sorted(used | used_tpl)}

@@ -73,10 +73,17 @@ def to_result(m, g, schedule=()):
                    "names_match": (m.get("home_name"), m.get("away_name")) == (g["home"], g["away"]),
                    "has_box": bool(m["players"].get("home") and m["players"].get("away"))},
     }
+    if not r["checks"]["has_box"]:
+        # the league sometimes never enters player stats (seen on women's games): post without them after 14 h
+        start = dt.datetime.fromisoformat(f"{g['date']}T{g['time'] or '12:00'}")
+        if dt.datetime.now() - start > dt.timedelta(hours=14):
+            r["checks"]["has_box"] = True
+            r["no_box"] = True
     r["is_final"] = bool(m.get("is_final")) and all(r["checks"].values())
-    r["form"] = {}
+    r["form"], r["form_before"] = {}, {}
     for side in ("home", "away"):
         f = form(schedule, g[side], (g["date"], g["time"] or ""))
+        r["form_before"][side] = dict(f)
         won = r[f"{side}_score"] > r[f"{'away' if side == 'home' else 'home'}_score"]
         t = "W" if won else "L"
         f["wins"] += won
