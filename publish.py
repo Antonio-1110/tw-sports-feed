@@ -162,6 +162,25 @@ def prepare():
             jpegs(f)
 
 
+HOLD_HOURS = 4   # a later game waits at most this long after an earlier game's tip-off
+
+
+def waiting_for_earlier(start_iso):
+    """True if a game that started earlier the same day is not posted yet and is still worth waiting for."""
+    cache_p, posted_p = STATE / "schedule_cache.json", STATE / "posted_results.json"
+    if not cache_p.exists():
+        return False
+    posted = {str(x) for x in json.loads(posted_p.read_text())} if posted_p.exists() else set()
+    start = dt.datetime.fromisoformat(start_iso)
+    now = dt.datetime.now()
+    for e in json.loads(cache_p.read_text()):
+        es = dt.datetime.fromisoformat(e["start"])
+        if es.date() == start.date() and es < start and e["key"] not in posted and now - es < dt.timedelta(hours=HOLD_HOURS):
+            print("  earlier game not posted yet:", e["key"], e["start"])
+            return True
+    return False
+
+
 def results():
     pub_path = STATE / "published_ig.json"
     if not pub_path.exists():
@@ -173,9 +192,16 @@ def results():
     live = os.environ.get("IG_PUBLISH", "").strip().lower() in ("on", "true", "1", "yes")
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
     today = dt.date.today()
-    for f in sorted(OUT.glob("*")):
-        if not f.is_dir() or f.name in done:
-            continue
+    ready = []
+    for f in OUT.glob("*"):
+        if f.is_dir() and f.name not in done and (f / "data.json").exists():
+            r_ = json.loads((f / "data.json").read_text(encoding="utf-8"))
+            ready.append((f"{r_['date']}T{r_.get('time') or '00:00'}", f.name, f))
+    ready.sort()                                          # earliest tip-off first
+    for start, _, f in ready:
+        if waiting_for_earlier(start):
+            print("holding", f.name, "until an earlier game is posted")
+            break                                         # keep everything after it in order too
         r = json.loads((f / "data.json").read_text(encoding="utf-8"))
         if (today - dt.date.fromisoformat(r["date"])).days > MAX_AGE_DAYS:
             print("too old, skipping", f.name)
