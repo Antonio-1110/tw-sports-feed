@@ -1,5 +1,1 @@
-tpbl_bg https://assets.tpbl.basketball/frontend/_nuxt/bg.Vm1wR9NE.webp
-tpbl_footer https://assets.tpbl.basketball/frontend/_nuxt/footer.CP12CaCu.webp
-tpbl_innerhead https://assets.tpbl.basketball/frontend/_nuxt/bg-inner-head.Dq85dn11.webp
-plg_kv https://d36fypkbmmogz6.cloudfront.net/upload/cover/plg2627_kv.jpg
-tpvl_wordmark https://keen-salmon-79456-img-cdn.b-cdn.net/league/logo/1790774687422-logo-tpvl-wordmark-white-v2.webp
+tvl_wgame292 https://tvl.ctvba.org.tw/wgame/292
