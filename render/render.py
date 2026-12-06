@@ -120,9 +120,37 @@ def short(r, side):
     return (t.get("short") or t["name"], colour, _lighten(colour))
 
 
+# league colours for the standings slide (base, accent), sampled from each league's own site/artwork
+LEAGUE_THEME = {
+    "tpbl": ("#0b1c33", "#8fb0d8"),        # TPBL site: deep navy, light-blue accent
+    "plg": ("#141414", "#f0d848"),         # PLG 2026-27 key visual: black + yellow
+    "tpvl": ("#005036", "#7fe0b8"),        # TPVL site theme colour: dark green, mint accent
+    "tvl-men": ("#18407a", "#e8f0ff"),     # TVL site theme colour: navy blue, white accent
+    "tvl-women": ("#18407a", "#e8f0ff"),
+}
+LEAGUE_BADGE = {"tpbl": "TPBL", "plg": "PLG", "tpvl": "TPVL", "tvl-men": "企業聯賽 男子組", "tvl-women": "企業聯賽 女子組"}
+
+
+def league_frame(r, big=False):
+    """Same on every slide of every post: a two-tone strip across the top and a league badge
+    (league + date) in the top-right corner, so the league is recognisable in the grid at a glance."""
+    lg = r.get("league", "tpbl")
+    base, acc = LEAGUE_THEME.get(lg, ("#222", "#fff"))
+    name = LEAGUE_BADGE.get(lg, r.get("league_label", ""))
+    k = 1.4 if big else 1.0          # covers are what people see in the profile grid
+    return f"""<div style="position:absolute;left:0;right:0;top:0;height:{18 * k:.0f}px;background:{base};z-index:20"></div>
+<div style="position:absolute;left:0;right:0;top:{18 * k:.0f}px;height:{6 * k:.0f}px;background:{acc};z-index:20"></div>
+<div style="position:absolute;top:{44 * k:.0f}px;right:52px;z-index:21;display:flex;align-items:center;gap:14px;
+ background:{base};border:{3 * k:.0f}px solid {acc};border-radius:14px;padding:{8 * k:.0f}px {18 * k:.0f}px;box-shadow:0 4px 18px rgba(0,0,0,.35)">
+ <span style="font-family:Chakra;font-weight:700;font-size:{34 * k:.0f}px;letter-spacing:2px;color:{acc}">{name}</span>
+ <span style="font-family:Chakra;font-size:{22 * k:.0f}px;color:rgba(255,255,255,.75)">{r['date'].replace('-', '.')}</span></div>"""
+
+
+
+
+
 def header(r, label, cover=False):
-    right = f"<span>{r.get('league_label', 'TPBL')} · {r['date'].replace('-', '.')}</span>" if cover else ""
-    return f"""<div class="top"><span class="pill">{label}</span>{right}</div>"""
+    return f"""<div class="top"><span class="pill">{label}</span></div>"""   # league + date: league_frame()
 
 
 def footer(r, cover=False):
@@ -431,16 +459,6 @@ def volley_positions(r):
 {footer(r)}</div>"""
 
 
-# league colours for the standings slide (base, accent), sampled from each league's own site/artwork
-LEAGUE_THEME = {
-    "tpbl": ("#0b1c33", "#8fb0d8"),        # TPBL site: deep navy
-    "plg": ("#141414", "#f0d848"),         # PLG 2026-27 key visual: black + yellow
-    "tpvl": ("#005036", "#7fe0b8"),        # TPVL site theme colour: dark green
-    "tvl-men": ("#18407a", "#9cc3ff"),     # TVL site theme colour: navy blue
-    "tvl-women": ("#18407a", "#9cc3ff"),
-}
-
-
 def standings_slide(r):
     """League table after this game; the two teams in the post are highlighted."""
     st = r.get("standings")
@@ -474,7 +492,6 @@ def standings_slide(r):
     return f"""<div class="slide">
 <div class="bg" style="background:radial-gradient(circle at 85% 0%,{base} 0,transparent 70%),linear-gradient(180deg,{base} 0,#07090d 85%)"></div>
 <div class="streaks"></div><div class="grain"></div>
-<div style="position:absolute;left:0;top:0;right:0;height:14px;background:{acc}"></div>
 {header(r, 'Standings')}
 <div style="position:absolute;left:56px;right:56px;top:150px">
 <div style="display:flex;align-items:baseline;justify-content:space-between">
@@ -588,6 +605,8 @@ def render(result_path, out_dir, art=None, layout="auto"):
     last = standings_slide(r)            # every post ends with the league table
     if last:
         slides.append(last)
+    frames = [league_frame(r, big=True)] + [league_frame(r)] * (len(slides) - 1)
+    slides = [sl[:sl.rstrip().rfind("</div>")] + fr + "</div>" for sl, fr in zip(slides, frames)]
     os.makedirs(out_dir, exist_ok=True)
     paths = []
     with sync_playwright() as pw:
