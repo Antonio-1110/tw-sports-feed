@@ -1,1 +1,16 @@
-tvl_wgame292 https://tvl.ctvba.org.tw/wgame/292
+tpbllogo_mars https://assets.tpbl.basketball/logos/mars.webp
+tpbllogo_dea https://assets.tpbl.basketball/logos/dea.webp
+tpbllogo_kings https://assets.tpbl.basketball/logos/kings.webp
+tpbllogo_leopards https://assets.tpbl.basketball/logos/leopards.webp
+tpbllogo_lioneers https://assets.tpbl.basketball/logos/lioneers.webp
+tpbllogo_dreamers https://assets.tpbl.basketball/logos/dreamers.webp
+tpbllogo_aquas https://assets.tpbl.basketball/logos/aquas.webp
+tpbl_teams https://api.tpbl.basketball/api/teams
+tpbl_teampage https://tpbl.basketball/teams
+plglogo_1 https://d36fypkbmmogz6.cloudfront.net/upload/p_team/logo_1_1730454157.png
+plglogo_2 https://d36fypkbmmogz6.cloudfront.net/upload/p_team/logo_2_1730454167.png
+plglogo_7 https://d36fypkbmmogz6.cloudfront.net/upload/p_team/logo_7_1760078282.png
+plglogo_8 https://d36fypkbmmogz6.cloudfront.net/upload/p_team/logo_8_1760078581.png
+plg_home https://pleagueofficial.com/
+tpvl_standings https://tpvl.tw/standings
+tpvllogo_tyl3 https://keen-salmon-79456-img-cdn.b-cdn.net/taoyuan-leopards/logo/1795080824015-logo-tyl-primary-v3.webp
