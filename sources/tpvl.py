@@ -109,6 +109,10 @@ def parse_match(html, slug=None):
     hdr = soup.find(attrs={"data-field": "home_team"}), soup.find(attrs={"data-field": "away_team"})
     out["home"], out["away"] = (h.get("data-value") if h else None for h in hdr)
     out["home_name"], out["away_name"] = (h.get_text(strip=True) if h else None for h in hdr)
+    # the league's own team colours, set on the match page as CSS variables
+    for side in ("home", "away"):
+        c = re.search(rf"--{side}_team-primary_color:\s*(#[0-9A-Fa-f]{{6}})", html)
+        out[f"{side}_color"] = c.group(1).upper() if c else None
     v = soup.find(attrs={"data-field": "venue"})
     out["venue_name"] = v.get_text(strip=True) if v else None
     att = re.search(r"進場\s*([\d,]+)\s*人", text)

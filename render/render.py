@@ -17,43 +17,44 @@ HERE = pathlib.Path(__file__).parent
 FONTS = HERE / "node_modules/@fontsource"
 
 TEAM_STYLE = {  # short name, main colour (backgrounds), accent (text/pills on dark)
-    "mars":     ("戰神",   "#c8102e", "#ff8a8a"),
-    "dea":      ("特攻",   "#1c3f9e", "#f5c518"),
-    "kings":    ("國王",   "#d4a017", "#ffe9a3"),
-    "leopards": ("雲豹",   "#1f9d55", "#6fe39a"),
-    "lioneers": ("攻城獅", "#6b3fa0", "#c9a8ff"),
-    "dreamers": ("夢想家", "#0f4d34", "#f2f2f2"),
-    "aquas":    ("海神",   "#0e9fc4", "#7ee8ff"),
-    # PLG (colours sampled from each club's logo)
-    "braves":     ("勇士",   "#0b2a63", "#3fd3d3"),
-    "pilots":     ("領航猿", "#e05a00", "#ffb27a"),
-    "ghosthawks": ("獵鷹",   "#a81830", "#ff8a9a"),
-    "ark":        ("方舟",   "#18a878", "#8ff0c8"),
-    # TPVL volleyball (colours sampled from each club's logo)
+    # TPBL (team colours per each club; checked 2026-12)
+    "mars":     ("戰神",   "#c8102e", "#e8c26a"),   # Taishin red + gold
+    "dea":      ("特攻",   "#1c3f9e", "#f5c518"),   # dark blue + yellow
+    "kings":    ("國王",   "#e0ae00", "#ffe066"),   # "Glory Yellow" + black
+    "leopards": ("雲豹",   "#1f9d55", "#f2c230"),   # green, yellow, purple
+    "lioneers": ("攻城獅", "#6b3fa0", "#c9a8ff"),   # purple (獅紫軍)
+    "dreamers": ("夢想家", "#6fb32a", "#d4ff5c"),   # black/white/grey + fluorescent green
+    "aquas":    ("海神",   "#2f6fd6", "#7fe0c8"),   # deep indigo, sky blue, 海神綠
+    # PLG
+    "braves":     ("勇士",   "#0b2a63", "#3fd3d3"),   # navy, aqua, white
+    "pilots":     ("領航猿", "#e05a00", "#ffb27a"),   # orange (橘海) + navy
+    "ghosthawks": ("獵鷹",   "#a81830", "#e8c26a"),   # red, gold, black, white
+    "ark":        ("方舟",   "#18a878", "#8ff0c8"),   # black, green, white
+    # TPVL: primary colours as the league sets them on tpvl.tw (match pages override these when present)
     "eastpower":  ("伊斯特", "#d84800", "#ffb07a"),
-    "tyleopards": ("雲豹",   "#3a3f44", "#c9ced3"),
-    "engineers":  ("工程師", "#6b2f8f", "#d6a8f0"),
-    "winstreak":  ("連莊",   "#0b2a7a", "#5fd39a"),
+    "tyleopards": ("雲豹",   "#e698af", "#ffd3e0"),
+    "engineers":  ("工程師", "#180030", "#d8b0e8"),
+    "winstreak":  ("連莊",   "#00a860", "#7ff0b8"),
     "skyhawks":   ("天鷹",   "#1878c0", "#8fd0ff"),
 }
 
 # Each team's colour combination, main colour first (used for stripes and bands)
 TEAM_PALETTE = {
-    "mars":     ["#c8102e", "#111111", "#ffffff"],   # red / black / white
-    "dea":      ["#1c3f9e", "#f5c518"],              # blue / yellow
-    "kings":    ["#d4a017", "#111111"],              # gold / black
+    "mars":     ["#c8102e", "#d4a84a", "#111111"],   # red / gold / black
+    "dea":      ["#1c3f9e", "#f5c518"],              # dark blue / yellow
+    "kings":    ["#e0ae00", "#111111"],              # yellow / black
     "leopards": ["#1f9d55", "#6a3fa0", "#f2c230"],   # green / purple / yellow
     "lioneers": ["#6b3fa0", "#ffffff"],              # purple / white
-    "dreamers": ["#0f4d34", "#f2f2f2", "#111111"],   # deep green / white / black
-    "aquas":    ["#0e9fc4", "#0b2545"],              # cyan / navy
-    "braves":     ["#0b2a63", "#00a3a3", "#ffffff"],   # navy / teal / white
+    "dreamers": ["#6fb32a", "#111111", "#f2f2f2"],   # fluorescent green / black / white
+    "aquas":    ["#2f6fd6", "#1b2350", "#2fb38f"],   # sky blue / deep indigo / green
+    "braves":     ["#0b2a63", "#00a3a3", "#ffffff"],   # navy / aqua / white
     "pilots":     ["#e05a00", "#0b0b4f", "#ffffff"],   # orange / navy / white
-    "ghosthawks": ["#a81830", "#111111"],              # crimson / black
+    "ghosthawks": ["#a81830", "#d4a84a", "#111111"],   # red / gold / black
     "ark":        ["#18a878", "#111111", "#f2f2f2"],   # green / black / white
-    "eastpower":  ["#111111", "#d84800", "#f2f2f2"],   # black / orange / white
-    "tyleopards": ["#3a3f44", "#c9ced3"],              # charcoal / silver
-    "engineers":  ["#6b2f8f", "#1a0030", "#f2f2f2"],   # purple / deep purple / white
-    "winstreak":  ["#0b2a7a", "#00a860", "#ffffff"],   # navy / green / white
+    "eastpower":  ["#d84800", "#111111", "#f2f2f2"],   # orange / black / white
+    "tyleopards": ["#e698af", "#303030", "#f2f2f2"],   # pink / charcoal / white
+    "engineers":  ["#180030", "#904890", "#f2f2f2"],   # deep purple / purple / white
+    "winstreak":  ["#00a860", "#001860", "#ffffff"],   # green / navy / white
     "skyhawks":   ["#1878c0", "#0a1f44"],              # blue / navy
 }
 
@@ -115,7 +116,10 @@ def _lighten(hex_colour, amount=0.55):
 def short(r, side):
     t = r[side]
     if t["key"] in TEAM_STYLE:
-        return TEAM_STYLE[t["key"]]
+        name, main, acc = TEAM_STYLE[t["key"]]
+        if r.get("league") == "tpvl" and t.get("color") and t["color"].lower() != main:
+            main, acc = t["color"], _lighten(t["color"])       # the league changed a team colour: follow it
+        return name, main, acc
     colour = t.get("color") or "#444444"            # e.g. TVL: the jersey colour listed for the match
     return (t.get("short") or t["name"], colour, _lighten(colour))
 
