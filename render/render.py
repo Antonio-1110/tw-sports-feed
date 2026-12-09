@@ -169,8 +169,8 @@ def score_row(name, score, color, win):
     op = "1" if win else ".45"
     return f"""<div style="display:flex;align-items:center;justify-content:space-between;opacity:{op}">
 <div style="display:flex;align-items:center;gap:24px">
- <div style="width:18px;height:120px;background:{color}"></div>
- <div style="font-size:92px;font-weight:900;letter-spacing:2px">{name}</div></div>
+ <div style="width:20px;height:136px;background:{color}"></div>
+ <div style="font-size:122px;font-weight:900;letter-spacing:2px;white-space:nowrap">{name}</div></div>
 <div class="anton" style="font-size:210px;line-height:1">{score}</div></div>"""
 
 

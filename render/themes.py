@@ -62,7 +62,7 @@ def paper_cover(r):
         dim = "" if s == win else "opacity:.38"
         rows += f"""<div style="display:flex;align-items:center;justify-content:space-between;{dim}">
  <div style="display:flex;align-items:center;gap:22px"><div style="width:44px;height:44px;background:{st[1]}"></div>
- <div style="font-size:80px;font-weight:900">{st[0]}</div></div>
+ <div style="font-size:108px;font-weight:900;white-space:nowrap">{st[0]}</div></div>
  <div class="anton" style="font-size:170px;line-height:1">{r[s + '_score']}</div></div>"""
     att = f" · 觀眾 {r['attendance']:,} 人" if r.get("attendance") else ""
     body = f"""<div style="position:absolute;left:64px;right:64px;top:150px">
@@ -131,9 +131,9 @@ def poster_cover(r):
  <div style="font-size:{fit(sub, 34)}px;white-space:nowrap;margin-top:20px;font-weight:700">{sub}</div></div>
 <div style="position:absolute;left:52px;top:400px;line-height:.82">
  <div style="display:flex;align-items:flex-end;gap:28px"><span class="anton" style="font-size:330px">{r[win + '_score']}</span>
-  <span style="font-size:76px;font-weight:900;padding-bottom:30px">{W[0]}</span></div>
+  <span style="font-size:108px;font-weight:900;padding-bottom:34px;white-space:nowrap">{W[0]}</span></div>
  <div style="display:flex;align-items:flex-end;gap:28px;margin-top:20px"><span class="anton" style="font-size:330px;color:transparent;-webkit-text-stroke:5px rgba(255,255,255,.85)">{r[lose + '_score']}</span>
-  <span style="font-size:76px;font-weight:900;padding-bottom:30px;opacity:.8">{L[0]}</span></div></div>
+  <span style="font-size:108px;font-weight:900;padding-bottom:34px;opacity:.8;white-space:nowrap">{L[0]}</span></div></div>
 <div style="position:absolute;left:64px;right:64px;bottom:48px;display:flex;justify-content:space-between;font-size:24px;
  border-top:2px solid rgba(255,255,255,.5);padding-top:18px"><span>{r['venue']}{att}</span><span class="brand">@pro_sport.taiwan　滑看半場與數據 →</span></div></div>"""
 
