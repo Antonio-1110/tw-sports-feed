@@ -141,13 +141,15 @@ def league_frame(r, big=False):
     lg = r.get("league", "tpbl")
     base, acc = LEAGUE_THEME.get(lg, ("#222", "#fff"))
     name = LEAGUE_BADGE.get(lg, r.get("league_label", ""))
-    k = 1.4 if big else 1.0          # covers are what people see in the profile grid
-    return f"""<div style="position:absolute;left:0;right:0;top:0;height:{18 * k:.0f}px;background:{base};z-index:20"></div>
-<div style="position:absolute;left:0;right:0;top:{18 * k:.0f}px;height:{6 * k:.0f}px;background:{acc};z-index:20"></div>
-<div style="position:absolute;top:{44 * k:.0f}px;right:52px;z-index:21;display:flex;align-items:center;gap:14px;
- background:{base};border:{3 * k:.0f}px solid {acc};border-radius:14px;padding:{8 * k:.0f}px {18 * k:.0f}px;box-shadow:0 4px 18px rgba(0,0,0,.35)">
- <span style="font-family:Chakra;font-weight:700;font-size:{34 * k:.0f}px;letter-spacing:2px;color:{acc}">{name}</span>
- <span style="font-family:Chakra;font-size:{22 * k:.0f}px;color:rgba(255,255,255,.75)">{r['date'].replace('-', '.')}</span></div>"""
+    # badge sits in the header row (same line as the FINAL / section pill) and ends above y≈105,
+    # so it never touches the headline below or the paper layout's rule line
+    fs, ds, top = (38, 24, 38) if big else (32, 21, 44)
+    return f"""<div style="position:absolute;left:0;right:0;top:0;height:16px;background:{base};z-index:20"></div>
+<div style="position:absolute;left:0;right:0;top:16px;height:6px;background:{acc};z-index:20"></div>
+<div style="position:absolute;top:{top}px;right:56px;z-index:21;display:flex;align-items:center;gap:12px;line-height:1;
+ background:{base};border:3px solid {acc};border-radius:12px;padding:10px 16px;box-shadow:0 4px 18px rgba(0,0,0,.35)">
+ <span style="font-family:Chakra;font-weight:700;font-size:{fs}px;letter-spacing:2px;color:{acc}">{name}</span>
+ <span style="font-family:Chakra;font-size:{ds}px;color:rgba(255,255,255,.75)">{r['date'].replace('-', '.')}</span></div>"""
 
 
 
