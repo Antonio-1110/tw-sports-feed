@@ -1,0 +1,261 @@
+[
+ {
+  "game_id": 27568,
+  "date": "2026-12-12",
+  "time": "14:30",
+  "weekday": "(六)",
+  "venue": "新莊體育館",
+  "status": "NOT_STARTED",
+  "is_live": false,
+  "home": {
+   "id": 6,
+   "name": "新北中信特攻",
+   "key": "dea",
+   "name_en": "New Taipei CTBC DEA",
+   "logo": "https://assets.tpbl.basketball/logos/dea.webp"
+  },
+  "away": {
+   "id": 5,
+   "name": "桃園台啤永豐雲豹",
+   "key": "leopards",
+   "name_en": "Taoyuan Leopards",
+   "logo": "https://assets.tpbl.basketball/logos/leopards.webp"
+  },
+  "home_score": null,
+  "away_score": null,
+  "live_stream_url": null,
+  "ticket_url": "https://tix.ctbcsports.com/DEA/UTK0101_",
+  "form": {
+   "home": {
+    "wins": 3,
+    "losses": 4,
+    "streak_type": "L",
+    "streak": 2,
+    "last5": "LWWLL"
+   },
+   "away": {
+    "wins": 2,
+    "losses": 4,
+    "streak_type": "L",
+    "streak": 3,
+    "last5": "LWLLL"
+   }
+  },
+  "h2h": []
+ },
+ {
+  "game_id": 27569,
+  "date": "2026-12-12",
+  "time": "17:00",
+  "weekday": "(六)",
+  "venue": "臺中洲際迷你蛋",
+  "status": "NOT_STARTED",
+  "is_live": false,
+  "home": {
+   "id": 3,
+   "name": "福爾摩沙夢想家",
+   "key": "dreamers",
+   "name_en": "Formosa Dreamers",
+   "logo": "https://assets.tpbl.basketball/logos/dreamers.webp"
+  },
+  "away": {
+   "id": 7,
+   "name": "新北國王",
+   "key": "kings",
+   "name_en": "New Taipei Kings",
+   "logo": "https://assets.tpbl.basketball/logos/kings.webp"
+  },
+  "home_score": null,
+  "away_score": null,
+  "live_stream_url": null,
+  "ticket_url": "https://ticket.ibon.com.tw/ActivityInfo/Details/39985",
+  "form": {
+   "home": {
+    "wins": 2,
+    "losses": 6,
+    "streak_type": "L",
+    "streak": 1,
+    "last5": "LLLWL"
+   },
+   "away": {
+    "wins": 5,
+    "losses": 2,
+    "streak_type": "W",
+    "streak": 3,
+    "last5": "LLWWW"
+   }
+  },
+  "h2h": [
+   {
+    "date": "2026-10-17",
+    "winner": "kings",
+    "winner_pts": 113,
+    "loser": "dreamers",
+    "loser_pts": 106
+   }
+  ]
+ },
+ {
+  "game_id": 27570,
+  "date": "2026-12-13",
+  "time": "14:30",
+  "weekday": "(日)",
+  "venue": "新莊體育館",
+  "status": "NOT_STARTED",
+  "is_live": false,
+  "home": {
+   "id": 6,
+   "name": "新北中信特攻",
+   "key": "dea",
+   "name_en": "New Taipei CTBC DEA",
+   "logo": "https://assets.tpbl.basketball/logos/dea.webp"
+  },
+  "away": {
+   "id": 2,
+   "name": "高雄全家海神",
+   "key": "aquas",
+   "name_en": "Kaohsiung Aquas",
+   "logo": "https://assets.tpbl.basketball/logos/aquas.webp"
+  },
+  "home_score": null,
+  "away_score": null,
+  "live_stream_url": null,
+  "ticket_url": "https://tix.ctbcsports.com/DEA/UTK0101_",
+  "form": {
+   "home": {
+    "wins": 3,
+    "losses": 4,
+    "streak_type": "L",
+    "streak": 2,
+    "last5": "LWWLL"
+   },
+   "away": {
+    "wins": 6,
+    "losses": 2,
+    "streak_type": "W",
+    "streak": 4,
+    "last5": "LWWWW"
+   }
+  },
+  "h2h": [
+   {
+    "date": "2026-11-01",
+    "winner": "dea",
+    "winner_pts": 128,
+    "loser": "aquas",
+    "loser_pts": 100
+   },
+   {
+    "date": "2026-11-14",
+    "winner": "aquas",
+    "winner_pts": 106,
+    "loser": "dea",
+    "loser_pts": 104
+   }
+  ]
+ },
+ {
+  "game_id": 27571,
+  "date": "2026-12-13",
+  "time": "17:00",
+  "weekday": "(日)",
+  "venue": "臺中洲際迷你蛋",
+  "status": "NOT_STARTED",
+  "is_live": false,
+  "home": {
+   "id": 3,
+   "name": "福爾摩沙夢想家",
+   "key": "dreamers",
+   "name_en": "Formosa Dreamers",
+   "logo": "https://assets.tpbl.basketball/logos/dreamers.webp"
+  },
+  "away": {
+   "id": 8,
+   "name": "臺北台新戰神",
+   "key": "mars",
+   "name_en": "Taipei Taishin Mars",
+   "logo": "https://assets.tpbl.basketball/logos/mars.webp"
+  },
+  "home_score": null,
+  "away_score": null,
+  "live_stream_url": null,
+  "ticket_url": "https://ticket.ibon.com.tw/ActivityInfo/Details/39985",
+  "form": {
+   "home": {
+    "wins": 2,
+    "losses": 6,
+    "streak_type": "L",
+    "streak": 1,
+    "last5": "LLLWL"
+   },
+   "away": {
+    "wins": 2,
+    "losses": 4,
+    "streak_type": "L",
+    "streak": 3,
+    "last5": "WWLLL"
+   }
+  },
+  "h2h": [
+   {
+    "date": "2026-11-07",
+    "winner": "mars",
+    "winner_pts": 103,
+    "loser": "dreamers",
+    "loser_pts": 90
+   }
+  ]
+ },
+ {
+  "game_id": 38278,
+  "date": "2026-12-17",
+  "time": "19:00",
+  "weekday": "(四)",
+  "venue": "新莊體育館",
+  "status": "NOT_STARTED",
+  "is_live": false,
+  "home": {
+   "id": 6,
+   "name": "新北中信特攻",
+   "key": "dea",
+   "name_en": "New Taipei CTBC DEA",
+   "logo": "https://assets.tpbl.basketball/logos/dea.webp"
+  },
+  "away": {
+   "id": 8,
+   "name": "臺北台新戰神",
+   "key": "mars",
+   "name_en": "Taipei Taishin Mars",
+   "logo": "https://assets.tpbl.basketball/logos/mars.webp"
+  },
+  "home_score": null,
+  "away_score": null,
+  "live_stream_url": null,
+  "ticket_url": "https://tix.ctbcsports.com/DEA/UTK0101_",
+  "form": {
+   "home": {
+    "wins": 3,
+    "losses": 4,
+    "streak_type": "L",
+    "streak": 2,
+    "last5": "LWWLL"
+   },
+   "away": {
+    "wins": 2,
+    "losses": 4,
+    "streak_type": "L",
+    "streak": 3,
+    "last5": "WWLLL"
+   }
+  },
+  "h2h": [
+   {
+    "date": "2026-11-15",
+    "winner": "dea",
+    "winner_pts": 94,
+    "loser": "mars",
+    "loser_pts": 87
+   }
+  ]
+ }
+]
