@@ -11,6 +11,14 @@
   "license": "ISC",
   "dependencies": {
     "@fontsource/anton": "^5.3.0",
-    "@fontsource/chakra-petch": "^5.3.0"
+    "@fontsource/archivo-black": "^5.3.1",
+    "@fontsource/bebas-neue": "^5.3.1",
+    "@fontsource/bungee": "^5.3.1",
+    "@fontsource/chakra-petch": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/oswald": "^5.3.1",
+    "@fontsource/playfair-display": "^5.3.1",
+    "@fontsource/space-grotesk": "^5.3.1",
+    "@fontsource/vt323": "^5.3.1"
   }
 }
