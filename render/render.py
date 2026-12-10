@@ -620,11 +620,26 @@ def league_layout(r):
     return LEAGUE_LAYOUT.get(r.get("league") or "tpbl", "split")     # TPBL results carry no league field
 
 
+def pick_style(r, hist, has_star):
+    """Rotate the cover styles: never the style this league's previous post used, nor one of the
+    last few posts overall; among the rest, the one used least recently. A re-render keeps its style."""
+    import designs
+    keys = [k for k, _ in designs.STYLES if has_star or k not in designs.NEEDS_STAR]
+    lg = r.get("league") or "tpbl"
+    used = [h.get("style") for h in hist if h.get("style")]
+    same_league = [h.get("style") for h in hist if h.get("style") and (h.get("league") or "tpbl") == lg]
+    banned = set(used[-4:]) | set(same_league[-1:])
+    pool = [k for k in keys if k not in banned] or keys
+    last_seen = {k: max([i for i, u in enumerate(used) if u == k], default=-1) for k in pool}
+    return min(pool, key=lambda k: (last_seen[k], keys.index(k)))
+
+
 def render(result_path, out_dir, art=None, layout="auto"):
     r = json.loads(pathlib.Path(result_path).read_text(encoding="utf-8"))
     # headline plan: avoid phrasings used in the last ~10 posts
     hist_path = HERE / "headline_history.json"
     hist = json.loads(hist_path.read_text(encoding="utf-8")) if hist_path.exists() else []
+    previous = next((h.get("style") for h in hist if h["game_id"] == r["game_id"]), None)
     hist = [h for h in hist if h["game_id"] != r["game_id"]]  # re-rendering a game ignores its own entry
     recent = [ph for h in hist[-10:] for ph in h["phrases"]]
     volley = r.get("sport") == "volleyball"
@@ -633,7 +648,10 @@ def render(result_path, out_dir, art=None, layout="auto"):
         plan = volley_narrative.plan(r, recent)
     else:
         plan = narrative.plan(r, recent)
-    hist.append({"game_id": r["game_id"], "phrases": plan["phrases"]})
+    import designs
+    g = designs.game_from(r, plan["cover"])
+    style = layout if layout in dict(designs.STYLES) else (previous or pick_style(r, hist, bool(g["star"])))
+    hist.append({"game_id": r["game_id"], "phrases": plan["phrases"], "style": style, "league": r.get("league") or "tpbl"})
     pathlib.Path(out_dir).mkdir(parents=True, exist_ok=True)
     (pathlib.Path(out_dir) / "plan.json").write_text(json.dumps(
         {"cover": list(plan["cover"]), "periods": [list(x[:2]) for x in plan["periods"]]}, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -659,7 +677,8 @@ def render(result_path, out_dir, art=None, layout="auto"):
     last = standings_slide(r)            # every post ends with the league table
     if last:
         slides.append(last)
-    frames = [league_frame(r, big=True)] + [league_frame(r)] * (len(slides) - 1)
+    slides[0] = dict(designs.STYLES)[style](g)          # rotating cover style; it carries its own league bar
+    frames = [""] + [league_frame(r)] * (len(slides) - 1)
     slides = [sl[:sl.rstrip().rfind("</div>")] + fr + "</div>" for sl, fr in zip(slides, frames)]
     os.makedirs(out_dir, exist_ok=True)
     paths = []
@@ -667,7 +686,8 @@ def render(result_path, out_dir, art=None, layout="auto"):
         b = pw.chromium.launch(executable_path=os.environ.get("CHROME_PATH", "/usr/bin/google-chrome"), args=["--no-sandbox"])
         pg = b.new_page(viewport={"width": 1080, "height": 1350})
         for n, body in enumerate(slides, 1):
-            pg.set_content(f"<html><head><meta charset=utf-8><style>{CSS}</style></head><body>{body}</body></html>")
+            doctype = "<!DOCTYPE html>" if n == 1 else ""          # cover styles are written for standards mode
+            pg.set_content(f"{doctype}<html><head><meta charset=utf-8><style>{designs.CSS}</style></head><body>{body}</body></html>")
             pg.wait_for_timeout(150)
             path = os.path.join(out_dir, f"{naming.result_slug(r)}_{n:02d}.png")
             pg.screenshot(path=path)
@@ -680,7 +700,7 @@ if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("result"); ap.add_argument("out_dir")
-    ap.add_argument("--layout", default="auto", choices=["auto"] + LAYOUTS)
+    ap.add_argument("--layout", default="auto", help="auto (rotate) or a cover style name from designs.STYLES")
     ap.add_argument("--art")
     a = ap.parse_args()
     print("\n".join(render(a.result, a.out_dir, a.art, a.layout)))

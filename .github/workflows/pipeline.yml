@@ -63,8 +63,9 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-cjk-extra > /dev/null
-          pip install -q requests playwright beautifulsoup4 pillow
-          cd render && npm install --silent
+          pip install -q requests playwright beautifulsoup4 pillow pytest
+          cd render && npm install --silent && cd ..
+          python -m pytest tests -q          # cover colour/size/rotation checks must pass before anything is posted
 
       - name: Run
         if: steps.gate.outputs.go == '1'
