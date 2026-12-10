@@ -167,6 +167,51 @@ def footer(r, cover=False):
 <span class="brand">@pro_sport.taiwan　{'滑看數據' if r.get('sport') == 'volleyball' else '滑看半場與數據'} →</span></div>"""
 
 
+def _ink(hex_colour):
+    """Readable text colour on top of a team colour (TVL jerseys can be white or yellow)."""
+    h = (hex_colour or "#444444").lstrip("#")
+    r_, g_, b_ = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return "#111111" if 0.299 * r_ + 0.587 * g_ + 0.114 * b_ > 165 else "#ffffff"
+
+
+def board_cover(r):
+    """企業聯賽 cover: league-blue page, full-width team bands with the set count in a white box,
+    and every set as a tile below. Deliberately unlike the diagonal TPVL cover."""
+    base, acc = LEAGUE_THEME.get(r.get("league"), ("#18407a", "#e8f0ff"))
+    head, sub = narrative.cover_headline(r)
+    win = "away" if r["away_score"] > r["home_score"] else "home"
+    bands = ""
+    for side in ("away", "home"):
+        st = short(r, side)
+        won = side == win
+        bands += f"""<div style="display:flex;align-items:center;justify-content:space-between;height:190px;padding:0 64px;
+ background:{st[1]};color:{_ink(st[1])};border-top:4px solid rgba(255,255,255,.55);border-bottom:4px solid rgba(255,255,255,.55);
+ {'' if won else 'filter:saturate(.55) brightness(.8)'}">
+ <div style="font-size:112px;font-weight:900;white-space:nowrap">{st[0]}{'<span style="font-size:40px;margin-left:22px;vertical-align:middle">▲ 勝</span>' if won else ''}</div>
+ <div class="anton" style="width:150px;height:150px;background:{'#fff' if won else 'rgba(255,255,255,.35)'};color:#0a0a0d;font-size:130px;
+  line-height:150px;text-align:center;border-radius:10px">{r[side + '_score']}</div></div>"""
+    tiles = ""
+    for p in r["periods"]:
+        w = "away" if p["away_pts"] > p["home_pts"] else "home"
+        wc = short(r, w)[1]
+        tiles += f"""<div style="flex:1;background:rgba(0,0,0,.28);border-top:10px solid {wc};padding:18px 0 22px;text-align:center">
+ <div style="font-family:Chakra;font-size:26px;color:rgba(255,255,255,.65)">SET {p['period']}</div>
+ <div class="anton" style="font-size:68px;line-height:1.1">{p['away_pts']}<span style="opacity:.4">-</span>{p['home_pts']}</div></div>"""
+    att = f" · 觀眾 {r['attendance']:,} 人" if r.get("attendance") else ""
+    return f"""<div class="slide" style="background:{base}">
+<div class="bg" style="background:repeating-linear-gradient(90deg,rgba(255,255,255,.045) 0 2px,transparent 2px 90px),
+ repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 2px,transparent 2px 90px)"></div>
+<div class="grain"></div>
+{header(r, 'Final', cover=True)}
+<div style="position:absolute;left:64px;right:64px;top:160px">
+ <div style="font-size:{fit(head, 100)}px;font-weight:900;line-height:1.15;white-space:nowrap">{head}</div>
+ <div style="font-size:{fit(sub, 36)}px;white-space:nowrap;margin-top:16px;color:{acc};opacity:.9">{sub}</div></div>
+<div style="position:absolute;left:0;right:0;top:420px;display:flex;flex-direction:column;gap:18px">{bands}</div>
+<div style="position:absolute;left:64px;right:64px;top:880px;font-size:26px;color:rgba(255,255,255,.7);margin-bottom:10px">各局比分　<span style="font-size:22px;opacity:.75">（{short(r, 'away')[0]} - {short(r, 'home')[0]}）</span></div>
+<div style="position:absolute;left:64px;right:64px;top:930px;display:flex;gap:14px">{tiles}</div>
+{footer(r, cover=True)}</div>"""
+
+
 def score_row(name, score, color, win):
     op = "1" if win else ".45"
     return f"""<div style="display:flex;align-items:center;justify-content:space-between;opacity:{op}">
@@ -565,12 +610,14 @@ def period_total_label(r, i):
     return "半場總比分" if p["label"] == "Q2" else narrative.zh_period(p["label"]) + "結束總比分"
 
 
-LAYOUTS = ["split", "paper", "poster"]
+LAYOUTS = ["split", "paper", "poster", "board"]
+
+# Every league has its own cover design, so a post's league is clear from the grid at a glance.
+LEAGUE_LAYOUT = {"tpbl": "poster", "plg": "paper", "tpvl": "split", "tvl-men": "board", "tvl-women": "board"}
 
 
-def pick_layout(r):
-    """Rotate layouts so consecutive posts look different but each game is stable on re-render."""
-    return LAYOUTS[r["game_id"] % len(LAYOUTS)]
+def league_layout(r):
+    return LEAGUE_LAYOUT.get(r.get("league") or "tpbl", "split")     # TPBL results carry no league field
 
 
 def render(result_path, out_dir, art=None, layout="auto"):
@@ -584,7 +631,6 @@ def render(result_path, out_dir, art=None, layout="auto"):
     if volley:
         import volley_narrative
         plan = volley_narrative.plan(r, recent)
-        layout = "split"
     else:
         plan = narrative.plan(r, recent)
     hist.append({"game_id": r["game_id"], "phrases": plan["phrases"]})
@@ -592,19 +638,21 @@ def render(result_path, out_dir, art=None, layout="auto"):
     (pathlib.Path(out_dir) / "plan.json").write_text(json.dumps(
         {"cover": list(plan["cover"]), "periods": [list(x[:2]) for x in plan["periods"]]}, ensure_ascii=False, indent=1), encoding="utf-8")
     hist_path.write_text(json.dumps(hist[-50:], ensure_ascii=False, indent=1), encoding="utf-8")
-    layout = "split" if volley else (pick_layout(r) if layout == "auto" else layout)
-    if layout == "split":
-        if volley:   # compact: cover (has every set's score) + team comparison and top players
-            slides = [cover(r, art)] + ([] if r.get("no_box") else [volley_stats(r)])
-            if any(p.get("raw", {}).get("position") for s_ in ("home", "away") for p in r["box"].get(s_, [])):
-                slides.append(volley_positions(r))
-        else:
-            slides = [cover(r, art)]
+    layout = league_layout(r)
+    if volley and layout not in ("split", "board"):
+        layout = "split"
+    if volley:
+        first = board_cover(r) if layout == "board" else cover(r, art)
+        slides = [first] + ([] if r.get("no_box") else [volley_stats(r)])
+        if any(p.get("raw", {}).get("position") for s_ in ("home", "away") for p in r["box"].get(s_, [])):
+            slides.append(volley_positions(r))
+    elif layout == "split":
+        slides = [cover(r, art)]
     else:
         import themes
         c, q = themes.THEMES[layout]
         slides = [c(r)]
-    if not volley:   # cover (layout rotates) + first half + second half (with OT) + team stats
+    if not volley:   # cover (design per league) + first half + second half (with OT) + team stats
         n = len(r["periods"])
         slides += [half_slide(r, [0, 1], "上半場", "1st Half"), half_slide(r, list(range(2, n)), "下半場", "2nd Half"),
                    basket_stats(r)]

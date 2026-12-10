@@ -69,7 +69,7 @@ def run_results(lookback_days=2):
         folder = OUT / "results" / naming.result_slug(r)
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "data.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
-        layout = render.LAYOUTS[rotation["n"] % len(render.LAYOUTS)]
+        layout = render.league_layout(r)
         os.chdir(ROOT / "render")  # headline history lives next to the renderer
         paths = render.render(str(folder / "data.json"), str(folder), layout=layout)
         os.chdir(ROOT)
@@ -117,7 +117,7 @@ def run_plg_results(posted, rotation, today, lookback_days):
         folder = OUT / "results" / naming.result_slug(r)
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "data.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
-        layout = render.LAYOUTS[rotation["n"] % len(render.LAYOUTS)]
+        layout = render.league_layout(r)
         os.chdir(ROOT / "render")
         paths = render.render(str(folder / "data.json"), str(folder), layout=layout)
         os.chdir(ROOT)
