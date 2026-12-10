@@ -29,7 +29,51 @@ CSS = R.CSS + "".join(R.font_face(n, FS / p, w) for n, p, w in [
 .serif{font-family:'Noto Serif CJK TC',serif}
 .nw{white-space:nowrap}
 """
-LEAGUE_NAME = {"tpbl": "TPBL", "plg": "PLG", "tpvl": "TPVL", "tvl-men": "企業聯賽男子組", "tvl-women": "企業聯賽女子組"}
+LEAGUE_NAME = {"tpbl": "TPBL", "plg": "PLG", "tpvl": "TPVL", "tvl-men": "企業聯賽 男子組", "tvl-women": "企業聯賽 女子組"}
+BAR = 130          # league bar at the bottom of every design; content stays above 1350 - BAR
+
+
+def lum(c):
+    h = c.lstrip("#")
+    r_, g_, b_ = (int(h[i:i + 2], 16) for i in (0, 2, 4))
+    return 0.299 * r_ + 0.587 * g_ + 0.114 * b_
+
+
+def on_light(c):
+    """Team colour usable as text/large numerals on a light page (darken pastel/yellow colours)."""
+    if lum(c) < 150:
+        return c
+    h = c.lstrip("#")
+    k = 150 / lum(c) * .8
+    return "#" + "".join(f"{int(int(h[i:i + 2], 16) * k):02x}" for i in (0, 2, 4))
+
+
+def on_dark(c):
+    """Team colour usable as text on a dark page (lighten deep navy/purple)."""
+    return c if lum(c) > 95 else R._lighten(c, .45)
+
+
+def league_bar(g):
+    base, acc = R.LEAGUE_THEME.get(g["league"], ("#222", "#fff"))
+    return f"""<div style="position:absolute;left:0;right:0;top:0;height:16px;background:{base};z-index:30"></div>
+<div style="position:absolute;left:0;right:0;top:16px;height:6px;background:{acc};z-index:30"></div>
+<div style="position:absolute;left:0;right:0;bottom:0;height:{BAR}px;background:{base};border-top:8px solid {acc};z-index:30;
+ display:flex;align-items:center;justify-content:space-between;padding:0 48px;color:#fff">
+ <div style="display:flex;align-items:baseline;gap:26px">
+  <span class="sans nw" style="font-family:Chakra,'Noto Sans CJK TC';font-weight:900;font-size:{R.fit(g['badge'], 62, 400)}px;color:{acc};letter-spacing:2px">{g['badge']}</span>
+  <span class="sans nw" style="font-size:{40 if len(g['badge']) < 6 else 36}px;font-weight:700">{g['md']}{g['weekday']} 終場</span></div>
+ <span class="nw" style="font-family:Chakra;font-size:32px;letter-spacing:1px;opacity:.9">@pro_sport.taiwan</span></div>"""
+
+
+def short_sub(text, limit=24):
+    """Keep whole clauses until ~24 characters, so the subline stays >= 38 px on one line."""
+    out = ""
+    for part in text.split("　"):
+        nxt = (out + " ・ " + part) if out else part
+        if len(nxt) > limit and out:
+            break
+        out = nxt
+    return out
 
 
 def game(data_path, plan_path):
@@ -56,7 +100,7 @@ def game(data_path, plan_path):
         "league": lg, "badge": LEAGUE_NAME.get(lg, lg.upper()), "volley": volley,
         "date": d.replace("-", "."), "md": f"{int(d[5:7])}/{int(d[8:10])}", "weekday": r.get("weekday", ""),
         "venue": r.get("venue") or "", "att": r.get("attendance"),
-        "head": plan["cover"][0], "sub": plan["cover"][1].replace("　", " ・ "),
+        "head": plan["cover"][0], "sub": short_sub(plan["cover"][1]),
         "away": team("away"), "home": team("home"), "W": team(win), "L": team(lose), "win": win,
         "periods": [(p_["label"], p_["away_pts"], p_["home_pts"], p_["away_total"], p_["home_total"]) for p_ in r["periods"]],
         "star": {"name": p.get("name", ""), "team": R.short(r, s_)[0], "line": line, "pts": p.get(key, 0)},
@@ -89,277 +133,250 @@ def foot_text(g):
     return f"{g['venue']}{att}"
 
 
+
 # ---------------------------------------------------------------- 01 LED scoreboard
 def led(g):
-    dots = "background-image:radial-gradient(circle,rgba(0,0,0,0) 0 2.2px,#050505 2.6px);background-size:7px 7px"
-    amber, red = "#ffb020", "#ff3b2f"
+    dots = "background-image:radial-gradient(circle,rgba(0,0,0,0) 0 2.9px,rgba(6,6,6,.85) 3.2px);background-size:8px 8px"
 
-    def digits(n, col):
-        return f"""<div style="position:relative;display:inline-block;font-family:VT323;font-size:300px;line-height:.78;color:{col};
- text-shadow:0 0 18px {col}aa,0 0 40px {col}55">{n}<div style="position:absolute;inset:0;{dots}"></div></div>"""
+    def digits(n, col, dim):
+        return f"""<div style="position:relative;display:inline-block;font-family:VT323;font-size:220px;line-height:.78;color:{col};opacity:{.45 if dim else 1};
+ text-shadow:0 0 18px {col}aa,0 0 44px {col}66">{n}<div style="position:absolute;inset:0;{dots}"></div></div>"""
     rows = ""
     for s in ("away", "home"):
         t = g[s]
         won = s == g["win"]
-        rows += f"""<div style="display:flex;align-items:center;justify-content:space-between;padding:22px 40px;border-bottom:4px solid #1d1d1d">
- <div style="display:flex;align-items:center;gap:26px"><div style="width:26px;height:110px;background:{t['main']};box-shadow:0 0 22px {t['main']}"></div>
-  <div class="sans nw" style="font-size:96px;font-weight:900;color:{'#fff' if won else '#777'}">{t['short']}</div></div>
- {digits(t['score'], amber if won else '#6b4a10')}</div>"""
-    ls = line_table(g, cell="font-family:VT323;font-size:56px;color:#ffb020;padding:4px 0;",
-                    head_style="font-family:VT323;font-size:40px;color:#7a7a7a",
-                    hi=lambda s, w: "" if w else "color:#6b4a10;")
+        rows += f"""<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 36px;border-bottom:4px solid #222">
+ <div style="display:flex;align-items:center;gap:24px"><div style="width:28px;height:120px;background:{t['main']};box-shadow:0 0 26px {t['main']}"></div>
+  <div class="sans nw" style="font-size:112px;font-weight:900;color:{'#fff' if won else '#8a8a8a'}">{t['short']}</div></div>
+ {digits(t['score'], R._lighten(t['main'], .35), not won)}</div>"""
+    ls = line_table(g, cell="font-family:VT323;font-size:58px;padding:2px 0;color:#9a9a9a;",
+                    head_style="font-family:VT323;font-size:42px;color:#777",
+                    hi=lambda s, w: f"color:{on_dark(g[s]['main'])};" if w else "")
     return f"""<div class="slide" style="background:#0b0b0b">
 <div class="bg" style="background:radial-gradient(ellipse at 50% 0%,#2a2a2a,#0b0b0b 60%)"></div>
-<div style="position:absolute;left:56px;right:56px;top:120px;display:flex;justify-content:space-between;align-items:center">
- <div style="font-family:VT323;font-size:58px;color:{red};letter-spacing:6px;text-shadow:0 0 16px {red}">● FINAL</div>
- <div style="font-family:VT323;font-size:46px;color:#9a9a9a">{g['date']} {g['badge']}</div></div>
-<div style="position:absolute;left:56px;right:56px;top:210px;background:#141414;border:6px solid #2b2b2b;border-radius:18px;
- box-shadow:inset 0 0 60px #000">{rows}<div style="padding:18px 40px 26px">{ls}</div></div>
-<div style="position:absolute;left:56px;right:56px;top:1050px">
- <div class="sans nw" style="font-size:{R.fit(g['head'], 84, 968)}px;font-weight:900">{g['head']}</div>
- <div class="sans nw" style="font-size:{R.fit(g['sub'], 34, 968)}px;color:#bdbdbd;margin-top:12px">{g['sub']}</div></div>
-<div style="position:absolute;left:56px;right:56px;bottom:56px;display:flex;justify-content:space-between;font-family:VT323;font-size:34px;color:#777">
- <span class="sans" style="font-size:24px">{foot_text(g)}</span><span>@PRO_SPORT.TAIWAN  ►</span></div></div>"""
+<div style="position:absolute;left:48px;top:52px;font-family:VT323;font-size:60px;color:#ff3b2f;letter-spacing:6px;text-shadow:0 0 16px #ff3b2f">● FINAL</div>
+<div style="position:absolute;left:48px;right:48px;top:130px;background:#141414;border:6px solid #2b2b2b;border-radius:18px;box-shadow:inset 0 0 60px #000">
+ {rows}<div class="sans" style="padding:14px 36px 20px;font-size:40px;color:#bbb">{ls}</div></div>
+<div style="position:absolute;left:48px;right:48px;top:870px">
+ <div class="sans nw" style="font-size:{R.fit(g['head'], 88, 980)}px;font-weight:900">{g['head']}</div>
+ <div class="sans nw" style="font-size:{max(38, R.fit(g['sub'], 42, 980))}px;color:#cfcfcf;margin-top:14px">{g['sub']}</div>
+ <div class="sans nw" style="font-size:40px;margin-top:26px;color:{on_dark(g['W']['main'])}">★ {g['star']['name']}　{g['star']['line']}</div></div>
+{league_bar(g)}</div>"""
 
 
 # ---------------------------------------------------------------- 02 Swiss
 def swiss(g):
-    red = "#e3241b"
     W, L = g["W"], g["L"]
     nd = max(len(str(W["score"])), len(str(L["score"])))
-    big = 400 if nd < 3 else 290
-    per = "".join(f"""<div style="flex:1;border-left:3px solid #111;padding-left:14px">
-<div style="font-family:Grotesk;font-size:26px;color:#777">{p[0]}</div>
-<div style="font-family:Grotesk;font-size:52px;font-weight:700;line-height:1.1">{p[1]}<br><span style="color:#999">{p[2]}</span></div></div>""" for p in g["periods"])
+    big = 380 if nd < 3 else 290
+    per = "".join(f"""<div style="flex:1;border-left:4px solid #111;padding-left:14px">
+<div style="font-family:Grotesk;font-size:34px;color:#666">{p[0]}</div>
+<div style="font-family:Grotesk;font-size:56px;font-weight:700;line-height:1.1">
+ <span style="color:{on_light(g['away']['main'])}">{p[1]}</span><br><span style="color:{on_light(g['home']['main'])}">{p[2]}</span></div></div>""" for p in g["periods"])
+    num = lambda t, top, dim: f"""<div style="position:absolute;left:52px;top:{top}px;font-family:Grotesk;font-weight:700;font-size:{big}px;line-height:.8;letter-spacing:-14px;color:{on_light(t['main'])};opacity:{.55 if dim else 1}">{t['score']}</div>"""  # noqa: E731
+    name = lambda t, top, lab: f"""<div style="position:absolute;left:{110 + big * .55 * nd:.0f}px;right:52px;top:{top}px"><div class="sans" style="font-size:36px;color:#666">{lab}</div>
+<div class="sans nw" style="font-size:112px;font-weight:900;line-height:1.05;border-bottom:16px solid {t['main']};display:inline-block">{t['short']}</div></div>"""  # noqa: E731
     return f"""<div class="slide" style="background:#f4f3ef;color:#111">
-<div style="position:absolute;left:64px;right:64px;top:64px;display:grid;grid-template-columns:1fr 1fr;font-family:Grotesk;font-size:28px">
- <div>Final / 終場</div><div style="text-align:right">{g['badge']}　{g['date']}</div></div>
-<div style="position:absolute;left:64px;right:64px;top:120px;border-top:10px solid #111"></div>
-<div style="position:absolute;left:64px;top:160px;font-family:Grotesk;font-weight:700;font-size:{big}px;line-height:.8;letter-spacing:-14px;color:{red}">{W['score']}</div>
-<div style="position:absolute;left:64px;top:500px;font-family:Grotesk;font-weight:700;font-size:{big}px;line-height:.8;letter-spacing:-14px;color:#111">{L['score']}</div>
-<div style="position:absolute;left:640px;right:64px;top:176px">
- <div class="sans" style="font-size:30px;color:#777">勝</div><div class="sans nw" style="font-size:96px;font-weight:900;line-height:1.05">{W['short']}</div></div>
-<div style="position:absolute;left:640px;right:64px;top:516px">
- <div class="sans" style="font-size:30px;color:#777">負</div><div class="sans nw" style="font-size:96px;font-weight:900;line-height:1.05;color:#555">{L['short']}</div></div>
-<div style="position:absolute;left:64px;right:64px;top:850px;border-top:3px solid #111;padding-top:24px">
- <div class="sans nw" style="font-size:{R.fit(g['head'], 76)}px;font-weight:900">{g['head']}</div>
- <div class="sans nw" style="font-size:{R.fit(g['sub'], 30)}px;color:#444;margin-top:10px">{g['sub']}</div></div>
-<div style="position:absolute;left:64px;right:64px;top:1080px;display:flex;gap:0">{per}</div>
-<div style="position:absolute;left:64px;right:64px;bottom:48px;display:flex;justify-content:space-between;font-family:Grotesk;font-size:22px;color:#555">
- <span class="sans">{foot_text(g)}</span><span>@pro_sport.taiwan →</span></div></div>"""
+<div style="position:absolute;left:52px;right:52px;top:50px;font-family:Grotesk;font-size:40px;font-weight:700">終場 Final</div>
+<div style="position:absolute;left:52px;right:52px;top:112px;border-top:12px solid #111"></div>
+{num(W, 160, False)}{num(L, 160 + big * .82 + 20, True)}
+{name(W, 175, '勝')}{name(L, 175 + big * .82 + 20, '負')}
+<div style="position:absolute;left:52px;right:52px;top:{160 + 2 * big * .82 + 60:.0f}px;border-top:4px solid #111;padding-top:20px">
+ <div class="sans nw" style="font-size:{R.fit(g['head'], 82, 976)}px;font-weight:900">{g['head']}</div>
+ <div class="sans nw" style="font-size:{max(38, R.fit(g['sub'], 42, 976))}px;color:#333;margin-top:10px">{g['sub']}</div></div>
+<div style="position:absolute;left:52px;right:52px;top:1050px;display:flex">{per}</div>
+{league_bar(g)}</div>"""
 
 
 # ---------------------------------------------------------------- 03 Newspaper front page
 def newspaper(g):
     W, L = g["W"], g["L"]
-    ls = line_table(g, cell="font-family:Playfair;font-size:30px;padding:6px 0;border-bottom:1px solid #bbb;",
-                    head_style="font-family:Playfair;font-size:22px;color:#666;border-bottom:2px solid #111")
+    ls = line_table(g, cell="font-family:Playfair;font-size:44px;padding:4px 0;border-bottom:1px solid #aaa;",
+                    head_style="font-family:Playfair;font-size:32px;color:#555;border-bottom:3px solid #161412",
+                    hi=lambda s, w: f"color:{on_light(g[s]['main'])};font-weight:900;" if w else "color:#777;")
+    row = lambda t, dim: f"""<div style="display:flex;align-items:center;justify-content:space-between;{'color:#7a736a' if dim else ''}">
+ <span style="display:flex;align-items:center;gap:18px"><span style="width:30px;height:96px;background:{t['main']}"></span><span class="serif nw" style="font-size:100px;font-weight:900">{t['short']}</span></span>
+ <span style="font-family:Playfair;font-size:180px;line-height:1;color:{'inherit' if dim else on_light(t['main'])}">{t['score']}</span></div>"""  # noqa: E731
     return f"""<div class="slide" style="background:#efe9dc;color:#161412">
-<div class="bg" style="background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.5),transparent 60%)"></div>
-<div style="position:absolute;left:56px;right:56px;top:56px;text-align:center;border-bottom:3px double #161412;padding-bottom:10px">
- <div class="serif" style="font-size:96px;font-weight:900;letter-spacing:20px">球場日報</div>
- <div style="display:flex;justify-content:space-between;font-family:Playfair;font-size:24px;margin-top:4px">
-  <span>{g['badge']} EDITION</span><span class="serif">{g['date']} {g['weekday']}</span><span>@pro_sport.taiwan</span></div></div>
-<div style="position:absolute;left:56px;right:56px;top:270px">
- <div class="serif nw" style="font-size:{R.fit(g['head'], 116, 968)}px;font-weight:900;line-height:1.1">{g['head']}</div>
- <div class="serif nw" style="font-size:{R.fit(g['sub'], 34, 968)}px;margin-top:14px;color:#3a3530;border-bottom:1px solid #161412;padding-bottom:18px">{g['sub']}</div></div>
-<div style="position:absolute;left:56px;right:56px;top:500px;display:grid;grid-template-columns:1.25fr 1fr;gap:40px">
- <div style="border-right:1px solid #161412;padding-right:36px">
-  <div style="font-family:Playfair;font-size:26px;letter-spacing:4px">FINAL SCORE</div>
-  <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:8px">
-   <span class="serif nw" style="font-size:80px;font-weight:900">{W['short']}</span><span style="font-family:Playfair;font-size:170px;line-height:1">{W['score']}</span></div>
-  <div style="display:flex;align-items:baseline;justify-content:space-between;color:#6b645c">
-   <span class="serif nw" style="font-size:80px;font-weight:900">{L['short']}</span><span style="font-family:Playfair;font-size:170px;line-height:1">{L['score']}</span></div></div>
- <div>
-  <div class="serif" style="font-size:26px;border-bottom:2px solid #161412;padding-bottom:6px">本場焦點</div>
-  <div class="serif nw" style="font-size:58px;font-weight:900;margin-top:16px">{g['star']['name']}</div>
-  <div class="serif" style="font-size:30px;margin-top:6px;line-height:1.5">{g['star']['team']}　{g['star']['line']}</div>
-  <div class="serif" style="font-size:24px;color:#6b645c;margin-top:22px;line-height:1.6">{foot_text(g)}</div></div></div>
-<div style="position:absolute;left:56px;right:56px;top:1000px">{ls}</div>
-<div style="position:absolute;left:56px;right:56px;bottom:44px;border-top:3px double #161412;padding-top:10px;display:flex;justify-content:space-between;font-family:Playfair;font-size:22px">
- <span class="serif">逐{g['unit']}分析與數據 見下頁</span><span>CONTINUED ON P.2 →</span></div></div>"""
+<div style="position:absolute;left:48px;right:48px;top:40px;text-align:center;border-bottom:4px double #161412;padding-bottom:8px">
+ <div class="serif" style="font-size:92px;font-weight:900;letter-spacing:22px;line-height:1.15">球場日報</div>
+ <div class="serif" style="font-size:34px">{g['date']} {g['weekday']}　賽果特刊</div></div>
+<div style="position:absolute;left:48px;right:48px;top:250px">
+ <div class="serif nw" style="font-size:{R.fit(g['head'], 112, 984)}px;font-weight:900;line-height:1.15">{g['head']}</div>
+ <div class="serif nw" style="font-size:{max(38, R.fit(g['sub'], 42, 984))}px;margin-top:10px;color:#3a3530">{g['sub']}</div></div>
+<div style="position:absolute;left:48px;right:48px;top:470px;border-top:2px solid #161412;padding-top:14px">{row(W, False)}{row(L, True)}</div>
+<div style="position:absolute;left:48px;right:48px;top:900px" class="serif">{ls}</div>
+{league_bar(g)}</div>"""
 
 
 # ---------------------------------------------------------------- 04 Japanese sports paper
 def sportspaper(g):
     W, L = g["W"], g["L"]
+    hi, light = W["main"], W["acc"]
     vert = W["short"] + "勝"
+    vs = min(230, 980 // len(vert))
     return f"""<div class="slide" style="background:#fffdf6;color:#111">
-<div style="position:absolute;left:0;right:0;top:0;height:150px;background:#d7001f;display:flex;align-items:center;padding:0 56px;justify-content:space-between">
- <div class="sans" style="font-size:64px;font-weight:900;color:#fff;letter-spacing:6px">{g['badge']}速報</div>
- <div style="font-family:Oswald;font-size:40px;color:#ffe600">{g['date']}</div></div>
-<div style="position:absolute;right:56px;top:190px;writing-mode:vertical-rl;font-size:{min(210, 1000 // len(vert))}px;font-weight:900;line-height:1;
- color:#111;-webkit-text-stroke:2px #111;text-shadow:10px 10px 0 #ffe600">{vert}</div>
-<div style="position:absolute;left:56px;top:200px;width:640px">
- <div style="display:inline-block;background:#111;color:#ffe600;font-size:44px;font-weight:900;padding:6px 20px">終場</div>
- <div style="display:flex;align-items:baseline;gap:20px;margin-top:20px">
-  <span style="font-family:Oswald;font-size:{290 if len(str(W['score'])) < 3 else 210}px;line-height:.85;color:#d7001f">{W['score']}</span>
-  <span style="font-family:Oswald;font-size:100px;color:#111">-</span>
-  <span style="font-family:Oswald;font-size:{200 if len(str(L['score'])) < 3 else 140}px;line-height:.85;color:#111">{L['score']}</span></div>
- <div class="nw" style="font-size:48px;font-weight:900;margin-top:16px">{W['short']} <span style="color:#d7001f">○</span>　{L['short']} <span>●</span></div></div>
-<div style="position:absolute;left:56px;top:660px;width:740px;background:#111;color:#fff;padding:24px 28px;transform:rotate(-2deg)">
- <div class="nw" style="font-size:{R.fit(g['head'], 76, 690)}px;font-weight:900;line-height:1.15">{g['head']}</div></div>
-<div style="position:absolute;left:56px;top:860px;width:740px;border-left:16px solid #ffe600;padding-left:22px">
- <div style="font-size:30px;color:#d7001f;font-weight:900">殊勳</div>
- <div class="nw" style="font-size:72px;font-weight:900;line-height:1.1">{g['star']['name']}</div>
- <div style="font-size:32px;margin-top:6px">{g['star']['line']}</div></div>
-<div style="position:absolute;left:56px;width:740px;top:1110px;font-size:{R.fit(g['sub'], 30, 740)}px;line-height:1.5;color:#333" class="nw">{g['sub']}</div>
-<div style="position:absolute;left:0;right:0;bottom:0;height:90px;background:#111;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 56px;font-size:24px">
- <span>{foot_text(g)}</span><span style="font-family:Oswald;font-size:30px;color:#ffe600">@pro_sport.taiwan ▶</span></div></div>"""
+<div style="position:absolute;left:0;right:0;top:22px;height:130px;background:{hi};display:flex;align-items:center;padding:0 48px">
+ <div class="sans" style="font-size:72px;font-weight:900;color:{W['ink']};letter-spacing:8px">終場速報</div></div>
+<div style="position:absolute;right:40px;top:185px;writing-mode:vertical-rl;font-size:{vs}px;font-weight:900;line-height:1;
+ color:#111;text-shadow:10px 10px 0 {light}">{vert}</div>
+<div style="position:absolute;left:48px;top:190px;width:{1000 - vs - 80}px">
+ <div style="display:flex;align-items:baseline;gap:16px">
+  <span style="font-family:Oswald;font-size:{280 if len(str(W['score'])) < 3 else 210}px;line-height:.85;color:{on_light(hi)}">{W['score']}</span>
+  <span style="font-family:Oswald;font-size:100px">-</span>
+  <span style="font-family:Oswald;font-size:{190 if len(str(L['score'])) < 3 else 140}px;line-height:.85;color:{on_light(L['main'])}">{L['score']}</span></div>
+ <div class="sans nw" style="font-size:64px;font-weight:900;margin-top:18px">{W['short']}<span style="color:{on_light(hi)}">○</span>　{L['short']}●</div></div>
+<div style="position:absolute;left:40px;top:620px;width:{1000 - vs - 40}px;background:#111;color:#fff;padding:22px 26px;transform:rotate(-2deg)">
+ <div class="sans nw" style="font-size:{R.fit(g['head'], 80, 1000 - vs - 100)}px;font-weight:900;line-height:1.15">{g['head']}</div></div>
+<div style="position:absolute;left:48px;top:830px;right:48px;border-left:18px solid {hi};padding-left:24px">
+ <div class="sans" style="font-size:40px;color:{on_light(hi)};font-weight:900">殊勳</div>
+ <div class="sans nw" style="font-size:84px;font-weight:900;line-height:1.1">{g['star']['name']}</div>
+ <div class="sans nw" style="font-size:42px;margin-top:4px">{g['star']['line']}</div></div>
+<div class="sans nw" style="position:absolute;left:48px;right:48px;top:1120px;font-size:{max(38, R.fit(g['sub'], 42, 984))}px;color:#333">{g['sub']}</div>
+{league_bar(g)}</div>"""
 
 
 # ---------------------------------------------------------------- 05 Neo-brutalist
 def brutal(g):
     W, L = g["W"], g["L"]
-    lime = "#c6ff3d"
     box = "border:6px solid #111;box-shadow:14px 14px 0 #111"
     return f"""<div class="slide" style="background:#f1efe8;color:#111">
-<div style="position:absolute;left:52px;top:56px;{box};background:{lime};padding:8px 22px;font-family:Archivo;font-size:40px">FINAL</div>
-<div style="position:absolute;right:66px;top:56px;{box};background:#fff;padding:10px 22px;font-family:Archivo;font-size:32px">{g['badge']} · {g['md']}</div>
-<div style="position:absolute;left:52px;right:66px;top:200px;{box};background:#fff;padding:24px 30px">
- <div class="sans nw" style="font-size:{R.fit(g['head'], 88, 900)}px;font-weight:900;line-height:1.1">{g['head']}</div></div>
-<div style="position:absolute;left:52px;width:600px;top:420px;{box};background:{W['main']};color:{W['ink']};height:330px;padding:20px 30px">
- <div class="sans nw" style="font-size:80px;font-weight:900">{W['short']}</div>
- <div style="font-family:Archivo;font-size:200px;line-height:.9;position:absolute;right:30px;bottom:10px">{W['score']}</div></div>
-<div style="position:absolute;left:52px;width:600px;top:790px;{box};background:#fff;height:250px;padding:20px 30px;color:#555">
- <div class="sans nw" style="font-size:64px;font-weight:900">{L['short']}</div>
- <div style="font-family:Archivo;font-size:150px;line-height:.9;position:absolute;right:30px;bottom:10px">{L['score']}</div></div>
-<div style="position:absolute;left:700px;right:66px;top:420px;{box};background:#111;color:#fff;height:620px;padding:26px">
- <div style="font-family:Archivo;font-size:28px;color:{lime}">MVP</div>
- <div class="sans" style="font-size:58px;font-weight:900;line-height:1.1;margin-top:10px">{g['star']['name']}</div>
- <div style="font-family:Archivo;font-size:150px;color:{lime};line-height:1;margin-top:20px">{g['star']['pts']}</div>
- <div class="sans" style="font-size:30px">分</div>
- <div class="sans" style="font-size:24px;color:#bbb;margin-top:30px;line-height:1.5">{g['star']['line']}</div></div>
-<div style="position:absolute;left:52px;right:66px;top:1090px;font-size:{R.fit(g['sub'], 30, 960)}px" class="sans nw">{g['sub']}</div>
-<div style="position:absolute;left:52px;right:66px;bottom:52px;display:flex;justify-content:space-between;font-family:Archivo;font-size:24px">
- <span class="sans">{foot_text(g)}</span><span>SWIPE →</span></div></div>"""
+<div style="position:absolute;left:44px;top:52px;{box};background:{W['acc']};padding:6px 24px;font-family:Archivo;font-size:48px">FINAL 終場</div>
+<div style="position:absolute;left:44px;right:58px;top:180px;{box};background:#fff;padding:20px 28px">
+ <div class="sans nw" style="font-size:{R.fit(g['head'], 88, 910)}px;font-weight:900;line-height:1.15">{g['head']}</div></div>
+<div style="position:absolute;left:44px;width:620px;top:400px;{box};background:{W['main']};color:{W['ink']};height:360px;padding:18px 28px">
+ <div class="sans nw" style="font-size:108px;font-weight:900">{W['short']}</div>
+ <div style="font-family:Archivo;font-size:210px;line-height:.9;position:absolute;right:26px;bottom:14px">{W['score']}</div></div>
+<div style="position:absolute;left:44px;width:620px;top:800px;{box};background:{L['main']};color:{L['ink']};height:280px;padding:18px 28px">
+ <div class="sans nw" style="font-size:92px;font-weight:900;opacity:.85">{L['short']}</div>
+ <div style="font-family:Archivo;font-size:160px;line-height:.9;position:absolute;right:26px;bottom:14px;opacity:.85">{L['score']}</div>
+ <div style="position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.18) 0 6px,transparent 6px 22px)"></div></div>
+<div style="position:absolute;left:706px;right:58px;top:400px;{box};background:#111;color:#fff;height:680px;padding:24px">
+ <div style="font-family:Archivo;font-size:40px;color:{W['acc']}">MVP</div>
+ <div class="sans" style="font-size:66px;font-weight:900;line-height:1.1;margin-top:8px">{g['star']['name']}</div>
+ <div style="font-family:Archivo;font-size:170px;color:{W['acc']};line-height:1;margin-top:20px">{g['star']['pts']}</div>
+ <div class="sans" style="font-size:44px">分</div>
+ <div class="sans" style="font-size:36px;color:#ccc;margin-top:24px;line-height:1.4">{g['star']['line'].split(' ', 1)[-1] if not g['volley'] else g['star']['line'].split('（')[-1].rstrip('）')}</div></div>
+<div class="sans nw" style="position:absolute;left:44px;right:58px;top:1135px;font-size:{max(38, R.fit(g['sub'], 42, 976))}px">{g['sub']}</div>
+{league_bar(g)}</div>"""
 
 
-# ---------------------------------------------------------------- 06 Broadcast lower third
+# ---------------------------------------------------------------- 06 Broadcast score bar
 def broadcast(g):
     a, h = g["away"], g["home"]
-    bar = lambda t, al: f"""<div style="flex:1;display:flex;align-items:center;justify-content:{al};gap:24px;background:linear-gradient(180deg,{t['main']},{R._lighten(t['main'], -0.0) if False else t['main']}cc);
- padding:0 34px;height:150px;color:{t['ink']}"><span class="sans nw" style="font-size:72px;font-weight:900">{t['short']}</span></div>"""  # noqa: E731
+    bar = lambda t, al: f"""<div style="flex:1 1 0;min-width:0;overflow:hidden;display:flex;align-items:center;justify-content:{al};background:{t['main']};padding:0 24px;height:170px;color:{t['ink']}">
+<span class="sans nw" style="font-size:{R.fit(t['short'], 92, 250)}px;font-weight:900">{t['short']}</span></div>"""  # noqa: E731
     return f"""<div class="slide" style="background:#05070d">
-<div class="bg" style="background:radial-gradient(ellipse at 50% 35%,#24324f 0,#05070d 65%)"></div>
+<div class="bg" style="background:radial-gradient(ellipse at 50% 30%,{a['main']}55 0,transparent 55%),radial-gradient(ellipse at 50% 70%,{h['main']}44 0,transparent 55%),#05070d"></div>
 <div class="bg" style="background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 2px,transparent 2px 6px)"></div>
-<div style="position:absolute;left:0;right:0;top:250px;text-align:center;font-family:Oswald;font-size:46px;letter-spacing:14px;color:#9fb3d9">{g['badge']}  ·  FINAL</div>
-<div style="position:absolute;left:60px;right:60px;top:330px;display:flex;align-items:stretch;box-shadow:0 30px 80px rgba(0,0,0,.6)">
+<div style="position:absolute;left:0;right:0;top:120px;text-align:center;font-family:Oswald;font-size:56px;letter-spacing:16px;color:#dfe6f5">FINAL · 終場</div>
+<div style="position:absolute;left:36px;right:36px;top:230px;display:flex;align-items:stretch;box-shadow:0 30px 80px rgba(0,0,0,.6)">
  {bar(a, 'flex-start')}
- <div style="display:flex;align-items:center;gap:22px;background:#0d1220;padding:0 30px;font-family:Oswald;font-size:120px;color:#fff;border-top:6px solid #fff">
+ <div style="display:flex;align-items:center;gap:16px;background:#0d1220;padding:0 18px;font-family:Oswald;font-size:{120 if max(len(str(a['score'])), len(str(h['score']))) < 3 else 104}px;color:#fff;border-top:8px solid #fff;flex:none">
   <span style="opacity:{1 if g['win'] == 'away' else .5}">{a['score']}</span><span style="font-size:60px;opacity:.4">–</span><span style="opacity:{1 if g['win'] == 'home' else .5}">{h['score']}</span></div>
  {bar(h, 'flex-end')}</div>
-<div style="position:absolute;left:60px;right:60px;top:480px;display:flex;justify-content:center">
- <div style="background:#fff;color:#05070d;font-family:Oswald;font-size:34px;letter-spacing:8px;padding:6px 30px">FINAL / 終場</div></div>
-<div style="position:absolute;left:60px;right:60px;top:600px;text-align:center">
- <div class="sans nw" style="font-size:{R.fit(g['head'], 84, 960)}px;font-weight:900">{g['head']}</div>
- <div class="sans nw" style="font-size:{R.fit(g['sub'], 32, 960)}px;color:#b8c4dc;margin-top:12px">{g['sub']}</div></div>
-<div style="position:absolute;left:60px;right:60px;top:840px">
- {line_table(g, cell="font-family:Oswald;font-size:40px;color:#fff;padding:10px 0;background:rgba(255,255,255,.05);border-bottom:2px solid #05070d;",
-             head_style="font-family:Oswald;font-size:28px;color:#9fb3d9;padding-bottom:8px", hi=lambda s, w: "" if w else "color:#7a88a6;")}</div>
-<div style="position:absolute;left:0;right:0;bottom:0;height:80px;background:#e10600;display:flex;align-items:center;justify-content:space-between;padding:0 60px">
- <span class="sans" style="font-size:24px">{foot_text(g)}</span><span style="font-family:Oswald;font-size:30px;letter-spacing:3px">@PRO_SPORT.TAIWAN ›</span></div></div>"""
+<div style="position:absolute;left:48px;right:48px;top:480px;text-align:center">
+ <div class="sans nw" style="font-size:{R.fit(g['head'], 90, 984)}px;font-weight:900">{g['head']}</div>
+ <div class="sans nw" style="font-size:{max(38, R.fit(g['sub'], 42, 984))}px;color:#c9d3e6;margin-top:14px">{g['sub']}</div></div>
+<div class="sans" style="position:absolute;left:48px;right:48px;top:740px;font-size:44px;color:#fff">
+ {line_table(g, cell="font-family:Oswald;font-size:50px;color:#8f9ab3;padding:12px 0;background:rgba(255,255,255,.06);border-bottom:3px solid #05070d;",
+             head_style="font-family:Oswald;font-size:36px;color:#c9d3e6;padding-bottom:8px", hi=lambda s, w: f"color:{on_dark(g[s]['main'])};" if w else "")}</div>
+<div class="sans nw" style="position:absolute;left:48px;right:48px;top:1080px;text-align:center;font-size:42px;color:#fff">★ {g['star']['name']}　{g['star']['line']}</div>
+{league_bar(g)}</div>"""
 
 
 # ---------------------------------------------------------------- 07 Ticket stub
 def ticket(g):
     W, L = g["W"], g["L"]
-    perf = "background:radial-gradient(circle at 50% 50%,#1c1c22 0 12px,transparent 13px) 0 0/40px 40px repeat-y"
-    return f"""<div class="slide" style="background:#1c1c22">
-<div class="bg" style="background:repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 20px,transparent 20px 40px)"></div>
-<div style="position:absolute;left:70px;right:70px;top:150px;height:1050px;background:#f6efe0;border-radius:26px;color:#1c1c22;overflow:hidden;transform:rotate(-1.5deg);box-shadow:0 40px 80px rgba(0,0,0,.5)">
- <div style="height:120px;background:{W['main']};color:{W['ink']};display:flex;align-items:center;justify-content:space-between;padding:0 50px">
-  <span style="font-family:Plex;font-size:34px;letter-spacing:6px">ADMIT ONE · FINAL</span><span style="font-family:Plex;font-size:30px">{g['badge']}</span></div>
- <div style="padding:40px 50px">
-  <div style="font-family:Plex;font-size:26px;color:#777">MATCH / 賽事</div>
-  <div class="sans nw" style="font-size:{R.fit(g['head'], 78, 840)}px;font-weight:900;margin-top:6px">{g['head']}</div>
-  <div style="display:grid;grid-template-columns:1fr auto;row-gap:6px;margin-top:40px;align-items:baseline">
-   <span class="sans nw" style="font-size:90px;font-weight:900">{W['short']}</span><span style="font-family:Bebas;font-size:200px;line-height:.85;color:{W['main']}">{W['score']}</span>
-   <span class="sans nw" style="font-size:90px;font-weight:900;color:#8a8478">{L['short']}</span><span style="font-family:Bebas;font-size:200px;line-height:.85;color:#8a8478">{L['score']}</span></div>
- </div>
- <div style="position:absolute;left:0;right:0;top:760px;height:26px;{perf.replace('repeat-y', 'repeat-x')}"></div>
- <div style="position:absolute;left:50px;right:50px;top:810px;display:grid;grid-template-columns:repeat(3,1fr);font-family:Plex;font-size:24px;color:#777;row-gap:4px">
-  <span>DATE</span><span>VENUE</span><span>MVP</span>
-  <span style="font-size:36px;color:#1c1c22">{g['md']}{g['weekday']}</span>
-  <span class="sans nw" style="font-size:28px;color:#1c1c22;overflow:hidden">{g['venue'][:8]}</span>
-  <span class="sans nw" style="font-size:32px;color:#1c1c22;font-weight:900">{g['star']['name']}</span></div>
- <div style="position:absolute;left:50px;right:50px;bottom:40px;height:70px;background:repeating-linear-gradient(90deg,#1c1c22 0 4px,transparent 4px 7px,#1c1c22 7px 9px,transparent 9px 15px)"></div>
+    return f"""<div class="slide" style="background:{L['main']}">
+<div class="bg" style="background:linear-gradient(160deg,{W['main']} 0 45%,{L['main']} 45%)"></div>
+<div class="bg" style="background:repeating-linear-gradient(135deg,rgba(0,0,0,.08) 0 20px,transparent 20px 40px)"></div>
+<div style="position:absolute;left:56px;right:56px;top:80px;height:1060px;background:#f8f2e4;border-radius:26px;color:#1c1c22;overflow:hidden;transform:rotate(-1.5deg);box-shadow:0 40px 80px rgba(0,0,0,.45)">
+ <div style="height:130px;background:{W['main']};color:{W['ink']};display:flex;align-items:center;padding:0 46px">
+  <span style="font-family:Plex;font-size:44px;letter-spacing:6px">ADMIT ONE · 終場</span></div>
+ <div style="padding:34px 46px">
+  <div class="sans nw" style="font-size:{R.fit(g['head'], 80, 870)}px;font-weight:900">{g['head']}</div>
+  <div style="display:grid;grid-template-columns:1fr auto;margin-top:30px;align-items:center">
+   <span class="sans nw" style="font-size:112px;font-weight:900">{W['short']}</span><span style="font-family:Bebas;font-size:230px;line-height:.85;color:{on_light(W['main'])}">{W['score']}</span>
+   <span class="sans nw" style="font-size:112px;font-weight:900;color:#8a8478">{L['short']}</span><span style="font-family:Bebas;font-size:230px;line-height:.85;color:{on_light(L['main'])};opacity:.6">{L['score']}</span></div></div>
+ <div style="position:absolute;left:0;right:0;top:770px;border-top:8px dashed #1c1c22;opacity:.5"></div>
+ <div style="position:absolute;left:46px;right:46px;top:800px;display:grid;grid-template-columns:1fr 1.6fr;font-family:Plex;font-size:32px;color:#777;row-gap:2px">
+  <span>DATE</span><span>MVP</span>
+  <span class="sans" style="font-size:50px;color:#1c1c22;font-weight:900">{g['md']}</span>
+  <span class="sans nw" style="font-size:50px;color:#1c1c22;font-weight:900">{g['star']['name']} {g['star']['pts']}分</span></div>
+ <div style="position:absolute;left:46px;right:46px;bottom:36px;height:90px;background:repeating-linear-gradient(90deg,#1c1c22 0 5px,transparent 5px 9px,#1c1c22 9px 11px,transparent 11px 18px)"></div>
 </div>
-<div style="position:absolute;left:70px;right:70px;bottom:60px;display:flex;justify-content:space-between;font-family:Plex;font-size:24px;color:#bbb">
- <span class="sans nw">{g['sub'][:30]}</span><span>@pro_sport.taiwan →</span></div></div>"""
+{league_bar(g)}</div>"""
 
 
 # ---------------------------------------------------------------- 08 Risograph
 def riso(g):
     W, L = g["W"], g["L"]
-    pink, blue = "#ff48b0", "#0078bf"
-    grain = "background-image:radial-gradient(rgba(0,0,0,.18) 1px,transparent 1.3px);background-size:5px 5px"
+    c1, c2 = W["main"], L["main"]
+    grain = "background-image:radial-gradient(rgba(0,0,0,.2) 1px,transparent 1.3px);background-size:5px 5px"
     return f"""<div class="slide" style="background:#f7f1e3;color:#1a1a1a">
-<div class="bg" style="{grain};opacity:.6"></div>
-<div style="position:absolute;left:-60px;top:120px;width:620px;height:620px;border-radius:50%;background:{pink};mix-blend-mode:multiply;opacity:.9"></div>
-<div style="position:absolute;right:-90px;top:330px;width:560px;height:560px;background:{blue};mix-blend-mode:multiply;opacity:.85;transform:rotate(12deg)"></div>
-<div style="position:absolute;left:60px;top:200px;font-family:Bungee;font-size:330px;line-height:.85;color:{blue};mix-blend-mode:multiply">{W['score']}</div>
-<div style="position:absolute;left:68px;top:206px;font-family:Bungee;font-size:330px;line-height:.85;color:{pink};mix-blend-mode:multiply;opacity:.8">{W['score']}</div>
-<div style="position:absolute;right:60px;top:560px;font-family:Bungee;font-size:220px;line-height:.85;color:#1a1a1a;mix-blend-mode:multiply;opacity:.75">{L['score']}</div>
-<div style="position:absolute;left:60px;top:90px;font-family:Bungee;font-size:36px;color:{blue}">{g['badge']} · FINAL · {g['md']}</div>
-<div style="position:absolute;left:60px;top:500px;font-size:96px;font-weight:900;mix-blend-mode:multiply" class="nw">{W['short']}</div>
-<div style="position:absolute;right:60px;top:820px;font-size:72px;font-weight:900;mix-blend-mode:multiply;color:#333" class="nw">{L['short']}</div>
-<div style="position:absolute;left:60px;right:60px;top:960px;background:#1a1a1a;color:#f7f1e3;padding:20px 26px">
- <div class="nw" style="font-size:{R.fit(g['head'], 70, 900)}px;font-weight:900">{g['head']}</div>
- <div class="nw" style="font-size:{R.fit(g['sub'], 28, 900)}px;margin-top:8px;color:{pink}">{g['sub']}</div></div>
-<div style="position:absolute;left:60px;right:60px;bottom:52px;display:flex;justify-content:space-between;font-family:Bungee;font-size:24px;color:{blue}">
- <span class="sans" style="color:#333">{foot_text(g)}</span><span>@PRO_SPORT.TAIWAN →</span></div></div>"""
+<div style="position:absolute;left:-80px;top:90px;width:660px;height:660px;border-radius:50%;background:{c1};mix-blend-mode:multiply;opacity:.92"></div>
+<div style="position:absolute;right:-100px;top:330px;width:580px;height:580px;background:{c2};mix-blend-mode:multiply;opacity:.8;transform:rotate(12deg)"></div>
+<div class="bg" style="{grain};opacity:.7"></div>
+<div style="position:absolute;left:52px;top:110px;font-family:Bungee;font-size:{330 if len(str(W['score'])) < 3 else 250}px;line-height:.85;color:#1a1a1a;mix-blend-mode:multiply">{W['score']}</div>
+<div style="position:absolute;left:60px;top:116px;font-family:Bungee;font-size:{330 if len(str(W['score'])) < 3 else 250}px;line-height:.85;color:{c2};mix-blend-mode:multiply;opacity:.55">{W['score']}</div>
+<div class="sans nw" style="position:absolute;left:52px;top:430px;font-size:120px;font-weight:900;mix-blend-mode:multiply">{W['short']}</div>
+<div style="position:absolute;right:52px;top:600px;font-family:Bungee;font-size:200px;line-height:.85;color:#1a1a1a;mix-blend-mode:multiply;opacity:.75;text-align:right">{L['score']}</div>
+<div class="sans nw" style="position:absolute;right:52px;top:790px;font-size:100px;font-weight:900;mix-blend-mode:multiply;opacity:.8">{L['short']}</div>
+<div style="position:absolute;left:44px;right:44px;top:950px;background:#1a1a1a;color:#f7f1e3;padding:20px 26px">
+ <div class="sans nw" style="font-size:{R.fit(g['head'], 80, 940)}px;font-weight:900">{g['head']}</div>
+ <div class="sans nw" style="font-size:{max(38, R.fit(g['sub'], 42, 940))}px;margin-top:8px;color:{W['acc']}">{g['sub']}</div></div>
+{league_bar(g)}</div>"""
 
 
 # ---------------------------------------------------------------- 09 Chart as hero
 def chart(g):
     a, h = g["away"], g["home"]
+    ca, ch = on_dark(a["main"]), on_dark(h["main"])
     per = g["periods"]
-    W_, H_ = 952, 470
-    if g["volley"]:   # set-by-set margin bars
+    W_, H_ = 984, 420
+    if g["volley"]:
         mx = max(abs(p[1] - p[2]) for p in per) or 1
         bw = W_ / len(per)
-        svg = ""
+        svg = f'<line x1="0" x2="{W_}" y1="{H_ / 2}" y2="{H_ / 2}" stroke="#666" stroke-width="3"/>'
         for i, p in enumerate(per):
             m = p[1] - p[2]
-            col = a["main"] if m > 0 else h["main"]
-            bh = abs(m) / mx * (H_ / 2 - 40)
+            col = ca if m > 0 else ch
+            bh = abs(m) / mx * (H_ / 2 - 60)
             y = H_ / 2 - bh if m > 0 else H_ / 2
-            svg += (f'<rect x="{i * bw + 30:.0f}" y="{y:.0f}" width="{bw - 60:.0f}" height="{max(bh, 4):.0f}" fill="{col}"/>'
-                    f'<text x="{i * bw + bw / 2:.0f}" y="{(y - 14) if m > 0 else (y + bh + 44):.0f}" text-anchor="middle" font-family="Oswald" font-size="38" fill="#fff">{p[1]}-{p[2]}</text>')
-        svg += f'<line x1="0" x2="{W_}" y1="{H_ / 2}" y2="{H_ / 2}" stroke="#555" stroke-width="2"/>'
+            svg += (f'<rect x="{i * bw + 24:.0f}" y="{y:.0f}" width="{bw - 48:.0f}" height="{max(bh, 6):.0f}" fill="{col}"/>'
+                    f'<text x="{i * bw + bw / 2:.0f}" y="{(y - 14) if m > 0 else (y + bh + 50):.0f}" text-anchor="middle" font-family="Oswald" font-size="46" fill="#fff">{p[1]}-{p[2]}</text>')
         cap = f"每局分差　上：{a['short']}　下：{h['short']}"
-    else:   # cumulative margin after each quarter
+    else:
         pts = [0] + [p[3] - p[4] for p in per]
         mx = max(abs(x) for x in pts) or 1
-        xs = [i * W_ / (len(pts) - 1) for i in range(len(pts))]
-        ys = [H_ / 2 - v / mx * (H_ / 2 - 40) for v in pts]
+        xs = [i * (W_ - 30) / (len(pts) - 1) + 10 for i in range(len(pts))]
+        ys = [H_ / 2 - v / mx * (H_ / 2 - 50) for v in pts]
         path = " ".join(f"{'M' if i == 0 else 'L'}{x:.0f},{y:.0f}" for i, (x, y) in enumerate(zip(xs, ys)))
-        area = path + f" L{W_},{H_ / 2} L0,{H_ / 2} Z"
+        area = path + f" L{xs[-1]:.0f},{H_ / 2} L{xs[0]:.0f},{H_ / 2} Z"
         svg = (f'<defs><clipPath id="up"><rect x="0" y="0" width="{W_}" height="{H_ / 2}"/></clipPath>'
                f'<clipPath id="dn"><rect x="0" y="{H_ / 2}" width="{W_}" height="{H_ / 2}"/></clipPath></defs>'
-               f'<path d="{area}" fill="{a["main"]}" opacity=".55" clip-path="url(#up)"/><path d="{area}" fill="{h["main"]}" opacity=".55" clip-path="url(#dn)"/>'
-               f'<line x1="0" x2="{W_}" y1="{H_ / 2}" y2="{H_ / 2}" stroke="#666" stroke-width="2"/>'
-               f'<path d="{path}" fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round"/>')
+               f'<path d="{area}" fill="{ca}" opacity=".7" clip-path="url(#up)"/><path d="{area}" fill="{ch}" opacity=".7" clip-path="url(#dn)"/>'
+               f'<line x1="0" x2="{W_}" y1="{H_ / 2}" y2="{H_ / 2}" stroke="#777" stroke-width="3"/>'
+               f'<path d="{path}" fill="none" stroke="#fff" stroke-width="8" stroke-linejoin="round"/>')
         for i, p in enumerate(per):
-            svg += f'<text x="{xs[i + 1]:.0f}" y="{H_ - 6}" text-anchor="{"end" if i == len(per) - 1 else "middle"}" font-family="Oswald" font-size="30" fill="#888">{p[0]}</text>'
-            svg += f'<circle cx="{xs[i + 1]:.0f}" cy="{ys[i + 1]:.0f}" r="11" fill="#fff"/>'
-        cap = f"各節結束時分差　上方：{a['short']}領先　下方：{h['short']}領先"
+            svg += f'<circle cx="{xs[i + 1]:.0f}" cy="{ys[i + 1]:.0f}" r="12" fill="#fff"/>'
+            svg += f'<text x="{xs[i + 1]:.0f}" y="{ys[i + 1] + (-26 if pts[i + 1] >= 0 else 56):.0f}" text-anchor="middle" font-family="Oswald" font-size="40" fill="#fff">{"+" if pts[i + 1] > 0 else ""}{pts[i + 1]}</text>'
+        cap = f"各{g['unit']}結束分差　上方 {a['short']} 領先・下方 {h['short']} 領先"
     return f"""<div class="slide" style="background:#101114">
-<div style="position:absolute;left:64px;right:64px;top:100px;display:flex;justify-content:space-between;font-family:Oswald;font-size:30px;color:#888;letter-spacing:4px">
- <span>FINAL · {g['badge']}</span><span>{g['date']}</span></div>
-<div style="position:absolute;left:64px;right:64px;top:160px">
- <div class="sans nw" style="font-size:{R.fit(g['head'], 92)}px;font-weight:900">{g['head']}</div>
- <div class="sans nw" style="font-size:{R.fit(g['sub'], 32)}px;color:#aaa;margin-top:10px">{g['sub']}</div></div>
-<div style="position:absolute;left:64px;right:64px;top:380px;display:flex;justify-content:space-between;align-items:baseline">
- <div><span class="sans" style="font-size:54px;font-weight:900;color:{a['acc']}">{a['short']}</span>
-  <span style="font-family:Oswald;font-size:110px;margin-left:14px">{a['score']}</span></div>
- <div style="text-align:right"><span style="font-family:Oswald;font-size:110px;margin-right:14px">{h['score']}</span>
-  <span class="sans" style="font-size:54px;font-weight:900;color:{h['acc']}">{h['short']}</span></div></div>
-<svg style="position:absolute;left:64px;top:560px" width="{W_}" height="{H_}" viewBox="0 0 {W_} {H_}">{svg}</svg>
-<div class="sans" style="position:absolute;left:64px;top:1050px;font-size:26px;color:#888">{cap}</div>
-<div style="position:absolute;left:64px;right:64px;bottom:52px;display:flex;justify-content:space-between;font-size:24px;color:#888;border-top:2px solid #333;padding-top:18px">
- <span class="sans">{foot_text(g)}</span><span style="font-family:Oswald;letter-spacing:3px;color:#fff">@PRO_SPORT.TAIWAN →</span></div></div>"""
+<div style="position:absolute;left:48px;right:48px;top:60px">
+ <div class="sans nw" style="font-size:{R.fit(g['head'], 92, 984)}px;font-weight:900">{g['head']}</div>
+ <div class="sans nw" style="font-size:{max(38, R.fit(g['sub'], 42, 984))}px;color:#bbb;margin-top:10px">{g['sub']}</div></div>
+<div style="position:absolute;left:48px;right:48px;top:280px;display:flex;justify-content:space-between;align-items:center">
+ <div style="display:flex;align-items:center;gap:20px"><span style="width:24px;height:130px;background:{a['main']}"></span><div>
+  <div class="sans nw" style="font-size:96px;font-weight:900;color:{ca};line-height:1">{a['short']}</div>
+  <div style="font-family:Oswald;font-size:150px;line-height:1;opacity:{1 if g['win'] == 'away' else .5}">{a['score']}</div></div></div>
+ <div style="display:flex;align-items:center;gap:20px;text-align:right"><div>
+  <div class="sans nw" style="font-size:96px;font-weight:900;color:{ch};line-height:1">{h['short']}</div>
+  <div style="font-family:Oswald;font-size:150px;line-height:1;opacity:{1 if g['win'] == 'home' else .5}">{h['score']}</div></div><span style="width:24px;height:130px;background:{h['main']}"></span></div></div>
+<svg style="position:absolute;left:48px;top:640px;overflow:visible" width="{W_}" height="{H_}" viewBox="0 0 {W_} {H_}">{svg}</svg>
+<div class="sans nw" style="position:absolute;left:48px;top:1090px;font-size:38px;color:#aaa">{cap}</div>
+{league_bar(g)}</div>"""
 
 
 # ---------------------------------------------------------------- 10 Minimal big type
@@ -367,105 +384,98 @@ def minimal(g):
     W, L = g["W"], g["L"]
     big = int(min(520, 1000 / ((len(str(W["score"])) + len(str(L["score"])) + 0.6) * 0.46)))
     return f"""<div class="slide" style="background:{W['main']};color:{W['ink']}">
-<div style="position:absolute;left:64px;top:90px;font-family:Grotesk;font-size:30px;letter-spacing:3px;opacity:.8">{g['badge']} — FINAL — {g['date']}</div>
-<div style="position:absolute;left:40px;right:40px;top:170px;font-family:Anton;font-size:{big}px;line-height:.9;letter-spacing:-6px;text-align:center;height:520px;display:flex;align-items:center;justify-content:center">{W['score']}<span style="opacity:.35">:</span>{L['score']}</div>
-<div style="position:absolute;left:64px;right:64px;top:700px;display:flex;justify-content:space-between" class="sans">
- <span class="nw" style="font-size:84px;font-weight:900">{W['short']}</span><span class="nw" style="font-size:84px;font-weight:900;opacity:.5">{L['short']}</span></div>
-<div style="position:absolute;left:64px;right:64px;top:960px" class="sans">
- <div class="nw" style="font-size:{R.fit(g['head'], 64)}px;font-weight:900">{g['head']}</div>
- <div class="nw" style="font-size:{R.fit(g['sub'], 28)}px;margin-top:10px;opacity:.8">{g['sub']}</div></div>
-<div style="position:absolute;left:64px;right:64px;bottom:56px;display:flex;justify-content:space-between;font-family:Grotesk;font-size:22px;opacity:.75">
- <span class="sans">{foot_text(g)}</span><span>@pro_sport.taiwan →</span></div></div>"""
+<div style="position:absolute;right:0;top:22px;width:300px;bottom:{BAR}px;background:{L['main']}"></div>
+<div style="position:absolute;left:30px;right:30px;top:130px;font-family:Anton;font-size:{big}px;line-height:.9;letter-spacing:-6px;height:560px;display:flex;align-items:center;justify-content:center;
+ text-shadow:0 10px 40px rgba(0,0,0,.25)">{W['score']}<span style="opacity:.4">:</span>{L['score']}</div>
+<div style="position:absolute;left:52px;right:52px;top:720px;display:flex;justify-content:space-between" class="sans">
+ <span class="nw" style="font-size:120px;font-weight:900">{W['short']}</span><span class="nw" style="font-size:104px;font-weight:900;color:{L['ink']};opacity:.8">{L['short']}</span></div>
+<div style="position:absolute;left:52px;right:340px;top:930px" class="sans">
+ <div class="nw" style="font-size:{R.fit(g['head'], 72, 690)}px;font-weight:900">{g['head']}</div>
+ <div class="nw" style="font-size:{max(38, R.fit(g['sub'], 42, 690))}px;margin-top:12px;opacity:.85">{g['sub']}</div></div>
+{league_bar(g)}</div>"""
 
 
 # ---------------------------------------------------------------- 11 Trading card
 def card(g):
     W, L = g["W"], g["L"]
-    foil = f"linear-gradient(135deg,#f5d76e,#fff7d1 25%,#c9a227 50%,#fff1a8 75%,#b8901c)"
-    ls = line_table(g, cell="font-family:Oswald;font-size:30px;padding:4px 0;color:#222;",
-                    head_style="font-family:Oswald;font-size:22px;color:#777")
+    foil = "linear-gradient(135deg,#f5d76e,#fff7d1 25%,#c9a227 50%,#fff1a8 75%,#b8901c)"
+    ls = line_table(g, cell="font-family:Oswald;font-size:40px;padding:2px 0;color:#444;",
+                    head_style="font-family:Oswald;font-size:30px;color:#888",
+                    hi=lambda s, w: f"color:{on_light(g[s]['main'])};" if w else "")
     return f"""<div class="slide" style="background:#14161c">
-<div class="bg" style="background:radial-gradient(circle at 50% 40%,{W['main']}66,transparent 60%)"></div>
-<div style="position:absolute;left:110px;right:110px;top:110px;bottom:150px;border-radius:30px;padding:18px;background:{foot_text and foil};box-shadow:0 40px 90px rgba(0,0,0,.6)">
+<div class="bg" style="background:radial-gradient(circle at 30% 30%,{W['main']}aa,transparent 55%),radial-gradient(circle at 80% 80%,{L['main']}88,transparent 55%)"></div>
+<div style="position:absolute;left:70px;right:70px;top:50px;bottom:{BAR + 40}px;border-radius:30px;padding:16px;background:{foil};box-shadow:0 40px 90px rgba(0,0,0,.6)">
  <div style="position:relative;height:100%;border-radius:18px;background:#fbfaf6;overflow:hidden">
-  <div style="height:520px;background:linear-gradient(160deg,{W['main']},{W['main']} 55%,{L['main']} 55.2%);position:relative">
-   <div style="position:absolute;left:30px;top:24px;font-family:Oswald;font-size:30px;color:#fff;letter-spacing:4px;background:rgba(0,0,0,.35);padding:4px 14px">{g['badge']} · GAME CARD</div>
-   <div style="position:absolute;right:34px;top:80px;font-family:Anton;font-size:240px;line-height:.9;color:#fff;text-shadow:6px 6px 0 rgba(0,0,0,.25)">{W['score']}</div>
-   <div style="position:absolute;right:40px;top:330px;font-family:Anton;font-size:120px;line-height:.9;color:rgba(255,255,255,.75)">{L['score']}</div>
-   <div class="sans nw" style="position:absolute;left:34px;top:140px;font-size:96px;font-weight:900;color:{W['ink']}">{W['short']}</div>
-   <div class="sans nw" style="position:absolute;left:34px;top:260px;font-size:44px;font-weight:700;color:{W['ink']};opacity:.85">勝 {L['short']}</div>
-   <div style="position:absolute;left:34px;bottom:24px;font-family:Oswald;font-size:28px;color:#fff;background:#111;padding:4px 14px">{g['date']}</div></div>
-  <div style="padding:22px 34px">
-   <div class="sans nw" style="font-size:{R.fit(g['head'], 52, 760)}px;font-weight:900;color:#111">{g['head']}</div>
-   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;border-top:3px solid #111;padding-top:12px">
-    <div><div style="font-family:Oswald;font-size:22px;color:#777">PLAYER OF THE GAME</div>
-     <div class="sans" style="font-size:44px;font-weight:900;color:#111">{g['star']['name']}</div></div>
-    <div style="font-family:Anton;font-size:96px;color:{W['main']}">{g['star']['pts']}<span class="sans" style="font-size:30px;color:#111"> 分</span></div></div>
-   <div style="margin-top:10px">{ls}</div></div></div></div>
-<div style="position:absolute;left:110px;right:110px;bottom:64px;display:flex;justify-content:space-between;font-family:Oswald;font-size:26px;color:#aaa;letter-spacing:2px">
- <span class="sans" style="font-size:22px">{foot_text(g)}</span><span>@PRO_SPORT.TAIWAN →</span></div></div>"""
+  <div style="height:560px;background:linear-gradient(160deg,{W['main']} 0 58%,{L['main']} 58.3%);position:relative;color:{W['ink']}">
+   <div style="position:absolute;left:30px;top:24px;font-family:Oswald;font-size:40px;color:#fff;letter-spacing:4px;background:rgba(0,0,0,.4);padding:4px 16px">GAME CARD · 終場</div>
+   <div class="sans nw" style="position:absolute;left:30px;top:120px;font-size:120px;font-weight:900">{W['short']}</div>
+   <div class="sans nw" style="position:absolute;left:30px;top:270px;font-size:60px;font-weight:900;opacity:.9">勝 {L['short']}</div>
+   <div style="position:absolute;right:30px;top:100px;font-family:Anton;font-size:{240 if len(str(W['score'])) < 3 else 200}px;line-height:.9;color:#fff;text-shadow:6px 6px 0 rgba(0,0,0,.3)">{W['score']}</div>
+   <div style="position:absolute;right:36px;bottom:24px;font-family:Anton;font-size:130px;line-height:.9;color:#fff;opacity:.85">{L['score']}</div></div>
+  <div style="padding:20px 30px;color:#111">
+   <div class="sans nw" style="font-size:{R.fit(g['head'], 60, 820)}px;font-weight:900">{g['head']}</div>
+   <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;border-top:4px solid #111;padding-top:8px">
+    <div class="sans" style="font-size:56px;font-weight:900">★ {g['star']['name']}</div>
+    <div style="font-family:Anton;font-size:100px;color:{on_light(W['main'])}">{g['star']['pts']}<span class="sans" style="font-size:40px;color:#111"> 分</span></div></div>
+   <div class="sans" style="font-size:40px">{ls}</div></div></div></div>
+{league_bar(g)}</div>"""
 
 
 # ---------------------------------------------------------------- 12 Constructivist
 def construct(g):
     W, L = g["W"], g["L"]
-    red = "#d52b1e"
     return f"""<div class="slide" style="background:#ebe3d0;color:#111">
-<div style="position:absolute;left:-200px;top:560px;width:1600px;height:220px;background:{red};transform:rotate(-24deg)"></div>
-<div style="position:absolute;left:-200px;top:790px;width:1600px;height:60px;background:#111;transform:rotate(-24deg)"></div>
-<div style="position:absolute;right:80px;top:110px;width:380px;height:380px;border-radius:50%;background:#111"></div>
-<div style="position:absolute;right:80px;top:110px;width:380px;height:380px;display:flex;align-items:center;justify-content:center;font-family:Oswald;font-size:190px;color:#ebe3d0">{W['score']}</div>
-<div style="position:absolute;left:60px;top:110px;font-family:Oswald;font-size:40px;letter-spacing:8px;background:#111;color:#ebe3d0;padding:6px 18px">{g['badge']} 終場</div>
-<div class="sans nw" style="position:absolute;left:60px;top:200px;font-size:150px;font-weight:900;line-height:1">{W['short']}</div>
-<div class="sans" style="position:absolute;left:60px;top:370px;font-size:44px;font-weight:900;color:{red}">勝 ▶</div>
-<div style="position:absolute;left:520px;top:560px;transform:rotate(-24deg);transform-origin:left top;font-family:Oswald;font-size:120px;color:#ebe3d0;white-space:nowrap">{L['short'] and ''}<span class="sans" style="font-weight:900;font-size:90px">{L['short']}</span> {L['score']}</div>
-<div style="position:absolute;left:40px;right:40px;top:1010px;background:#ebe3d0;padding:16px 20px;border-left:18px solid #111">
- <div class="sans nw" style="font-size:{R.fit(g['head'], 80, 920)}px;font-weight:900">{g['head']}</div>
- <div class="sans nw" style="font-size:{R.fit(g['sub'], 30, 920)}px;margin-top:10px;color:#444">{g['sub']}</div></div>
-<div style="position:absolute;left:60px;right:60px;bottom:52px;display:flex;justify-content:space-between;font-family:Oswald;font-size:24px;letter-spacing:2px">
- <span class="sans">{foot_text(g)}</span><span>@PRO_SPORT.TAIWAN ▶</span></div></div>"""
+<div style="position:absolute;left:-200px;top:560px;width:1600px;height:230px;background:{W['main']};transform:rotate(-24deg)"></div>
+<div style="position:absolute;left:-200px;top:800px;width:1600px;height:120px;background:{L['main']};transform:rotate(-24deg)"></div>
+<div style="position:absolute;right:56px;top:90px;width:400px;height:400px;border-radius:50%;background:#111;display:flex;align-items:center;justify-content:center;
+ font-family:Oswald;font-size:{200 if len(str(W['score'])) < 3 else 170}px;color:{W['acc']}">{W['score']}</div>
+<div class="sans" style="position:absolute;left:48px;top:90px;font-size:52px;font-weight:900;background:#111;color:#ebe3d0;padding:4px 20px;letter-spacing:6px">終場</div>
+<div class="sans nw" style="position:absolute;left:48px;top:190px;font-size:{R.fit(W['short'], 150, 540)}px;font-weight:900;line-height:1">{W['short']}</div>
+<div class="sans" style="position:absolute;left:48px;top:360px;font-size:60px;font-weight:900;color:{on_light(W['main'])}">勝 ▶</div>
+<div style="position:absolute;left:500px;top:730px;transform:rotate(-24deg);transform-origin:left top;white-space:nowrap;color:{L['ink']}">
+ <span class="sans" style="font-weight:900;font-size:96px">{L['short']}</span> <span style="font-family:Oswald;font-size:120px">{L['score']}</span></div>
+<div style="position:absolute;left:30px;right:30px;top:960px;background:#ebe3d0;padding:16px 22px;border-left:20px solid #111">
+ <div class="sans nw" style="font-size:{R.fit(g['head'], 82, 940)}px;font-weight:900">{g['head']}</div>
+ <div class="sans nw" style="font-size:{max(38, R.fit(g['sub'], 42, 940))}px;margin-top:8px;color:#333">{g['sub']}</div></div>
+{league_bar(g)}</div>"""
 
 
 # ---------------------------------------------------------------- 13 Halftone comic
 def comic(g):
     W, L = g["W"], g["L"]
-    yellow = "#ffd400"
-    dots = f"background-image:radial-gradient({W['main']} 30%,transparent 32%);background-size:26px 26px"
+    dots = f"background-image:radial-gradient({L['main']} 30%,transparent 32%);background-size:26px 26px"
     burst = "polygon(50% 0%,61% 26%,90% 10%,76% 38%,100% 50%,76% 62%,90% 90%,61% 74%,50% 100%,39% 74%,10% 90%,24% 62%,0% 50%,24% 38%,10% 10%,39% 26%)"
     return f"""<div class="slide" style="background:#fff;color:#111">
-<div class="bg" style="{dots};opacity:.35"></div>
-<div style="position:absolute;left:50px;top:220px;width:640px;height:640px;background:{yellow};clip-path:{burst}"></div>
-<div style="position:absolute;left:50px;top:220px;width:640px;height:640px;display:flex;flex-direction:column;align-items:center;justify-content:center">
- <div class="sans nw" style="font-size:96px;font-weight:900;-webkit-text-stroke:3px #111">{W['short']}</div>
- <div style="font-family:Bungee;font-size:200px;line-height:.9;color:#e4002b;-webkit-text-stroke:6px #111">{W['score']}</div></div>
-<div style="position:absolute;right:60px;top:620px;background:#fff;border:6px solid #111;border-radius:24px;padding:16px 28px;transform:rotate(4deg);box-shadow:10px 10px 0 #111">
- <div class="sans nw" style="font-size:54px;font-weight:900;color:#666">{L['short']}</div>
- <div style="font-family:Bungee;font-size:110px;line-height:1;color:#666">{L['score']}</div></div>
-<div style="position:absolute;left:50px;top:80px;background:#111;color:{yellow};font-family:Bungee;font-size:44px;padding:8px 22px;transform:rotate(-3deg)">{g['badge']} FINAL!</div>
-<div style="position:absolute;right:60px;top:90px;font-family:Bungee;font-size:32px">{g['md']}</div>
-<div style="position:absolute;left:50px;right:60px;top:950px;background:{yellow};border:6px solid #111;padding:18px 26px;box-shadow:10px 10px 0 #111">
- <div class="sans nw" style="font-size:{R.fit(g['head'], 76, 900)}px;font-weight:900">{g['head']}</div>
- <div class="sans nw" style="font-size:{R.fit(g['sub'], 28, 900)}px;margin-top:6px">{g['sub']}</div></div>
-<div style="position:absolute;left:50px;right:60px;bottom:52px;display:flex;justify-content:space-between;font-family:Bungee;font-size:22px">
- <span class="sans">{foot_text(g)}</span><span>@PRO_SPORT.TAIWAN →</span></div></div>"""
+<div class="bg" style="{dots};opacity:.3"></div>
+<div style="position:absolute;left:20px;top:150px;width:720px;height:720px;background:#111;clip-path:{burst}"></div>
+<div style="position:absolute;left:36px;top:166px;width:688px;height:688px;background:{W['main']};clip-path:{burst}"></div>
+<div style="position:absolute;left:20px;top:150px;width:720px;height:720px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:{W['ink']}">
+ <div class="sans nw" style="font-size:{R.fit(W['short'], 120, 400)}px;font-weight:900">{W['short']}</div>
+ <div style="font-family:Bungee;font-size:{210 if len(str(W['score'])) < 3 else 160}px;line-height:.9;-webkit-text-stroke:5px #111;color:#fff">{W['score']}</div></div>
+<div style="position:absolute;right:48px;top:640px;background:{L['main']};color:{L['ink']};border:6px solid #111;border-radius:24px;padding:14px 26px;transform:rotate(4deg);box-shadow:10px 10px 0 #111;text-align:center">
+ <div class="sans nw" style="font-size:84px;font-weight:900">{L['short']}</div>
+ <div style="font-family:Bungee;font-size:110px;line-height:1">{L['score']}</div></div>
+<div style="position:absolute;left:40px;top:60px;background:#111;color:#fff;font-family:Bungee;font-size:56px;padding:6px 24px;transform:rotate(-3deg)">FINAL! 終場</div>
+<div style="position:absolute;left:40px;right:56px;top:940px;background:{W['acc']};border:6px solid #111;padding:16px 24px;box-shadow:10px 10px 0 #111">
+ <div class="sans nw" style="font-size:{R.fit(g['head'], 80, 900)}px;font-weight:900">{g['head']}</div>
+ <div class="sans nw" style="font-size:{max(38, R.fit(g['sub'], 42, 900))}px;margin-top:6px">{g['sub']}</div></div>
+{league_bar(g)}</div>"""
 
 
 # ---------------------------------------------------------------- 14 Retro 90s
 def retro(g):
     W, L = g["W"], g["L"]
-    stripes = f"background:linear-gradient(180deg,#ff6b1a 0 20%,#ffb000 20% 40%,{W['main']} 40% 60%,#7a2cff 60% 80%,#111 80%)"
+    stripes = f"background:linear-gradient(180deg,{W['acc']} 0 22%,{W['main']} 22% 50%,{L['acc']} 50% 72%,{L['main']} 72%)"
     return f"""<div class="slide" style="background:#111">
-<div style="position:absolute;left:-100px;right:-100px;top:620px;height:300px;{stripes};transform:skewY(-8deg)"></div>
-<div style="position:absolute;left:60px;top:100px;font-family:Bungee;font-size:40px;color:#ffb000;transform:skewX(-10deg)">{g['badge']} ★ FINAL ★ {g['md']}</div>
-<div style="position:absolute;left:50px;top:180px;font-family:Anton;font-style:italic;font-size:360px;line-height:.85;color:#fff;transform:skewX(-10deg);
- text-shadow:10px 10px 0 #ff6b1a,20px 20px 0 #7a2cff">{W['score']}</div>
-<div class="sans nw" style="position:absolute;right:60px;top:240px;font-size:110px;font-weight:900;color:#fff;transform:skewX(-10deg);text-shadow:6px 6px 0 #ff6b1a">{W['short']}</div>
-<div class="sans nw" style="position:absolute;right:60px;top:400px;font-size:56px;font-weight:900;color:#aaa;transform:skewX(-10deg)">vs {L['short']} <span style="font-family:Anton;font-size:90px">{L['score']}</span></div>
-<div style="position:absolute;left:60px;right:60px;top:1000px;transform:skewX(-6deg)">
- <div class="sans nw" style="font-size:{R.fit(g['head'], 80, 940)}px;font-weight:900;color:#fff">{g['head']}</div>
- <div class="sans nw" style="font-size:{R.fit(g['sub'], 30, 940)}px;margin-top:10px;color:#ffb000">{g['sub']}</div></div>
-<div style="position:absolute;left:60px;right:60px;bottom:52px;display:flex;justify-content:space-between;font-family:Bungee;font-size:22px;color:#ff6b1a">
- <span class="sans" style="color:#aaa">{foot_text(g)}</span><span>@PRO_SPORT.TAIWAN →</span></div></div>"""
+<div style="position:absolute;left:-100px;right:-100px;top:650px;height:280px;{stripes};transform:skewY(-8deg)"></div>
+<div style="position:absolute;left:44px;top:70px;font-family:Anton;font-style:italic;font-size:{360 if len(str(W['score'])) < 3 else 280}px;line-height:.85;color:#fff;transform:skewX(-10deg);
+ text-shadow:10px 10px 0 {W['main']},20px 20px 0 {W['acc']}">{W['score']}</div>
+<div class="sans nw" style="position:absolute;right:52px;top:120px;font-size:{R.fit(W['short'], 124, 420)}px;font-weight:900;color:#fff;transform:skewX(-10deg);text-shadow:6px 6px 0 {W['main']}">{W['short']}</div>
+<div class="sans nw" style="position:absolute;right:52px;top:300px;font-size:72px;font-weight:900;color:{on_dark(L['main'])};transform:skewX(-10deg)">vs {L['short']} <span style="font-family:Anton;font-size:110px">{L['score']}</span></div>
+<div style="position:absolute;left:52px;right:52px;top:990px;transform:skewX(-6deg)">
+ <div class="sans nw" style="font-size:{R.fit(g['head'], 84, 960)}px;font-weight:900;color:#fff">{g['head']}</div>
+ <div class="sans nw" style="font-size:{max(38, R.fit(g['sub'], 42, 960))}px;margin-top:10px;color:{W['acc']}">{g['sub']}</div></div>
+{league_bar(g)}</div>"""
 
 
 DESIGNS = [("01 LED 計分板", led), ("02 瑞士國際主義", swiss), ("03 報紙頭版", newspaper), ("04 日式體育報", sportspaper),
