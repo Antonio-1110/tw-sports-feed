@@ -1,98 +1,20 @@
 {
- "tpbllogo_mars": {
-  "url": "https://assets.tpbl.basketball/logos/mars.webp",
-  "status": 403,
-  "ct": "application/xml",
-  "bytes": 243
+ "gnews_ctb": {
+  "url": "https://news.google.com/rss/search?q=%E4%B8%AD%E8%8F%AF%E9%9A%8A+when%3A7d&hl=zh-TW&gl=TW&ceid=TW%3Azh-Hant",
+  "status": 200,
+  "ct": "application/xml; charset=utf-8",
+  "bytes": 73635
  },
- "tpbllogo_dea": {
-  "url": "https://assets.tpbl.basketball/logos/dea.webp",
-  "status": 403,
-  "ct": "application/xml",
-  "bytes": 243
- },
- "tpbllogo_kings": {
-  "url": "https://assets.tpbl.basketball/logos/kings.webp",
-  "status": 403,
-  "ct": "application/xml",
-  "bytes": 243
- },
- "tpbllogo_leopards": {
-  "url": "https://assets.tpbl.basketball/logos/leopards.webp",
-  "status": 403,
-  "ct": "application/xml",
-  "bytes": 243
- },
- "tpbllogo_lioneers": {
-  "url": "https://assets.tpbl.basketball/logos/lioneers.webp",
-  "status": 403,
-  "ct": "application/xml",
-  "bytes": 243
- },
- "tpbllogo_dreamers": {
-  "url": "https://assets.tpbl.basketball/logos/dreamers.webp",
-  "status": 403,
-  "ct": "application/xml",
-  "bytes": 243
- },
- "tpbllogo_aquas": {
-  "url": "https://assets.tpbl.basketball/logos/aquas.webp",
-  "status": 403,
-  "ct": "application/xml",
-  "bytes": 263
- },
- "tpbl_teams": {
-  "url": "https://api.tpbl.basketball/api/teams",
-  "status": 404,
+ "bwf_cal_2026": {
+  "url": "https://corporate.bwfbadminton.com/events/calendar/2026/all/0/-1/",
+  "status": 200,
   "ct": "text/html; charset=UTF-8",
-  "bytes": 6603
+  "bytes": 2524617
  },
- "tpbl_teampage": {
-  "url": "https://tpbl.basketball/teams",
-  "status": 404,
-  "ct": "text/html;charset=utf-8",
-  "bytes": 132958
- },
- "plglogo_1": {
-  "url": "https://d36fypkbmmogz6.cloudfront.net/upload/p_team/logo_1_1730454157.png",
+ "bwf_cal_2027": {
+  "url": "https://corporate.bwfbadminton.com/events/calendar/2027/all/0/-1/",
   "status": 200,
-  "ct": "image/png",
-  "bytes": 5950
- },
- "plglogo_2": {
-  "url": "https://d36fypkbmmogz6.cloudfront.net/upload/p_team/logo_2_1730454167.png",
-  "status": 200,
-  "ct": "image/png",
-  "bytes": 10211
- },
- "plglogo_7": {
-  "url": "https://d36fypkbmmogz6.cloudfront.net/upload/p_team/logo_7_1760078282.png",
-  "status": 200,
-  "ct": "image/png",
-  "bytes": 22730
- },
- "plglogo_8": {
-  "url": "https://d36fypkbmmogz6.cloudfront.net/upload/p_team/logo_8_1760078581.png",
-  "status": 200,
-  "ct": "image/png",
-  "bytes": 13604
- },
- "plg_home": {
-  "url": "https://pleagueofficial.com/",
-  "status": 200,
-  "ct": "text/html; charset=utf-8",
-  "bytes": 769653
- },
- "tpvl_standings": {
-  "url": "https://tpvl.tw/standings",
-  "status": 200,
-  "ct": "text/html; charset=utf-8",
-  "bytes": 566791
- },
- "tpvllogo_tyl3": {
-  "url": "https://keen-salmon-79456-img-cdn.b-cdn.net/taoyuan-leopards/logo/1795080824015-logo-tyl-primary-v3.webp",
-  "status": 200,
-  "ct": "image/webp",
-  "bytes": 58074
+  "ct": "text/html; charset=UTF-8",
+  "bytes": 1688984
  }
 }
