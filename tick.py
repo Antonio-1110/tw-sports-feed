@@ -19,6 +19,8 @@ def decide(now):
         return "stories", False                      # Mon + Thu 09:10–09:19
     if now.weekday() == 0 and 10 * 60 <= hm < 10 * 60 + 10:
         return "radar", False                        # Mon 10:00–10:09: weekly event radar
+    if 21 * 60 <= hm < 21 * 60 + 10:
+        return "remind", False                       # daily 21:00–21:09: remind about approved events today
     if hm in range(8 * 60 + 40, 8 * 60 + 50) or hm in range(12 * 60 + 40, 12 * 60 + 50):
         return "results", True                       # morning / noon catch-up
     return "results", False

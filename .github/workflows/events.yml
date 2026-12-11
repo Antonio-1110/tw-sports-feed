@@ -1,0 +1,57 @@
+name: events
+
+# Owner-only commands in issue comments for national-team / international posts:
+#   /result … or /medal …  -> render a preview and reply with it
+#   /post                  -> publish the issue's latest preview to Instagram
+on:
+  issue_comment:
+    types: [created]
+
+concurrency:
+  group: pipeline          # shares the lock with the main pipeline so git pushes never collide
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  command:
+    # public repository: act only on the owner's own comments that start with a command
+    if: >-
+      github.event.comment.author_association == 'OWNER' &&
+      (startsWith(github.event.comment.body, '/result') || startsWith(github.event.comment.body, '/medal') ||
+       startsWith(github.event.comment.body, '/post'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-cjk-extra > /dev/null
+          pip install -q requests playwright beautifulsoup4 pillow pytest
+          cd render && npm install --silent && cd ..
+          python -m pytest tests -q
+      - name: Run
+        env:
+          TZ: Asia/Taipei
+          CHROME_PATH: /usr/bin/google-chrome
+          GITHUB_TOKEN: ${{ github.token }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: "17841456820490649"
+          IG_PUBLISH: ${{ vars.IG_POST || vars.IG_PUBLISH || 'on' }}
+          BODY: ${{ github.event.comment.body }}     # passed as data, never pasted into the script
+        run: |
+          git config user.name "pipeline-bot"
+          git config user.email "pipeline-bot@users.noreply.github.com"
+          case "$BODY" in
+            /post*) python events.py post ;;
+            *)      python events.py render ;;
+          esac
