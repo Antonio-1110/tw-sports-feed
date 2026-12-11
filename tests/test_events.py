@@ -140,3 +140,10 @@ def test_watchlist_window():
 def test_tick(when, job, catchup):
     now = dt.datetime.fromisoformat(when).replace(tzinfo=tick.TZ)
     assert tick.decide(now) == (job, catchup)
+
+
+def test_same_story_from_two_outlets_counts_once():
+    a = "世界中學生運動會落幕中華隊摘12金14銀32銅"
+    b = "2026年世界中學生運動會中華隊奪12金14銀32銅成績亮眼"
+    assert radar._similar(a, b)
+    assert not radar._similar(a, "陳彥彬勇奪THE WORLD澳門站冠軍")

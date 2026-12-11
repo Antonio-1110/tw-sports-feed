@@ -43,7 +43,7 @@ NEWS = "https://news.google.com/rss/search?q={q}&hl=zh-TW&gl=TW&ceid=TW:zh-Hant"
 NEWS_QUERIES = ["中華隊 when:7d", "中華台北 奪牌 when:7d", "台灣選手 冠軍 when:7d"]
 NEWS_WANT = re.compile(r"中華隊|中華台北|台灣|臺灣|台將|國手")
 NEWS_RESULT = re.compile(r"勝|敗|奪|冠|金|銀|銅|晉級|擊敗|不敵|逆轉|決賽|四強|八強|晉")
-NEWS_SKIP = re.compile(r"TPBL|PLG|P\. ?LEAGUE|TPVL|企排|企業聯賽|中職|CPBL|彩券|運彩|十大")
+NEWS_SKIP = re.compile(r"TPBL|PLG|P\. ?LEAGUE|TPVL|企排|企業聯賽|中職|CPBL|彩券|運彩|十大|討論牆|幾點打|直播|贊助|法院|旅遊")
 MONTHS = {m: i for i, m in enumerate("JANUARY FEBRUARY MARCH APRIL MAY JUNE JULY AUGUST SEPTEMBER OCTOBER NOVEMBER DECEMBER".split(), 1)}
 
 
@@ -115,6 +115,13 @@ def parse_news(xml_text):
     return items
 
 
+def _similar(a, b):
+    """Same story from two outlets: most character pairs in common."""
+    A = {a[i:i + 2] for i in range(len(a) - 1)}
+    B = {b[i:i + 2] for i in range(len(b) - 1)}
+    return bool(A and B) and len(A & B) / min(len(A), len(B)) > 0.45
+
+
 def news():
     seen, out = set(), []
     for q in NEWS_QUERIES:
@@ -127,6 +134,8 @@ def news():
             t = re.sub(r"\s+-\s+[^-]+$", "", it["title"])          # drop " - 來源" suffix
             key = re.sub(r"\W", "", t)[:18]
             if key in seen or not NEWS_WANT.search(t) or not NEWS_RESULT.search(t) or NEWS_SKIP.search(t):
+                continue
+            if any(_similar(re.sub(r"\W", "", t), re.sub(r"\W", "", o["title"])) for o in out):
                 continue
             seen.add(key)
             out.append({**it, "title": t})
