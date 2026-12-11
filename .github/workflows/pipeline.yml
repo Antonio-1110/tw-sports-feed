@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       job:
-        description: "results, stories, history, leagues, igcheck, cache or probe"
+        description: "tick (external timer), results, stories, radar, history, leagues, igcheck, cache or probe"
         default: "results"
 
 concurrency:
@@ -30,7 +30,9 @@ jobs:
       - name: Pick job
         id: job
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ github.event.inputs.job }}" = "tick" ]; then
+            TZ=Asia/Taipei python3 tick.py >> "$GITHUB_OUTPUT"; echo "tick=1" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             echo "name=${{ github.event.inputs.job }}" >> "$GITHUB_OUTPUT"
           elif [ "${{ github.event.schedule }}" = "17 1 * * 1,4" ]; then
             echo "name=stories" >> "$GITHUB_OUTPUT"
@@ -43,7 +45,7 @@ jobs:
       - name: Game window check
         id: gate
         run: |
-          if [ "${{ steps.job.outputs.name }}" != "results" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+          if [ "${{ steps.job.outputs.name }}" != "results" ] || { [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ steps.job.outputs.tick }}" != "1" ]; }; then
             echo "go=1" >> "$GITHUB_OUTPUT"; exit 0
           fi
           if python3 gate.py ${{ steps.job.outputs.catchup == '1' && '--catchup' || '' }}; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "go=0" >> "$GITHUB_OUTPUT"; fi
