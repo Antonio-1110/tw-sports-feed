@@ -43,5 +43,45 @@
   "id": "18147886414594145",
   "game_date": "2026-12-06",
   "published": "2026-12-07T16:55"
+ },
+ "tvl-women-20261212-khpower-vs-yili": {
+  "id": "18082919354744180",
+  "game_date": "2026-12-12",
+  "published": "2026-12-12T23:05"
+ },
+ "tpvl-20261212-engineers-vs-skyhawks": {
+  "id": "18171301516486730",
+  "game_date": "2026-12-12",
+  "published": "2026-12-12T23:06"
+ },
+ "tpbl-20261212-leopards-vs-dea": {
+  "id": "18391708858232464",
+  "game_date": "2026-12-12",
+  "published": "2026-12-12T23:07"
+ },
+ "tvl-men-20261212-ptpower-vs-collie": {
+  "id": "17898334788433564",
+  "game_date": "2026-12-12",
+  "published": "2026-12-12T23:07"
+ },
+ "plg-20261212-ghosthawks-vs-ark": {
+  "id": "18107961911029352",
+  "game_date": "2026-12-12",
+  "published": "2026-12-12T23:07"
+ },
+ "tpbl-20261212-kings-vs-dreamers": {
+  "id": "18157290844548333",
+  "game_date": "2026-12-12",
+  "published": "2026-12-12T23:08"
+ },
+ "tpvl-20261212-eastpower-vs-winstreak": {
+  "id": "18104312690436781",
+  "game_date": "2026-12-12",
+  "published": "2026-12-12T23:09"
+ },
+ "tvl-men-20261212-mizuno-vs-phoenix": {
+  "id": "17924745057464915",
+  "game_date": "2026-12-12",
+  "published": "2026-12-12T23:09"
  }
 }
