@@ -109,7 +109,7 @@ def game_from(r, cover):
     if volley:
         line = f"{p.get('points', 0)} 分（攻擊 {p.get('attack', 0)}、攔網 {p.get('block', 0)}、發球 {p.get('ace', 0)}）"
     else:
-        line = f"{p.get('pts', 0)} 分 {p.get('reb', 0)} 籃板 {p.get('ast', 0)} 助攻"
+        line = " ".join([f"{p.get('pts', 0)} 分"] + [f"{p[k]} {lab}" for k, lab in (("reb", "籃板"), ("ast", "助攻")) if p.get(k)])
     d = r["date"]
     return {
         "league": lg, "badge": LEAGUE_NAME.get(lg, lg.upper()), "volley": volley,
@@ -157,10 +157,10 @@ def foot_text(g):
 
 # ---------------------------------------------------------------- 01 LED scoreboard
 def led(g):
-    dots = "background-image:radial-gradient(circle,rgba(0,0,0,0) 0 2.9px,rgba(6,6,6,.85) 3.2px);background-size:8px 8px"
+    dots = "background-image:radial-gradient(circle,rgba(0,0,0,0) 0 3.3px,rgba(6,6,6,.55) 3.7px);background-size:8px 8px"
 
     def digits(n, col, dim):
-        return f"""<div style="position:relative;display:inline-block;font-family:VT323;font-size:220px;line-height:.78;color:{col};opacity:{.45 if dim else 1};
+        return f"""<div style="position:relative;display:inline-block;font-family:VT323;font-size:220px;line-height:.78;color:{col};opacity:{.6 if dim else 1};
  text-shadow:0 0 18px {col}aa,0 0 44px {col}66">{n}<div style="position:absolute;inset:0;{dots}"></div></div>"""
     rows = ""
     for s in ("away", "home"):
