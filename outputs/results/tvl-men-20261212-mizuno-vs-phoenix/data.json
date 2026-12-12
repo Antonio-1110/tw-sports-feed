@@ -1,0 +1,515 @@
+{
+ "league": "tvl-men",
+ "league_label": "企業聯賽 男子組",
+ "sport": "volleyball",
+ "hashtags": [
+  "企業排球聯賽",
+  "台灣排球"
+ ],
+ "game_id": "tvl-men-352",
+ "date": "2026-12-12",
+ "time": "17:00",
+ "weekday": "(六)",
+ "venue": "屏東縣立體育館",
+ "status": "COMPLETED",
+ "home": {
+  "id": "phoenix",
+  "key": "phoenix",
+  "name": "臺北鳳凰",
+  "short": "鳳凰",
+  "color": "#eb820a",
+  "logo": null
+ },
+ "away": {
+  "id": "mizuno",
+  "key": "mizuno",
+  "name": "雲林美津濃",
+  "short": "美津濃",
+  "color": "#003883",
+  "logo": null
+ },
+ "home_score": 1,
+ "away_score": 3,
+ "attendance": null,
+ "periods": [
+  {
+   "period": 1,
+   "label": "S1",
+   "home_pts": 20,
+   "away_pts": 25,
+   "home_total": 0,
+   "away_total": 1,
+   "top_scorers": {
+    "home": [],
+    "away": []
+   },
+   "stats": {
+    "home": {},
+    "away": {}
+   },
+   "players": {
+    "home": [],
+    "away": []
+   }
+  },
+  {
+   "period": 2,
+   "label": "S2",
+   "home_pts": 25,
+   "away_pts": 23,
+   "home_total": 1,
+   "away_total": 1,
+   "top_scorers": {
+    "home": [],
+    "away": []
+   },
+   "stats": {
+    "home": {},
+    "away": {}
+   },
+   "players": {
+    "home": [],
+    "away": []
+   }
+  },
+  {
+   "period": 3,
+   "label": "S3",
+   "home_pts": 20,
+   "away_pts": 25,
+   "home_total": 1,
+   "away_total": 2,
+   "top_scorers": {
+    "home": [],
+    "away": []
+   },
+   "stats": {
+    "home": {},
+    "away": {}
+   },
+   "players": {
+    "home": [],
+    "away": []
+   }
+  },
+  {
+   "period": 4,
+   "label": "S4",
+   "home_pts": 23,
+   "away_pts": 25,
+   "home_total": 1,
+   "away_total": 3,
+   "top_scorers": {
+    "home": [],
+    "away": []
+   },
+   "stats": {
+    "home": {},
+    "away": {}
+   },
+   "players": {
+    "home": [],
+    "away": []
+   }
+  }
+ ],
+ "box": {
+  "home": [
+   {
+    "number": 1,
+    "name": "李冠緯",
+    "position": "舉球員",
+    "attack": 2,
+    "block": 0,
+    "ace": 1,
+    "points": 3
+   },
+   {
+    "number": 4,
+    "name": "李元",
+    "position": "主攻手",
+    "attack": 16,
+    "block": 1,
+    "ace": 2,
+    "points": 19
+   },
+   {
+    "number": 5,
+    "name": "蔡鎮宇",
+    "position": "主攻手",
+    "attack": 7,
+    "block": 2,
+    "ace": 2,
+    "points": 11
+   },
+   {
+    "number": 7,
+    "name": "呂政遠",
+    "position": "副攻手",
+    "attack": 13,
+    "block": 1,
+    "ace": 1,
+    "points": 15
+   },
+   {
+    "number": 8,
+    "name": "鄭聖叡",
+    "position": "副攻手",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 9,
+    "name": "張皓博",
+    "position": "主攻手",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 12,
+    "name": "韓晟曦",
+    "position": "中間手",
+    "attack": 6,
+    "block": 0,
+    "ace": 1,
+    "points": 7
+   },
+   {
+    "number": 13,
+    "name": "王宥允",
+    "position": "舉球員",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 14,
+    "name": "江秉軒",
+    "position": "中間手",
+    "attack": 9,
+    "block": 1,
+    "ace": 0,
+    "points": 10
+   },
+   {
+    "number": 15,
+    "name": "陳柏嘉",
+    "position": "主攻手",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 18,
+    "name": "謝宥騏",
+    "position": "自由球員",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 19,
+    "name": "林若珺",
+    "position": "主攻手",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 56,
+    "name": "李瑋軒",
+    "position": "自由球員",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   }
+  ],
+  "away": [
+   {
+    "number": 2,
+    "name": "韓愷辰",
+    "position": "中間手",
+    "attack": 3,
+    "block": 0,
+    "ace": 2,
+    "points": 5
+   },
+   {
+    "number": 5,
+    "name": "潘宏洋",
+    "position": "舉球員",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 7,
+    "name": "謝沅驊",
+    "position": "副攻手",
+    "attack": 3,
+    "block": 1,
+    "ace": 0,
+    "points": 4
+   },
+   {
+    "number": 9,
+    "name": "拿耀達夫",
+    "position": "中間手",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 11,
+    "name": "黃品諺",
+    "position": "副攻手",
+    "attack": 12,
+    "block": 2,
+    "ace": 2,
+    "points": 16
+   },
+   {
+    "number": 15,
+    "name": "蘇彥辰",
+    "position": "主攻手",
+    "attack": 13,
+    "block": 1,
+    "ace": 0,
+    "points": 14
+   },
+   {
+    "number": 20,
+    "name": "林裕鈞",
+    "position": "中間手",
+    "attack": 2,
+    "block": 4,
+    "ace": 2,
+    "points": 8
+   },
+   {
+    "number": 40,
+    "name": "劉昊",
+    "position": "主攻手",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 55,
+    "name": "伍奧斯定",
+    "position": "主攻手",
+    "attack": 14,
+    "block": 1,
+    "ace": 1,
+    "points": 16
+   },
+   {
+    "number": 77,
+    "name": "胡均祥",
+    "position": "主攻手",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 86,
+    "name": "許育翔",
+    "position": "主攻手",
+    "attack": 2,
+    "block": 0,
+    "ace": 0,
+    "points": 2
+   },
+   {
+    "number": 88,
+    "name": "莊皓崴",
+    "position": "舉球員",
+    "attack": 0,
+    "block": 0,
+    "ace": 1,
+    "points": 1
+   },
+   {
+    "number": 94,
+    "name": "李赫軒",
+    "position": "自由球員",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 98,
+    "name": "黃文宇",
+    "position": "自由球員",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   }
+  ]
+ },
+ "storylines": [],
+ "checks": {
+  "sets_match_schedule": true,
+  "names_match": true,
+  "has_box": true
+ },
+ "is_final": true,
+ "form": {
+  "home": {
+   "wins": 4,
+   "losses": 4,
+   "streak_type": "L",
+   "streak": 1
+  },
+  "away": {
+   "wins": 5,
+   "losses": 4,
+   "streak_type": "W",
+   "streak": 1
+  }
+ },
+ "form_before": {
+  "home": {
+   "wins": 4,
+   "losses": 3,
+   "streak_type": "W",
+   "streak": 2
+  },
+  "away": {
+   "wins": 4,
+   "losses": 4,
+   "streak_type": "L",
+   "streak": 1
+  }
+ },
+ "standings": {
+  "title": "企業聯賽男子組 戰績",
+  "asof": "12/12",
+  "rows": [
+   {
+    "key": "collie",
+    "name": "可利",
+    "color": "#a2619c",
+    "w": 7,
+    "l": 3,
+    "pts": 20,
+    "pct": 0.7,
+    "streak": "1連敗",
+    "last5": [
+     "W",
+     "W",
+     "W",
+     "W",
+     "L"
+    ],
+    "rank": 1
+   },
+   {
+    "key": "mizuno",
+    "name": "美津濃",
+    "color": "#003883",
+    "w": 5,
+    "l": 4,
+    "pts": 16,
+    "pct": 0.5555555555555556,
+    "streak": "1連勝",
+    "last5": [
+     "L",
+     "L",
+     "W",
+     "L",
+     "W"
+    ],
+    "rank": 2
+   },
+   {
+    "key": "ptpower",
+    "name": "台電",
+    "color": "#0b304b",
+    "w": 5,
+    "l": 1,
+    "pts": 14,
+    "pct": 0.8333333333333334,
+    "streak": "5連勝",
+    "last5": [
+     "W",
+     "W",
+     "W",
+     "W",
+     "W"
+    ],
+    "rank": 3
+   },
+   {
+    "key": "phoenix",
+    "name": "鳳凰",
+    "color": "#eb820a",
+    "w": 4,
+    "l": 4,
+    "pts": 12,
+    "pct": 0.5,
+    "streak": "1連敗",
+    "last5": [
+     "L",
+     "L",
+     "W",
+     "W",
+     "L"
+    ],
+    "rank": 4
+   },
+   {
+    "key": "longmai",
+    "name": "龍邁",
+    "color": "#dbcb14",
+    "w": 3,
+    "l": 4,
+    "pts": 9,
+    "pct": 0.42857142857142855,
+    "streak": "1連勝",
+    "last5": [
+     "L",
+     "W",
+     "W",
+     "L",
+     "W"
+    ],
+    "rank": 5
+   },
+   {
+    "key": "sunford",
+    "name": "三福",
+    "color": "#e72410",
+    "w": 0,
+    "l": 8,
+    "pts": 1,
+    "pct": 0.0,
+    "streak": "8連敗",
+    "last5": [
+     "L",
+     "L",
+     "L",
+     "L",
+     "L"
+    ],
+    "rank": 6
+   }
+  ],
+  "note": "積分：3-0／3-1 勝得 3 分、3-2 勝得 2 分、2-3 敗得 1 分"
+ }
+}
