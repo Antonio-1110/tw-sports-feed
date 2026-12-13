@@ -510,6 +510,169 @@ def volley_positions(r):
 {footer(r)}</div>"""
 
 
+# ======================================================================== big-type inner slides
+# Every text on these pages is >= 36px (only the "@pro_sport.taiwan" mark is smaller), so they read
+# on a phone even over the dark backgrounds. Content stays between y=140 and y=1250.
+MIN_TEXT = 36
+DIM = "rgba(255,255,255,.78)"
+
+
+def _slide(bg, tag, inner, top=140):
+    return f"""<div class="slide">
+<div class="bg" style="background:{bg}"></div>
+<div class="streaks"></div><div class="grain"></div>
+<div class="top"><span class="pill">{tag}</span></div>
+<div style="position:absolute;left:56px;right:56px;top:{top}px">{inner}</div>
+{footer(None)}</div>"""
+
+
+def _title(text, A, H):
+    return f"""<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px">
+ <div style="font-size:76px;font-weight:900">{text}</div>
+ <div style="font-size:44px;font-weight:900;white-space:nowrap"><span style="color:{A[2]}">{A[0]}</span>
+  <span style="color:rgba(255,255,255,.45);font-size:36px"> vs </span><span style="color:{H[2]}">{H[0]}</span></div></div>"""
+
+
+def quarters_slide(r):
+    """All quarters (and overtimes) on one page: score, what happened, top scorer."""
+    A, H = short(r, "away"), short(r, "home")
+    n = len(r["periods"])
+    rowh = (1250 - 270) // n
+    roomy = n <= 4
+    rows = ""
+    for i, p in enumerate(r["periods"]):
+        head, sub, accent = narrative.period_headline(r, i)
+        ac = short(r, accent)
+        win = "away" if p["away_pts"] > p["home_pts"] else ("home" if p["home_pts"] > p["away_pts"] else None)
+        sc = lambda s_: f"color:{short(r, s_)[2]}" if win == s_ else "color:rgba(255,255,255,.5)"  # noqa: E731
+        tops = [(s_, t) for s_ in ("away", "home") for t in p["top_scorers"][s_][:1]]
+        star = max(tops, key=lambda x: x[1]["pts"]) if tops else None
+        star_html = (f'<div style="font-size:38px;margin-top:6px;color:{DIM};white-space:nowrap">得分王 '
+                     f'<b style="color:{short(r, star[0])[2]}">{star[1]["name"]} {star[1]["pts"]} 分</b></div>') if star else ""
+        sub_html = (f'<div style="font-size:{MIN_TEXT}px;color:{ac[2]};margin-top:4px;line-height:1.3;display:-webkit-box;'
+                    f'-webkit-line-clamp:{2 if roomy else 1};-webkit-box-orient:vertical;overflow:hidden">{sub}</div>') if sub else ""
+        rows += f"""<div style="display:flex;gap:28px;align-items:center;height:{rowh}px;border-top:3px solid rgba(255,255,255,.16)">
+<div style="width:250px;flex:0 0 250px">
+ <div style="font-size:40px;font-weight:900;color:{DIM}">{narrative.zh_period(p['label'])}<span style="font-family:Chakra;font-size:36px;margin-left:12px;opacity:.8">{p['away_total']}–{p['home_total']}</span></div>
+ <div class="anton" style="font-size:{100 if roomy else 84}px;line-height:1"><span style="{sc('away')}">{p['away_pts']}</span><span style="color:rgba(255,255,255,.3)">:</span><span style="{sc('home')}">{p['home_pts']}</span></div></div>
+<div style="flex:1;min-width:0;border-left:10px solid {ac[1]};padding-left:24px">
+ <div style="font-size:{max(44, fit(head, 56, 640))}px;font-weight:900;white-space:nowrap;overflow:hidden">{head}</div>
+ {sub_html if roomy else ''}{star_html}</div></div>"""
+    lead = "away" if r["away_score"] > r["home_score"] else "home"
+    bg = f"radial-gradient(circle at 92% 0%,{short(r, lead)[1]} 0,transparent 55%),#0a0a0d"
+    return _slide(bg, "Quarters", _title("各節戰況", A, H) + rows)
+
+
+LOWER_IS_BETTER = {"失誤"}
+
+
+def _bars(items, A, H, rowh):
+    """items: [(label, away_value, home_value, away_text, home_text)] -> mirrored bar rows.
+    The better side of each row is drawn in its team colour, the other side dimmed."""
+    out = ""
+    for lab, a, h, fa, fh in items:
+        m = max(a, h, 1)
+        lead_a, lead_h = (a < h, h < a) if lab in LOWER_IS_BETTER else (a > h, h > a)
+        out += f"""<div style="display:flex;align-items:center;gap:14px;height:{rowh}px">
+<span class="anton" style="width:150px;text-align:right;font-size:60px;color:{A[2] if lead_a else 'rgba(255,255,255,.62)'}">{fa}</span>
+<div style="flex:1;display:flex;justify-content:flex-end"><div style="height:24px;width:{a / m * 100:.0f}%;background:{A[1]};opacity:{1 if lead_a else .55};border-radius:12px 0 0 12px"></div></div>
+<span style="width:210px;text-align:center;font-size:40px;font-weight:900;white-space:nowrap">{lab}</span>
+<div style="flex:1"><div style="height:24px;width:{h / m * 100:.0f}%;background:{H[1]};opacity:{1 if lead_h else .55};border-radius:0 12px 12px 0"></div></div>
+<span class="anton" style="width:150px;font-size:60px;color:{H[2] if lead_h else 'rgba(255,255,255,.62)'}">{fh}</span></div>"""
+    return out
+
+
+def basket_compare(r):
+    """Team comparison only (players moved to their own page), big numbers."""
+    A, H = short(r, "away"), short(r, "home")
+    T = r.get("team_stats") or {}
+    ta, th = T.get("away") or {}, T.get("home") or {}
+    items = []
+    for k, lab in (("field_goals", "投籃%"), ("three_pointers", "三分%"), ("free_throws", "罰球%")):
+        (ma, aa), (mh, ah) = _ma(ta.get(k)), _ma(th.get(k))
+        pa, ph = (ma / aa * 100 if aa else 0), (mh / ah * 100 if ah else 0)
+        if aa or ah:
+            items.append((lab, pa, ph, f"{pa:.0f}%", f"{ph:.0f}%"))
+    for k, lab in (("rebounds", "籃板"), ("assists", "助攻"), ("steals", "抄截"), ("blocks", "阻攻"), ("turnovers", "失誤"),
+                   ("points_in_paint", "禁區得分"), ("fast_break_points", "快攻得分"), ("second_chance_points", "二波得分")):
+        if k in ta and k in th:
+            items.append((lab, ta[k], th[k], f"{ta[k]}", f"{th[k]}"))
+    rowh = min(100, (1230 - 270) // max(len(items), 1))
+    bg = f"linear-gradient(135deg,{A[1]}66 0,transparent 42%,transparent 58%,{H[1]}66 100%),#0a0a0d"
+    return _slide(bg, "Stats", _title("數據對比", A, H) + _bars(items, A, H, rowh))
+
+
+def players_slide(r, volley=False):
+    """Each team's top three scorers, stacked full width so every line can be large."""
+    A, H = short(r, "away"), short(r, "home")
+    key = "points" if volley else "pts"
+    blocks = ""
+    for s_ in ("away", "home"):
+        st = short(r, s_)
+        rows = ""
+        for x in sorted(r.get("box", {}).get(s_, []), key=lambda x: -(x.get(key) or 0))[:3]:
+            if volley:
+                eff = f"・攻擊率 {x['attack'] / x['attack_attempts'] * 100:.0f}%" if x.get("attack_attempts") else ""
+                line = f"攻擊 {x['attack']}・攔網 {x['block']}・發球 {x['ace']}{eff}"
+            else:
+                bits = [f"{x[k]} {lab}" for k, lab in (("reb", "籃板"), ("ast", "助攻")) if x.get(k)]
+                line = "・".join(bits + [f"投籃 {x['fg']}", f"三分 {x['three']}"])
+            rows += f"""<div style="display:flex;align-items:center;gap:26px;height:128px;border-top:2px solid rgba(255,255,255,.12)">
+<span class="anton" style="width:140px;text-align:right;font-size:96px;line-height:1;color:{st[2]}">{x.get(key) or 0}</span>
+<div style="min-width:0"><div style="font-size:52px;font-weight:900;white-space:nowrap;line-height:1.15">{x['name']}<span style="font-size:36px;color:rgba(255,255,255,.55);font-weight:400"> #{x['number']}</span></div>
+<div style="font-size:{max(MIN_TEXT, fit(line, 38, 780))}px;color:{DIM};white-space:nowrap;margin-top:2px">{line}</div></div></div>"""
+        blocks += f"""<div style="margin-bottom:18px"><div style="display:flex;align-items:center;gap:18px;font-size:48px;font-weight:900;color:{st[2]}">
+<span style="width:20px;height:52px;background:{st[1]}"></span>{st[0]}<span style="font-size:38px;color:{DIM};font-weight:700">得分前三</span></div>{rows}</div>"""
+    bg = f"linear-gradient(180deg,{A[1]}55 0,#0a0a0d 45%,#0a0a0d 55%,{H[1]}55 100%)"
+    return _slide(bg, "Players", f'<div style="font-size:76px;font-weight:900;margin-bottom:6px">得分王</div>{blocks}')
+
+
+def volley_compare(r):
+    """Where each side's points came from, big."""
+    A, H = short(r, "away"), short(r, "home")
+    tot = {s: sum(p[f"{s}_pts"] for p in r["periods"]) for s in ("away", "home")}
+    agg = {s: {k: sum(x.get(k, 0) for x in r["box"].get(s, [])) for k in ("attack", "block", "ace", "points")} for s in ("away", "home")}
+    for s in ("away", "home"):
+        agg[s]["gift"] = max(0, tot[s] - agg[s]["points"])
+    items = [("總得分", tot["away"], tot["home"], f"{tot['away']}", f"{tot['home']}")]
+    for k, lab in (("attack", "攻擊得分"), ("block", "攔網得分"), ("ace", "發球得分"), ("gift", "對手失誤")):
+        items.append((lab, agg["away"][k], agg["home"][k], f"{agg['away'][k]}", f"{agg['home'][k]}"))
+    sets = "".join(f"""<div style="flex:1;text-align:center;background:rgba(255,255,255,.07);padding:12px 0;border-top:8px solid {short(r, 'away' if p['away_pts'] > p['home_pts'] else 'home')[1]}">
+<div style="font-size:36px;color:{DIM}">{'決勝局' if p['label'] == 'S5' else '第' + '一二三四五'[i] + '局'}</div>
+<div class="anton" style="font-size:60px">{p['away_pts']}-{p['home_pts']}</div></div>""" for i, p in enumerate(r["periods"]))
+    bg = f"linear-gradient(135deg,{A[1]}66 0,transparent 42%,transparent 58%,{H[1]}66 100%),#0a0a0d"
+    return _slide(bg, "Stats", _title("得分來源", A, H) + _bars(items, A, H, 120)
+                  + f'<div style="display:flex;gap:12px;margin-top:40px">{sets}</div>')
+
+
+def positions_slide(r):
+    """Position-by-position comparison, three big lines per player."""
+    A, H = short(r, "away"), short(r, "home")
+    rows = ""
+    for pos, lab, metric, fn, key in POSITIONS:
+        cells = []
+        for s in ("away", "home"):
+            cand = [dict(p["raw"], name=p["name"], points=p["points"]) for p in r["box"].get(s, [])
+                    if p.get("raw", {}).get("position") == pos and (p["raw"].get("sets_played") or 0) > 0]
+            cells.append(max(cand, key=key) if cand else None)
+        if not any(cells):
+            continue
+
+        def cell(x, st, align):
+            if not x:
+                return f'<div style="flex:1;text-align:{align};color:rgba(255,255,255,.35);font-size:40px">—</div>'
+            return f"""<div style="flex:1;min-width:0;text-align:{align}">
+<div style="font-size:{max(40, fit(x['name'], 46, 380))}px;font-weight:900;white-space:nowrap;line-height:1.15">{x['name']}</div>
+<div style="font-size:36px;color:{DIM};white-space:nowrap;line-height:1.2">{x['points']} 分・{metric}</div>
+<div class="anton" style="font-size:50px;line-height:1;color:{st[2]}">{fn(x)}</div></div>"""
+        rows += f"""<div style="display:flex;align-items:center;gap:18px;padding:10px 0;border-top:3px solid rgba(255,255,255,.14)">
+{cell(cells[0], A, 'right')}
+<div style="width:120px;flex:0 0 120px;text-align:center;font-size:40px;font-weight:900;background:rgba(255,255,255,.14);border-radius:36px;padding:10px 0">{lab}</div>
+{cell(cells[1], H, 'left')}</div>"""
+    bg = f"linear-gradient(90deg,{A[1]}55 0,transparent 45%,transparent 55%,{H[1]}55 100%),#0a0a0d"
+    return _slide(bg, "Positions", _title("位置對決", A, H) + rows)
+
+
 def standings_slide(r):
     """League table after this game; the two teams in the post are highlighted."""
     st = r.get("standings")
@@ -661,9 +824,9 @@ def render(result_path, out_dir, art=None, layout="auto"):
         layout = "split"
     if volley:
         first = board_cover(r) if layout == "board" else cover(r, art)
-        slides = [first] + ([] if r.get("no_box") else [volley_stats(r)])
+        slides = [first] + ([] if r.get("no_box") else [volley_compare(r), players_slide(r, volley=True)])
         if any(p.get("raw", {}).get("position") for s_ in ("home", "away") for p in r["box"].get(s_, [])):
-            slides.append(volley_positions(r))
+            slides.append(positions_slide(r))
     elif layout == "split":
         slides = [cover(r, art)]
     else:
@@ -672,8 +835,7 @@ def render(result_path, out_dir, art=None, layout="auto"):
         slides = [c(r)]
     if not volley:   # cover (design per league) + first half + second half (with OT) + team stats
         n = len(r["periods"])
-        slides += [half_slide(r, [0, 1], "上半場", "1st Half"), half_slide(r, list(range(2, n)), "下半場", "2nd Half"),
-                   basket_stats(r)]
+        slides += [quarters_slide(r), basket_compare(r), players_slide(r)]
     last = standings_slide(r)            # every post ends with the league table
     if last:
         slides.append(last)
