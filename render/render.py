@@ -537,8 +537,8 @@ def quarters_slide(r):
     """All quarters (and overtimes) on one page: score, what happened, top scorer."""
     A, H = short(r, "away"), short(r, "home")
     n = len(r["periods"])
-    rowh = (1250 - 270) // n
     roomy = n <= 4
+    rowh = (1250 - 270) // n if roomy else (1190 - 270) // n      # overtime: shorter rows, smaller score
     rows = ""
     for i, p in enumerate(r["periods"]):
         head, sub, accent = narrative.period_headline(r, i)
@@ -554,7 +554,7 @@ def quarters_slide(r):
         rows += f"""<div style="display:flex;gap:28px;align-items:center;height:{rowh}px;border-top:3px solid rgba(255,255,255,.16)">
 <div style="width:250px;flex:0 0 250px">
  <div style="font-size:40px;font-weight:900;color:{DIM}">{narrative.zh_period(p['label'])}<span style="font-family:Chakra;font-size:36px;margin-left:12px;opacity:.8">{p['away_total']}–{p['home_total']}</span></div>
- <div class="anton" style="font-size:{100 if roomy else 84}px;line-height:1"><span style="{sc('away')}">{p['away_pts']}</span><span style="color:rgba(255,255,255,.3)">:</span><span style="{sc('home')}">{p['home_pts']}</span></div></div>
+ <div class="anton" style="font-size:{100 if roomy else 72}px;line-height:1"><span style="{sc('away')}">{p['away_pts']}</span><span style="color:rgba(255,255,255,.3)">:</span><span style="{sc('home')}">{p['home_pts']}</span></div></div>
 <div style="flex:1;min-width:0;border-left:10px solid {ac[1]};padding-left:24px">
  <div style="font-size:{max(44, fit(head, 56, 640))}px;font-weight:900;white-space:nowrap;overflow:hidden">{head}</div>
  {sub_html if roomy else ''}{star_html}</div></div>"""
