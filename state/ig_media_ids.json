@@ -83,5 +83,45 @@
   "id": "17924745057464915",
   "game_date": "2026-12-12",
   "published": "2026-12-12T23:09"
+ },
+ "tvl-women-20261213-yili-vs-khpower": {
+  "id": "18120331751519925",
+  "game_date": "2026-12-13",
+  "published": "2026-12-13T21:52"
+ },
+ "tpvl-20261213-tyleopards-vs-skyhawks": {
+  "id": "17961249318268539",
+  "game_date": "2026-12-13",
+  "published": "2026-12-13T21:52"
+ },
+ "tvl-men-20261213-longmai-vs-mizuno": {
+  "id": "17919885930489023",
+  "game_date": "2026-12-13",
+  "published": "2026-12-13T21:53"
+ },
+ "tpbl-20261213-aquas-vs-dea": {
+  "id": "18114831665629114",
+  "game_date": "2026-12-13",
+  "published": "2026-12-13T21:53"
+ },
+ "tvl-men-20261213-collie-vs-ptpower": {
+  "id": "18129486013810269",
+  "game_date": "2026-12-13",
+  "published": "2026-12-13T21:54"
+ },
+ "plg-20261213-pilots-vs-ark": {
+  "id": "17907455031655698",
+  "game_date": "2026-12-13",
+  "published": "2026-12-13T21:54"
+ },
+ "tpbl-20261213-mars-vs-dreamers": {
+  "id": "18025469012730878",
+  "game_date": "2026-12-13",
+  "published": "2026-12-13T21:55"
+ },
+ "tpvl-20261213-engineers-vs-winstreak": {
+  "id": "17903168532681356",
+  "game_date": "2026-12-13",
+  "published": "2026-12-13T21:55"
  }
 }
