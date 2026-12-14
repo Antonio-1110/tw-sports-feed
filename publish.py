@@ -70,6 +70,15 @@ def check():
         print("token scopes:", d.get("scopes"))
     except Exception as e:   # noqa: BLE001
         print("token debug failed:", e)
+    # delete-permission probe on an ID that is not one of our posts: a token that may delete gets
+    # "does not exist / unsupported", one that may not gets a permission error. Nothing is deleted.
+    try:
+        call("DELETE", "17800000000000001")
+        print("delete probe: unexpected success")
+    except RuntimeError as e:
+        msg = str(e)
+        perm = any(w in msg.lower() for w in ("permission", "(#10)", "(#200)", "not authorized"))
+        print("delete probe:", "NO delete permission" if perm else "delete permission OK", "|", msg[:160])
 
 
 # ---------------------------------------------------------------- caption
