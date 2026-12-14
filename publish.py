@@ -54,7 +54,18 @@ def call(method, path, **params):
     return j
 
 
+def whoami():
+    """Which Facebook user/Page the token belongs to and what it can reach (names only, never the token)."""
+    for path, kw in (("me", {"fields": "id,name"}), ("me/accounts", {"fields": "name,instagram_business_account{username}"}),
+                     ("me/permissions", {})):
+        try:
+            print(path, "->", call("GET", path, **kw))
+        except RuntimeError as e:
+            print(path, "-> error:", str(e)[:160])
+
+
 def check():
+    whoami()
     me = call("GET", ig_user(), fields="username,name,media_count,followers_count")
     print("account:", {k: me.get(k) for k in ("username", "name", "media_count", "followers_count")})
     try:
