@@ -674,16 +674,18 @@ def positions_slide(r):
 
 
 def standings_slide(r):
-    """League table after this game; the two teams in the post are highlighted."""
+    """League table after this game; the two teams in the post are highlighted.
+    Every text is >= MIN_TEXT (36px); column widths are fixed so numbers never collide."""
     st = r.get("standings")
     if not st or not st.get("rows"):
         return None
     volley = r.get("sport") == "volleyball"
     keys = {r["home"]["key"], r["away"]["key"]}
     n = len(st["rows"])
-    rowh = max(70, min(130, 700 // max(n, 1)))     # fewer teams (PLG, TPVL) -> taller rows
-    head_cells = ("勝", "敗", "積分", "近況") if volley else ("勝", "敗", "勝率", "勝差", "近況")
-    hdr = "".join(f'<div style="width:{120 if c == "近況" else 96}px;text-align:center">{c}</div>' for c in head_cells)
+    rowh = max(96, min(140, (1150 - 330) // max(n, 1)))   # 4 teams: 140px rows, 7 teams: 117px
+    cols = ([("勝", 84), ("敗", 84), ("積分", 110), ("近況", 160)] if volley else
+            [("勝", 84), ("敗", 84), ("勝率", 132), ("勝差", 104), ("近況", 160)])
+    hdr = "".join(f'<div style="width:{w}px;text-align:center">{c}</div>' for c, w in cols)
     body = ""
     for t in st["rows"]:
         sty = TEAM_STYLE.get(t["key"])
@@ -695,26 +697,35 @@ def standings_slide(r):
         hi = t["key"] in keys
         vals = [t["w"], t["l"], t["pts"]] if volley else [t["w"], t["l"], f"{t['pct']:.3f}".lstrip("0") if t["pct"] < 1 else "1.000",
                                                            "—" if not t.get("gb") else (f"{t['gb']:.1f}".rstrip("0").rstrip("."))]
-        cells = "".join(f'<div class="anton" style="width:96px;text-align:center;font-size:{44 if hi else 38}px">{v}</div>' for v in vals)
-        cells += f'<div style="width:120px;text-align:center;font-size:24px;color:rgba(255,255,255,.75)">{t["streak"]}</div>'
-        body += f"""<div style="display:flex;align-items:center;height:{rowh}px;border-top:2px solid rgba(255,255,255,.1);
-{'background:linear-gradient(90deg,' + main + '66,transparent 80%);' if hi else ''}">
-<div class="anton" style="width:70px;text-align:center;font-size:40px;color:rgba(255,255,255,{1 if hi else .55})">{t['rank']}</div>
-<div style="width:14px;height:{rowh - 34}px;background:{main};margin-right:20px"></div>
-<div style="flex:1;font-size:{42 if hi else 36}px;font-weight:{900 if hi else 700};white-space:nowrap">{name}</div>{cells}</div>"""
+        cells = "".join(f'<div class="anton" style="width:{w}px;text-align:center;font-size:{56 if hi else 50}px;line-height:1">{v}</div>'
+                        for v, (_, w) in zip(vals, cols))
+        cells += f'<div style="width:{cols[-1][1]}px;text-align:center;font-size:38px;color:rgba(255,255,255,.85);white-space:nowrap">{t["streak"]}</div>'
+        body += f"""<div style="display:flex;align-items:center;height:{rowh}px;border-top:2px solid rgba(255,255,255,.12);
+{'background:linear-gradient(90deg,' + main + '77,transparent 85%);' if hi else ''}">
+<div class="anton" style="width:64px;flex:none;text-align:center;font-size:50px;color:rgba(255,255,255,{1 if hi else .6})">{t['rank']}</div>
+<div style="width:16px;flex:none;height:{rowh - 40}px;background:{main};margin:0 18px 0 6px"></div>
+<div style="flex:1;min-width:0;font-size:{fit(name, 56 if hi else 50, 290)}px;font-weight:900;white-space:nowrap;overflow:hidden">{name}</div>{cells}</div>"""
     base, acc = LEAGUE_THEME.get(r.get("league", "tpbl"), ("#0a0a0d", "#ffffff"))
+    title = st.get("title", "戰績排行")
     return f"""<div class="slide">
 <div class="bg" style="background:radial-gradient(circle at 85% 0%,{base} 0,transparent 70%),linear-gradient(180deg,{base} 0,#07090d 85%)"></div>
 <div class="streaks"></div><div class="grain"></div>
 {header(r, 'Standings')}
-<div style="position:absolute;left:56px;right:56px;top:150px">
-<div style="display:flex;align-items:baseline;justify-content:space-between">
-<div style="font-size:68px;font-weight:900;color:{acc}">{st.get('title', '戰績排行')}</div>
-<div style="font-size:26px;color:rgba(255,255,255,.6)">截至 {st['asof']}</div></div>
-<div style="display:flex;align-items:center;height:56px;margin-top:20px;font-size:24px;color:rgba(255,255,255,.55)">
-<div style="width:104px"></div><div style="flex:1"></div>{hdr}</div>{body}
-<div style="font-size:22px;color:rgba(255,255,255,.45);margin-top:16px">{st.get('note', '')}</div></div>
+<div style="position:absolute;left:56px;right:56px;top:140px">
+<div style="display:flex;align-items:baseline;justify-content:space-between;gap:20px">
+<div style="font-size:{fit(title, 72, 700)}px;font-weight:900;color:{acc};white-space:nowrap">{title}</div>
+<div style="font-size:38px;color:rgba(255,255,255,.7);white-space:nowrap">截至 {st['asof']}</div></div>
+<div style="display:flex;align-items:center;height:64px;margin-top:16px;font-size:36px;font-weight:700;color:rgba(255,255,255,.65)">
+<div style="width:104px;flex:none"></div><div style="flex:1"></div>{hdr}</div>{body}
+<div style="font-size:36px;line-height:1.35;color:rgba(255,255,255,.6);margin-top:18px">{short_note(st.get('note', ''))}</div></div>
 {footer(r)}</div>"""
+
+
+def short_note(note):
+    """Table footnote short enough for two lines at 36px."""
+    note = note.replace("（勝率相同以勝場數排列）", "")
+    note = note.replace("3-0／3-1 勝得 3 分、3-2 勝得 2 分、2-3 敗得 1 分", "3-0、3-1 勝 3 分・3-2 勝 2 分・2-3 敗 1 分")
+    return note
 
 
 def volley_leaders(r):

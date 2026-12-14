@@ -67,3 +67,23 @@ def test_players_page_has_three_per_team():
     html = R.players_slide(basketball())
     assert html.count("得分前三") == 2
     assert len(re.findall(r'class="anton" style="width:140px', html)) == 6
+
+
+@pytest.mark.parametrize("fixture", ["tpbl_game.json", "tpvl_game.json"])
+def test_standings_text_large(fixture):
+    html = R.standings_slide(load(fixture))
+    assert html and min(text_sizes(html)) >= R.MIN_TEXT
+
+
+def test_standings_worst_case_columns_fixed():
+    """Double-digit records, 12-game streaks and a 12.5 games-behind still use the fixed column widths."""
+    r = load("tpbl_game.json")
+    for t in r["standings"]["rows"]:
+        t["w"], t["l"], t["streak"] = t["w"] + 20, t["l"] + 15, "12連勝"
+    html = R.standings_slide(r)
+    assert html.count("width:160px;text-align:center;font-size:38px") == len(r["standings"]["rows"])
+    assert "white-space:nowrap" in html
+
+
+def test_standings_note_shortened():
+    assert R.short_note("積分：3-0／3-1 勝得 3 分、3-2 勝得 2 分、2-3 敗得 1 分") == "積分：3-0、3-1 勝 3 分・3-2 勝 2 分・2-3 敗 1 分"
