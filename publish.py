@@ -63,6 +63,13 @@ def check():
     except RuntimeError as e:
         print("limit check failed:", e)
     print("IG_PUBLISH =", os.environ.get("IG_PUBLISH", "(not set: dry run)"))
+    try:   # what kind of token this is (never prints the token itself)
+        tok = os.environ["IG_TOKEN"]
+        d = call("GET", "debug_token", input_token=tok).get("data", {})
+        print("token:", {k: d.get(k) for k in ("type", "app_id", "application", "expires_at", "data_access_expires_at", "profile_id", "user_id")})
+        print("token scopes:", d.get("scopes"))
+    except Exception as e:   # noqa: BLE001
+        print("token debug failed:", e)
 
 
 # ---------------------------------------------------------------- caption
