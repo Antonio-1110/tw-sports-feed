@@ -19,7 +19,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "tpbl"))
 import calendar_links as cal                     # noqa: E402
 from narrative import zh_num                     # noqa: E402
-from render import CSS, TEAM_STYLE, TEAM_PALETTE, fit   # noqa: E402
+from render import CSS, TEAM_STYLE, TEAM_PALETTE, fit, LEAGUE_THEME   # noqa: E402
 
 sys.path.insert(0, str(HERE.parent))
 import story_timing                              # noqa: E402  stories go up 22 h before tip-off
@@ -28,6 +28,9 @@ GAME_LENGTH = dt.timedelta(hours=2, minutes=30)
 #   "ics"  -> the game's .ics file directly (one tap, no extra page)   [default]
 #   "page" -> a small page with Google + Apple buttons (fallback if .ics fails inside Instagram's browser)
 STICKER_LINK = "page"  # Instagram's in-app browser hangs on .ics files, so stickers open a small game page  # stories go up at 10:00 on game day (earlier if the game starts before 13:00)
+
+
+LEAGUE_LABEL = {"tpbl": "TPBL 例行賽", "plg": "PLG 例行賽"}
 
 
 def team(g, side):
@@ -168,7 +171,7 @@ def story_html(g, schedule=(), post=None, asof=None):
 <div class="bg" style="background:linear-gradient(180deg,rgba(10,10,13,.05) 0,rgba(10,10,13,.18) 45%,rgba(10,10,13,.82) 72%,rgba(10,10,13,.92) 100%)"></div>
 <div class="streaks" style="opacity:.10"></div>
 <div style="position:absolute;left:56px;right:56px;top:250px;background:rgba(10,10,13,.66);border-radius:28px;padding:30px 34px 32px">
- <div style="display:inline-block;background:#fff;color:#0a0a0d;font-family:Chakra;font-weight:700;font-size:30px;letter-spacing:4px;padding:8px 20px">TPBL 例行賽</div>
+ <div style="display:inline-block;background:{LEAGUE_THEME.get(g.get("league", "tpbl"), ("", "#fff"))[1]};color:#0a0a0d;font-family:Chakra;font-weight:700;font-size:30px;letter-spacing:4px;padding:8px 20px">{LEAGUE_LABEL.get(g.get("league", "tpbl"), "例行賽")}</div>
  <div style="margin-top:26px;display:flex;align-items:baseline;gap:24px">
   <span class="anton" style="font-size:160px;line-height:.9">{mo}/{d}</span>
   <span style="font-size:50px;font-weight:900">{g['weekday']}</span>

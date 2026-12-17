@@ -124,3 +124,47 @@ def to_result(res, sched_game, schedule=()):
         f["streak"] = f["streak"] + 1 if f["streak_type"] == t else 1
         f["streak_type"] = t
     return r
+
+
+IN_PROGRESS = dt.timedelta(hours=3)   # the schedule page shows live scores, so a game this fresh may not be final
+
+
+def _start(g):
+    return dt.datetime.fromisoformat(f"{g['date']}T{g['time']}")
+
+
+def preview_items(schedule, now, days=2):
+    """Upcoming PLG games within `days`, in the same shape as tpbl_scraper.preview_items (for the
+    stories): both teams' record, streak, last-5 form and this season's earlier meetings.
+    game_id is "plg-<id>", the same key the schedule cache and published_stories use."""
+    final = [g for g in schedule if g["status"] == "COMPLETED" and _start(g) + IN_PROGRESS <= now]
+    final_ids = {g["id"] for g in final}
+    end = now.date() + dt.timedelta(days=days)
+    out = []
+    for g in schedule:
+        if g["id"] in final_ids or not (now.date() - dt.timedelta(days=1) <= dt.date.fromisoformat(g["date"]) <= end):
+            continue
+        if not g.get("time") or not g.get("home") or not g.get("away"):
+            continue
+        d = dt.date.fromisoformat(g["date"])
+        item = {"game_id": f"plg-{g['id']}", "league": "plg", "date": g["date"], "time": g["time"],
+                "weekday": f"({WEEKDAY[d.weekday()]})", "venue": g.get("venue") or "",
+                "home": _team(g["home"]), "away": _team(g["away"]), "form": {}, "h2h": []}
+        for side in ("home", "away"):
+            short = g[side]
+            f = form(final, short, "9999-12-31", 10 ** 9)
+            seq = []
+            for x in final:
+                if short in (x["home"], x["away"]):
+                    s = "home" if x["home"] == short else "away"
+                    o = "away" if s == "home" else "home"
+                    seq.append("W" if x[f"{s}_score"] > x[f"{o}_score"] else "L")
+            f["last5"] = "".join(seq[-5:])
+            item["form"][side] = f
+        for x in final:
+            if {x["home"], x["away"]} == {g["home"], g["away"]}:
+                ws, ls = ("home", "away") if x["home_score"] > x["away_score"] else ("away", "home")
+                item["h2h"].append({"date": x["date"], "winner": _team(x[ws])["key"], "winner_pts": x[f"{ws}_score"],
+                                    "loser": _team(x[ls])["key"], "loser_pts": x[f"{ls}_score"]})
+        out.append(item)
+    return out

@@ -406,7 +406,17 @@ def run_storypub():
     now = dt.datetime.now(tpbl.TZ).replace(tzinfo=None)
     pub_p = STATE / "published_stories.json"
     published = json.loads(pub_p.read_text()) if pub_p.exists() else []
-    items = tpbl.preview_items(2)
+    items = []
+    try:
+        items += tpbl.preview_items(2)
+    except Exception as e:  # noqa: BLE001
+        print("tpbl story data failed:", e)
+    try:
+        sys.path.insert(0, str(ROOT / "sources"))
+        import plg, plg_adapter  # noqa: E401,E402
+        items += plg_adapter.preview_items(plg.schedule(), now, 2)
+    except Exception as e:  # noqa: BLE001
+        print("plg story data failed:", e)
     out = OUT / "stories" / "live" / now.strftime("%Y-%m-%d")
     done, held = preview.render_live(items, now, out, published)
     for g, note in held:
