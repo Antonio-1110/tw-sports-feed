@@ -12,6 +12,9 @@ on:
       job:
         description: "tick (external timer), results, stories, radar, remind, history, leagues, igcheck, cache or probe"
         default: "results"
+      media_id:
+        description: "only for job=delete: the one Instagram post ID to delete"
+        default: ""
 
 concurrency:
   group: pipeline
@@ -80,6 +83,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           IG_USER_ID: "17841456820490649"
           IG_PUBLISH: ${{ vars.IG_POST || vars.IG_PUBLISH || 'on' }}   # repo variable IG_POST=off pauses posting
+          MEDIA_ID: ${{ github.event.inputs.media_id }}   # job=delete only; passed as env, never pasted into the script
           IG_DELETE: ${{ vars.IG_DELETE || 'off' }}   # repo variable IG_DELETE=on lets cleanup delete result posts older than 4 weeks
         run: |
           git config user.name "pipeline-bot"
@@ -97,6 +101,8 @@ jobs:
             radar)   python radar.py weekly; python radar.py sync; commit radar ;;
             remind)  python radar.py remind; commit remind ;;
             igcheck) python publish.py check; python publish.py cleanup || true ;;
+            listposts) python publish.py list ;;
+            delete) python publish.py delete ;;
             results)
               # stay up and check every 10 minutes while a game is in its window
               for i in $(seq 1 27); do

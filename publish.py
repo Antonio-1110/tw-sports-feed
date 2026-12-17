@@ -288,6 +288,38 @@ def cleanup():
                 break
 
 
+def _all_media():
+    after, out = None, []
+    for _ in range(20):
+        params = {"fields": "id,caption,timestamp,media_type,permalink", "limit": 50}
+        if after:
+            params["after"] = after
+        page = call("GET", f"{ig_user()}/media", **params)
+        out += page.get("data", [])
+        after = page.get("paging", {}).get("cursors", {}).get("after")
+        if not page.get("paging", {}).get("next"):
+            break
+    return out
+
+
+def list_media():
+    """Print every post, newest first (id, time, type, first caption line, link)."""
+    for m in _all_media():
+        head = (m.get("caption") or "").split("\n")[0][:40]
+        print("post:", m["id"], m["timestamp"], m.get("media_type"), "|", head, "|", m.get("permalink"))
+
+
+def delete_one():
+    """Delete exactly one post, named by MEDIA_ID, and only if it belongs to our account."""
+    mid = os.environ.get("MEDIA_ID", "").strip()
+    ours = {m["id"]: m for m in _all_media()}
+    if not mid or mid not in ours:
+        sys.exit(f"MEDIA_ID {mid!r} is not one of this account's posts; nothing deleted")
+    m = ours[mid]
+    print("deleting:", mid, m["timestamp"], (m.get("caption") or "").split("\n")[0][:40], m.get("permalink"))
+    print("result:", call("DELETE", mid))
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "check"
-    {"check": check, "results": results, "prepare": prepare, "cleanup": cleanup}[cmd]()
+    {"check": check, "results": results, "prepare": prepare, "cleanup": cleanup, "list": list_media, "delete": delete_one}[cmd]()
