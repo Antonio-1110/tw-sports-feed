@@ -81,15 +81,13 @@ def check():
         print("token scopes:", d.get("scopes"))
     except Exception as e:   # noqa: BLE001
         print("token debug failed:", e)
-    # delete-permission probe on an ID that is not one of our posts: a token that may delete gets
-    # "does not exist / unsupported", one that may not gets a permission error. Nothing is deleted.
+    # Meta answers a probe on a missing ID with the same "missing permissions" text either way,
+    # so judge delete rights from the token itself: a Page token holding instagram_manage_contents.
     try:
-        call("DELETE", "17800000000000001")
-        print("delete probe: unexpected success")
-    except RuntimeError as e:
-        msg = str(e)
-        perm = any(w in msg.lower() for w in ("permission", "(#10)", "(#200)", "not authorized"))
-        print("delete probe:", "NO delete permission" if perm else "delete permission OK", "|", msg[:160])
+        ok = d.get("type") == "PAGE" and "instagram_manage_contents" in (d.get("scopes") or [])
+        print("delete permission:", "OK (Page token with instagram_manage_contents)" if ok else "MISSING")
+    except NameError:
+        print("delete permission: unknown (token debug failed)")
 
 
 # ---------------------------------------------------------------- caption
