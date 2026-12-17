@@ -319,6 +319,10 @@ def prune_outputs(keep_days=KEEP_DAYS):
         if f.is_dir() and re.fullmatch(r"\d{4}-\d{2}-\d{2}", f.name) and dt.date.fromisoformat(f.name) < cutoff:
             shutil.rmtree(f)
             removed.append(f"stories/{f.name}")
+    for f in (OUT / "stories" / "live").glob("*"):
+        if f.is_dir() and re.fullmatch(r"\d{4}-\d{2}-\d{2}", f.name) and dt.date.fromisoformat(f.name) < cutoff:
+            shutil.rmtree(f)
+            removed.append(f"stories/live/{f.name}")
     if removed:
         print("pruned", removed)
 
@@ -395,6 +399,29 @@ def run_stories(days=8):
         print(g["game_id"], g["date"], g["time"], note or f"post {post:%m/%d %H:%M}")
 
 
+def run_storypub():
+    """Render the upcoming-game stories that are due now (22 h before tip-off) from fresh data.
+    They are listed in state/stories_due.json; publish.py stories posts them after the commit."""
+    import preview  # noqa: E402
+    now = dt.datetime.now(tpbl.TZ).replace(tzinfo=None)
+    pub_p = STATE / "published_stories.json"
+    published = json.loads(pub_p.read_text()) if pub_p.exists() else []
+    items = tpbl.preview_items(2)
+    out = OUT / "stories" / "live" / now.strftime("%Y-%m-%d")
+    done, held = preview.render_live(items, now, out, published)
+    for g, note in held:
+        print("story held:", g["game_id"], note)
+    due_p = STATE / "stories_due.json"
+    due = json.loads(due_p.read_text()) if due_p.exists() else []
+    known = {d["key"] for d in due}
+    for g, path in done:
+        print("story ready:", g["game_id"], path.relative_to(ROOT))
+        if str(g["game_id"]) not in known:
+            due.append({"key": str(g["game_id"]), "path": path.relative_to(ROOT).as_posix(),
+                        "tipoff": f"{g['date']}T{g['time']}"})
+    save("stories_due.json", due)
+
+
 def run_leagues():
     """Pull schedules and the latest finished games for the other Taiwan leagues (PLG, TPVL)."""
     sys.path.insert(0, str(ROOT / "sources"))
@@ -438,5 +465,5 @@ if __name__ == "__main__":
     if (STATE / "headline_history.json").exists():
         shutil.copy(STATE / "headline_history.json", ROOT / "render" / "headline_history.json")
     cmd = sys.argv[1] if len(sys.argv) > 1 else "results"
-    {"results": run_results, "stories": run_stories,
+    {"results": run_results, "stories": run_stories, "storypub": run_storypub,
      "history": lambda: run_history(full=True), "leagues": run_leagues, "igcheck": lambda: None, "cache": write_schedule_cache, "prune": prune_outputs, "plghistory": lambda: __import__("plg_history").sync(full=True)}[cmd]()

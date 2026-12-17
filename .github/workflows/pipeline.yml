@@ -52,7 +52,7 @@ jobs:
           if [ "${{ steps.job.outputs.name }}" != "results" ] || { [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ steps.job.outputs.tick }}" != "1" ]; }; then
             echo "go=1" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          if python3 gate.py ${{ steps.job.outputs.catchup == '1' && '--catchup' || '' }}; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "go=0" >> "$GITHUB_OUTPUT"; fi
+          if python3 gate.py --with-stories ${{ steps.job.outputs.catchup == '1' && '--catchup' || '' }}; then echo "go=1" >> "$GITHUB_OUTPUT"; else echo "go=0" >> "$GITHUB_OUTPUT"; fi
 
       - uses: actions/setup-python@v5
         if: steps.gate.outputs.go == '1'
@@ -103,9 +103,15 @@ jobs:
             igcheck) python publish.py check; python publish.py cleanup || true ;;
             listposts) python publish.py list ;;
             delete) python publish.py delete ;;
+            storypub) python pipeline.py storypub; commit stories; python publish.py stories; commit "stories published" ;;
             results)
               # stay up and check every 10 minutes while a game is in its window
               for i in $(seq 1 27); do
+                # upcoming-game stories: rendered fresh and published 22 h before tip-off
+                python pipeline.py storypub || true
+                commit stories
+                python publish.py stories || true
+                commit "stories published"
                 python pipeline.py results
                 python publish.py prepare
                 commit results

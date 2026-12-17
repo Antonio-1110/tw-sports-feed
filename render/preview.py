@@ -4,11 +4,12 @@ Upcoming-game kit for the weekly Meta Business Suite session.
   python preview.py ../fixtures/upcoming_week.json week_out https://USER.github.io/REPO
 
 Writes into week_out/:
-  stories/tpbl-YYYYMMDD-<away>-vs-<home>.png      1080x1920 story, bottom area left free for the link sticker
-  site/g/<game_id>.html      page the link sticker points to (Google + Apple/Outlook buttons)
+  stories/tpbl-YYYYMMDD-<away>-vs-<home>.png      1080x1920 story preview (the live story is re-rendered with fresh
+                             data and published automatically 22 h before tip-off: pipeline.py storypub)
+  site/g/<game_id>.html      per-game "add to calendar" page (linked from the bio page)
   site/games/<id>.ics, site/teams/<team>.ics, site/league.ics   calendar files (calendar_links.py)
   site/index.html            bio page: subscribe to a team's whole season + this week's games
-  checklist.html             what to schedule in Business Suite: image, link, time, sticker text
+  checklist.html             preview of this week's stories and when each one goes up
 Upload week_out/site/ to GitHub Pages; the checklist and stories stay on your computer.
 """
 import json, os, sys, pathlib, html, datetime as dt
@@ -20,8 +21,8 @@ import calendar_links as cal                     # noqa: E402
 from narrative import zh_num                     # noqa: E402
 from render import CSS, TEAM_STYLE, TEAM_PALETTE, fit   # noqa: E402
 
-POST_HOUR = 12          # stories go up at 12:00 ...
-DAYS_BEFORE = 3         # ... this many days before the game (never before the story is ready)
+sys.path.insert(0, str(HERE.parent))
+import story_timing                              # noqa: E402  stories go up 22 h before tip-off
 GAME_LENGTH = dt.timedelta(hours=2, minutes=30)
 # What the story's link sticker opens:
 #   "ics"  -> the game's .ics file directly (one tap, no extra page)   [default]
@@ -45,18 +46,9 @@ def team_games_between(schedule, key, after, before, exclude_id):
 
 
 def post_time(g, schedule, data_time):
-    """DAYS_BEFORE days before the game at POST_HOUR (never in the past).
-    Returns (post_time, defer_reason). If either team plays between the data snapshot and the post
-    time, the record on the image would already be outdated when it goes up, so the story is
-    left for the next batch run, which will have fresh records."""
-    start = start_of(g)
-    t = max((start - dt.timedelta(days=DAYS_BEFORE)).replace(hour=POST_HOUR, minute=0), data_time)
-    t = min(t, start - dt.timedelta(hours=4))
-    for side in ("away", "home"):
-        xs = team_games_between(schedule, g[side]["key"], data_time, t, g["game_id"])
-        if xs:
-            return t, f"下次批次再產生：{team(g, side)[0]} {start_of(xs[0]):%m/%d} 先有比賽，戰績會變"
-    return t, ""
+    """When the story is published: story_timing.LEAD before tip-off. Returns (time, note); the note
+    is always empty because the live story is rendered from data fetched at that moment."""
+    return start_of(g) - story_timing.LEAD, ""
 
 
 def is_next_game(g, side, schedule, from_time):
@@ -193,9 +185,10 @@ def story_html(g, schedule=(), post=None, asof=None):
  <div style="font-size:30px;font-weight:700;color:rgba(255,255,255,.6);margin-bottom:12px">看點</div>
  {''.join(f'<div style="font-size:{fit(t, 50, 936)}px;font-weight:900;line-height:1.45;white-space:nowrap">{html.escape(t)}</div>' for t in lines)}
 </div>
-<div style="position:absolute;left:250px;width:580px;top:1550px;height:130px;border:3px dashed rgba(255,255,255,.4);border-radius:65px"></div>
-<div style="position:absolute;left:0;right:0;top:1700px;text-align:center;font-size:30px;color:rgba(255,255,255,.7)">點上方貼圖，一鍵加入行事曆</div>
-<div class="brand" style="position:absolute;bottom:130px;right:72px;font-size:24px;opacity:.6">@pro_sport.taiwan</div>
+<div style="position:absolute;left:72px;right:72px;top:1560px;background:rgba(10,10,13,.66);border-radius:28px;padding:30px 36px;text-align:center">
+ <div style="font-size:48px;font-weight:900">賽後第一時間看戰報</div>
+ <div style="font-size:38px;font-weight:700;margin-top:12px;color:rgba(255,255,255,.85)">追蹤 @pro_sport.taiwan</div>
+</div>
 </div>"""
 
 
@@ -283,9 +276,8 @@ def checklist(plan, base, story_dir):
     return f"""<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><title>限動排程</title>
 <style>body{{font-family:-apple-system,'Noto Sans TC',sans-serif;margin:24px}}td,th{{border-bottom:1px solid #ddd;padding:10px;vertical-align:top;text-align:left}}
 code{{font-size:12px}}</style></head><body>
-<h2>本週限動排程（Meta Business Suite）</h2>
-<ol><li>Business Suite → 建立限時動態 → 上傳圖片</li><li>編輯 → 連結貼圖 → 貼上連結，貼圖文字填「加入行事曆」，放在虛線框內</li>
-<li>改成「排程」，填入下方時間 → 排程</li></ol>
+<h2>本週限動（自動發布）</h2>
+<p>每則限動在開賽前 22 小時自動發布，圖片當下用最新戰績重新產生；下方為預覽。若想加連結貼圖，可自行在 Instagram 補發。</p>
 <table><tr><th>圖片</th><th>比賽</th><th>發布時間</th><th>連結</th><th>貼圖文字</th><th>完成</th></tr>{''.join(rows)}</table>
 {("<h3>下次批次</h3><table>" + "".join(later) + "</table>") if later else ""}
 </body></html>"""
@@ -318,6 +310,37 @@ def build(games_path, out, base, data_time=None):
             pg.screenshot(path=f"{out}/stories/{cal.ics_name(g)[:-4]}.png")
         b.close()
     return plan
+
+
+def render_live(items, now, out_dir, published=()):
+    """Render the stories that are due now (story_timing.plan) from fresh data, as JPEGs.
+    Returns (rendered [(game, path)], held [(game, note)])."""
+    from PIL import Image
+    due, held = story_timing.plan(items, now, {str(x) for x in published})
+    return _render(due, items, now, out_dir, Image), held
+
+
+def _render(due, items, now, out_dir, Image):
+    out_dir = pathlib.Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    done = []
+    if not due:
+        return done
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(executable_path=os.environ.get("CHROME_PATH", "/usr/bin/google-chrome"), args=["--no-sandbox"])
+        pg = b.new_page(viewport={"width": 1080, "height": 1920})
+        for g, _ in due:
+            body = story_html(g, items, now, asof=now)
+            pg.set_content(f"<html><head><meta charset=utf-8><style>{CSS}body{{height:1920px}}</style></head><body>{body}</body></html>")
+            pg.wait_for_timeout(150)
+            png = out_dir / f"{cal.ics_name(g)[:-4]}.png"
+            pg.screenshot(path=str(png))
+            jpg = png.with_suffix(".jpg")
+            Image.open(png).convert("RGB").save(jpg, quality=92)
+            png.unlink()
+            done.append((g, jpg))
+        b.close()
+    return done
 
 
 if __name__ == "__main__":

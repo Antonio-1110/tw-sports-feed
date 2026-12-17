@@ -8,7 +8,9 @@ Window per game (Taiwan time):
 Catch-up mode (--catchup): any unposted game that started 2–36 h ago counts, for the morning runs
 that rescue games GitHub's scheduler skipped.
 
-  python gate.py [--catchup]   -> prints the pending games; exit 0 if any, 1 if none
+  python gate.py [--catchup] [--with-stories]   -> prints the pending games; exit 0 if any, 1 if none
+--with-stories also opens the gate when an upcoming game's story is due (story_timing.py); only the
+first check of a run uses it, so a run's 10-minute results loop doesn't keep going for a story.
 Reads state/schedule_cache.json, written by pipeline.py (results and stories runs).
 """
 from __future__ import annotations
@@ -71,10 +73,23 @@ def pending(now, catchup=False):
     return out
 
 
+def story_due(now):
+    import story_timing
+    cache = json.loads((ROOT / "state" / "schedule_cache.json").read_text())
+    pub_p = ROOT / "state" / "published_stories.json"
+    published = {str(x) for x in json.loads(pub_p.read_text())} if pub_p.exists() else set()
+    return story_timing.any_due_from_cache(cache, now.astimezone(TZ).replace(tzinfo=None), published)
+
+
 if __name__ == "__main__":
     catchup = "--catchup" in sys.argv
     try:
         p = pending(dt.datetime.now(TZ), catchup)
+        if not p and "--with-stories" in sys.argv:
+            e = story_due(dt.datetime.now(TZ))
+            if e:
+                print(f"story due for {e['key']} (tip-off {e['start']})")
+                sys.exit(0)
     except FileNotFoundError:
         print("no schedule cache yet -> run")
         sys.exit(0)

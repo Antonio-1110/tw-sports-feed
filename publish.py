@@ -255,6 +255,43 @@ def results():
     pub_path.write_text(json.dumps(done, indent=1))
 
 
+def stories():
+    """Publish the stories pipeline.py storypub rendered (state/stories_due.json), after they are committed.
+    A story whose game has already started is dropped instead of posted."""
+    due_p, pub_p = STATE / "stories_due.json", STATE / "published_stories.json"
+    due = json.loads(due_p.read_text()) if due_p.exists() else []
+    published = json.loads(pub_p.read_text()) if pub_p.exists() else []
+    if not due:
+        print("stories: none due")
+        return
+    live = os.environ.get("IG_PUBLISH", "").strip().lower() in ("on", "true", "1", "yes")
+    sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
+    now = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).replace(tzinfo=None)
+    keep = []
+    for d in due:
+        if d["key"] in published:
+            continue
+        if dt.datetime.fromisoformat(d["tipoff"]) <= now:
+            print("story too late, dropped:", d["key"])
+            continue
+        url = raw_url(ROOT / d["path"], sha)
+        print("story:", d["key"], url)
+        if not live:
+            keep.append(d)
+            continue
+        try:
+            cid = call("POST", f"{ig_user()}/media", image_url=url, media_type="STORIES")["id"]
+            wait_ready(cid)
+            mid = call("POST", f"{ig_user()}/media_publish", creation_id=cid)["id"]
+            print("story published:", d["key"], mid)
+            published.append(d["key"])
+        except RuntimeError as e:
+            print("story publish failed (retried next run):", d["key"], e)
+            keep.append(d)
+    due_p.write_text(json.dumps(keep, ensure_ascii=False, indent=1))
+    pub_p.write_text(json.dumps(published[-500:], indent=1))
+
+
 CLEANUP_DAYS = 28   # result posts older than this are removed from Instagram
 
 
@@ -322,4 +359,4 @@ def delete_one():
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "check"
-    {"check": check, "results": results, "prepare": prepare, "cleanup": cleanup, "list": list_media, "delete": delete_one}[cmd]()
+    {"check": check, "results": results, "prepare": prepare, "cleanup": cleanup, "list": list_media, "delete": delete_one, "stories": stories}[cmd]()
