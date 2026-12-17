@@ -467,5 +467,17 @@
   ],
   "style": "swiss",
   "league": "tvl-women"
+ },
+ {
+  "game_id": 735,
+  "phrases": [
+   "主場拿下",
+   "哈特籃板稱霸",
+   "穩住兩位數領先",
+   "穩住勝局",
+   "開局就拉開"
+  ],
+  "style": "newspaper",
+  "league": "plg"
  }
 ]
