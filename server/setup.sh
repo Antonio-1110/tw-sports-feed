@@ -56,7 +56,7 @@ read -rsp "  IG_TOKEN (input hidden${old_ig:+; Enter keeps the saved one}): " ig
 echo "GitHub: a fine-grained token for Antonio-1110/tw-sports-feed only, with"
 echo "  Contents: Read and write, Issues: Read and write (github.com/settings/personal-access-tokens/new)."
 read -rsp "  GITHUB_TOKEN (input hidden${old_gh:+; Enter keeps the saved one}): " gh; echo
-ig="${ig:-$old_ig}"; gh="${gh:-$old_gh}"
+ig="$(printf '%s' "${ig:-$old_ig}" | tr -d '[:space:]')"; gh="$(printf '%s' "${gh:-$old_gh}" | tr -d '[:space:]')"
 [ -n "$ig" ] && [ -n "$gh" ] || { echo "Both tokens are needed. Run this script again."; exit 1; }
 umask 077
 cat > "$ENVF" <<EOF
@@ -71,8 +71,12 @@ EOF
 chmod 600 "$ENVF"
 unset ig gh old_ig old_gh
 
-# git push uses the token from the env file at run time; it is never written into the repo's config
-git config credential.helper '!f() { echo username=x-access-token; echo "password=$GITHUB_TOKEN"; }; f'
+# git push uses the token from the env file at run time; it is never written into the repo's config.
+# The empty first entry clears any GitHub login saved elsewhere on this machine (global credential
+# store, an older token), which git would otherwise try first.
+git config --unset-all credential.helper 2>/dev/null || true
+git config --add credential.helper ''
+git config --add credential.helper '!f() { echo username=x-access-token; echo "password=$GITHUB_TOKEN"; }; f'
 git config user.name "pipeline-bot"
 git config user.email "pipeline-bot@users.noreply.github.com"
 
@@ -81,8 +85,9 @@ set -a; . "$ENVF"; set +a
 export TZ=Asia/Taipei
 out="$(python publish.py check 2>&1 || true)"
 echo "$out" | grep -E "^(account|delete permission)" || { echo "$out" | tail -15; echo "Instagram check failed - see above"; exit 1; }
-GIT_TERMINAL_PROMPT=0 git push --dry-run -q origin HEAD && echo "GitHub push: OK" \
-  || { echo "GitHub push failed - check the token's Contents permission"; exit 1; }
+if GIT_TERMINAL_PROMPT=0 git push --dry-run -q origin HEAD; then echo "GitHub push: OK"; else
+  echo "GitHub push failed. Git is using these logins, in order:"; git config --show-origin --get-all credential.helper
+  echo "Check the token has Contents: Read and write on Antonio-1110/tw-sports-feed."; exit 1; fi
 
 step "6/7 Keep the laptop awake with the lid closed"
 sudo mkdir -p /etc/systemd/logind.conf.d
