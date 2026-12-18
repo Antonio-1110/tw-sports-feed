@@ -479,5 +479,17 @@
   ],
   "style": "newspaper",
   "league": "plg"
+ },
+ {
+  "game_id": 38278,
+  "phrases": [
+   "多點開花",
+   "客場拿下",
+   "穩住領先",
+   "開局比分緊咬",
+   "關門"
+  ],
+  "style": "sportspaper",
+  "league": "tpbl"
  }
 ]
