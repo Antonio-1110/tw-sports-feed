@@ -42,7 +42,7 @@ git pull -q --rebase
 [ -d .venv ] || python3 -m venv .venv
 . .venv/bin/activate
 pip install --upgrade pip | tail -1
-pip install --progress-bar on requests playwright beautifulsoup4 pillow pytest | grep -v '^Requirement already'
+pip install --progress-bar on requests playwright beautifulsoup4 pillow pytest | { grep -v '^Requirement already' || true; }
 if [ -z "$CHROME" ]; then
   python -m playwright install --with-deps chromium > /dev/null
   CHROME="$(python -c 'from playwright.sync_api import sync_playwright as s; p=s().start(); print(p.chromium.executable_path); p.stop()')"
