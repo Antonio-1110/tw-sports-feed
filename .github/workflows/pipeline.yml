@@ -1,12 +1,8 @@
 name: pipeline
 
 on:
-  schedule:
-    # Taiwan time = UTC+8. Results runs only do work when gate.py finds a game in its window
-    # (tip-off + 2h until posted; + 15 min per overtime). Outside the window they stop after a few seconds.
-    - cron: "*/10 6-17 * * *"     # results launcher: 14:00–01:50 Taiwan time
-    - cron: "40 0,4 * * *"        # catch-up 08:40 / 12:40 Taiwan time (GitHub sometimes skips scheduled runs)
-    - cron: "17 1 * * 1,4"        # stories: Mon + Thu 09:17 Taiwan time
+  # No schedule here: the home server (server/setup.sh, a systemd timer every 10 minutes) runs the
+  # jobs. Two schedulers would post the same game twice. Manual runs below still work.
   workflow_dispatch:
     inputs:
       job:
