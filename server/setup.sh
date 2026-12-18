@@ -7,7 +7,7 @@
 #
 # It installs what the pipeline needs, asks for two tokens (typed input is hidden and stored only in
 # ~/.config/tw-sports-feed/env, readable by you alone), keeps the laptop awake with the lid closed,
-# checks everything works, and starts a timer that runs server/tick.sh every 10 minutes.
+# checks everything works, and starts the timers (server/timers.sh): a daily run plus runs at game times.
 # Safe to run again (e.g. to replace a token).
 set -euo pipefail
 REPO="$HOME/tw-sports-feed"
@@ -108,41 +108,16 @@ printf '[Login]\nHandleLidSwitch=ignore\nHandleLidSwitchExternalPower=ignore\nHa
 sudo systemctl mask -q sleep.target suspend.target hibernate.target hybrid-sleep.target
 echo "Lid and sleep settings take full effect after the next reboot."
 
-step "7/7 The 10-minute timer"
-mkdir -p "$HOME/.config/systemd/user"
-cat > "$HOME/.config/systemd/user/tw-sports-tick.service" <<EOF
-[Unit]
-Description=tw-sports-feed tick (posts results and stories when due)
-Wants=network-online.target
-After=network-online.target
-
-[Service]
-Type=oneshot
-ExecStart=/bin/bash $REPO/server/tick.sh
-TimeoutStartSec=50min
-EOF
-cat > "$HOME/.config/systemd/user/tw-sports-tick.timer" <<EOF
-[Unit]
-Description=Run the tw-sports-feed tick every 10 minutes
-
-[Timer]
-OnCalendar=*:0/10
-AccuracySec=1s
-Persistent=false
-
-[Install]
-WantedBy=timers.target
-EOF
-sudo loginctl enable-linger "$USER"      # run the timer even when nobody is logged in
-systemctl --user daemon-reload
-systemctl --user enable --now tw-sports-tick.timer
-systemctl --user list-timers tw-sports-tick.timer --no-pager
+step "7/7 The timers"
+sudo loginctl enable-linger "$USER"      # run the timers even when nobody is logged in
+bash "$REPO/server/timers.sh"
 
 cat <<EOF
 
-Done. The laptop now checks every 10 minutes and posts results and stories when they are due.
-  Last runs:   journalctl --user -u tw-sports-tick -n 50 --no-pager
-  Next run:    systemctl --user list-timers tw-sports-tick.timer
-  Pause:       systemctl --user stop tw-sports-tick.timer     (start again: ... start ...)
+Done. The laptop runs once a day at 09:10 and again at each game's result and story times.
+  Last runs:   journalctl --user -u 'tw-sports-*' -n 50 --no-pager
+  Next runs:   systemctl --user list-timers 'tw-sports-*'
+  Plan:        cd ~/tw-sports-feed && python3 plan.py
+  Pause:       systemctl --user stop tw-sports-daily.timer tw-sports-games.timer   (start again: ... start ...)
   New token:   bash ~/tw-sports-feed/server/setup.sh
 EOF

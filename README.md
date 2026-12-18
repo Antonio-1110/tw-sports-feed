@@ -4,14 +4,17 @@ Automated Taiwan sports posts for Instagram / Facebook. TPBL first.
 
 ## What runs where
 
-GitHub Actions (`.github/workflows/pipeline.yml`) runs `pipeline.py` on a schedule. All times are Taiwan time.
+The home server (a laptop, set up with `server/setup.sh`) runs everything. All times are Taiwan time.
 
-| Job | When | What it does |
+| Run | When | What it does |
 |---|---|---|
-| `results` | every 30 min, 17:05–00:35 | Finds newly finished games and waits until the box score adds up. Then it renders the result carousel into `outputs/results/<date>_<id>/`. |
-| `stories` | Mon + Thu 09:17 | Renders upcoming-game stories and a Business Suite checklist into `outputs/stories/<date>/`. It also publishes the calendar files and the bio page to `docs/` (GitHub Pages). |
+| daily | 09:10 every day (at boot if the laptop was off) | Refreshes the schedule, posts any game that was missed, and on Mon + Thu renders the story batch and Business Suite checklist into `outputs/stories/<date>/` and publishes the calendar files and bio page to `docs/`. Then `plan.py` sets the game timer for the next 36 h. |
+| game | tip-off + 2 h | Waits until the box score adds up, then renders the result carousel into `outputs/results/<date>_<id>/` and posts it. Re-checks every 10 min until the game is posted or its window closes. |
+| story | tip-off − 22 h (TPBL, PLG), retried hourly for 5 h | Renders and posts the upcoming-game story. |
 
-You can run either job by hand: **Actions → pipeline → Run workflow** and type `results` or `stories`.
+See the plan: `python3 plan.py`. Next runs: `systemctl --user list-timers 'tw-sports-*'`.
+
+The event radar (`radar.py`) is paused: nothing schedules it. Run it by hand if needed: **Actions → pipeline → Run workflow** with `radar` or `remind`. GitHub Actions has no schedule of its own, so the same page also runs any other job by hand.
 
 ## Your part
 
