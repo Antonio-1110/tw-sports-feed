@@ -15,15 +15,20 @@ ENVF="$CONF/env"
 step() { printf '\n== %s\n' "$*"; }
 
 step "1/7 System packages (asks for your sudo password)"
-sudo apt-get update -qq
-sudo apt-get install -y -qq git curl python3 python3-venv python3-pip nodejs npm \
-  fonts-noto-cjk fonts-noto-cjk-extra ca-certificates > /dev/null
+echo "Downloads a few hundred MB; takes 5-15 min. Progress is shown below."
+echo "(On a fresh Ubuntu install, automatic updates may hold the package lock: apt waits up to 20 min.)"
+APT="sudo apt-get -o DPkg::Lock::Timeout=1200"
+$APT update
+$APT install -y git curl python3 python3-venv python3-pip nodejs npm \
+  fonts-noto-cjk fonts-noto-cjk-extra ca-certificates
 
 step "2/7 Chrome (used to draw the posts)"
 if [ "$(dpkg --print-architecture)" = "amd64" ]; then
   if ! command -v google-chrome > /dev/null; then
-    curl -fsSLo /tmp/chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
-    sudo apt-get install -y -qq /tmp/chrome.deb > /dev/null && rm -f /tmp/chrome.deb
+    curl -fL --progress-bar -o /tmp/chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+    sudo apt-get -o DPkg::Lock::Timeout=1200 install -y /tmp/chrome.deb && rm -f /tmp/chrome.deb
+  else
+    echo "already installed"
   fi
   CHROME=/usr/bin/google-chrome
 else
@@ -34,16 +39,21 @@ step "3/7 Code and Python packages"
 [ -d "$REPO/.git" ] || git clone -q https://github.com/Antonio-1110/tw-sports-feed.git "$REPO"
 cd "$REPO"
 git pull -q --rebase
-python3 -m venv .venv
+[ -d .venv ] || python3 -m venv .venv
 . .venv/bin/activate
-pip install -q --upgrade pip
-pip install -q requests playwright beautifulsoup4 pillow pytest
+pip install --upgrade pip | tail -1
+pip install --progress-bar on requests playwright beautifulsoup4 pillow pytest | grep -v '^Requirement already'
 if [ -z "$CHROME" ]; then
   python -m playwright install --with-deps chromium > /dev/null
   CHROME="$(python -c 'from playwright.sync_api import sync_playwright as s; p=s().start(); print(p.chromium.executable_path); p.stop()')"
 fi
-(cd render && npm install --silent)
-python -m pytest tests -q | tail -1
+echo "Installing the fonts the posts use (npm)..."
+(cd render && npm install --no-fund --no-audit)
+echo "Running the tests..."
+if ! python -m pytest tests -q > /tmp/tw-sports-setup-tests.txt 2>&1; then
+  tail -30 /tmp/tw-sports-setup-tests.txt; echo "Tests failed - see above. Nothing was changed after this point."; exit 1
+fi
+tail -1 /tmp/tw-sports-setup-tests.txt
 
 step "4/7 Tokens"
 mkdir -p "$CONF"; chmod 700 "$CONF"
@@ -51,6 +61,7 @@ old_ig=""; old_gh=""
 if [ -f "$ENVF" ]; then
   old_ig="$(sed -n 's/^IG_TOKEN=//p' "$ENVF")"; old_gh="$(sed -n 's/^GITHUB_TOKEN=//p' "$ENVF")"
 fi
+echo "The two prompts below hide what you type or paste: nothing appears. Paste, then press Enter."
 echo "Instagram: the never-expiring Page token (the same one saved as the IG_TOKEN secret on GitHub)."
 read -rsp "  IG_TOKEN (input hidden${old_ig:+; Enter keeps the saved one}): " ig; echo
 echo "GitHub: a fine-grained token for Antonio-1110/tw-sports-feed only, with"
