@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # One-time setup of the home server (Ubuntu / Debian laptop). Run it over SSH as your normal user:
 #
-#   git clone https://github.com/Antonio-1110/tw-sports-feed.git ~/tw-sports-feed
+#   git clone --depth 1 https://github.com/Antonio-1110/tw-sports-feed.git ~/tw-sports-feed
+#   (--depth 1 downloads only the latest files, not the ~170 MB of old history)
 #   bash ~/tw-sports-feed/server/setup.sh
 #
 # It installs what the pipeline needs, asks for two tokens (typed input is hidden and stored only in
@@ -36,7 +37,7 @@ else
 fi
 
 step "3/7 Code and Python packages"
-[ -d "$REPO/.git" ] || git clone -q https://github.com/Antonio-1110/tw-sports-feed.git "$REPO"
+[ -d "$REPO/.git" ] || git clone --depth 1 https://github.com/Antonio-1110/tw-sports-feed.git "$REPO"
 cd "$REPO"
 git pull -q --rebase
 [ -d .venv ] || python3 -m venv .venv
