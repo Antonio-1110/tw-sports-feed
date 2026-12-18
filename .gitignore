@@ -2,3 +2,5 @@ render/node_modules/
 render/headline_history.json
 __pycache__/
 *.pyc
+.venv/
+.tick.lock

@@ -86,42 +86,7 @@ jobs:
           MEDIA_ID: ${{ github.event.inputs.media_id }}   # job=delete only; passed as env, never pasted into the script
           IG_DELETE: ${{ vars.IG_DELETE || 'off' }}   # repo variable IG_DELETE=on lets cleanup delete result posts older than 4 weeks
         run: |
-          git config user.name "pipeline-bot"
-          git config user.email "pipeline-bot@users.noreply.github.com"
-          commit() {
-            for d in outputs docs state data probe/out; do [ -e "$d" ] && git add -A "$d"; done
-            if git diff --cached --quiet; then echo "nothing new"; else
-              git commit -q -m "pipeline: $1 $(date +%F_%H%M)"
-              git pull -q --rebase && git push -q
-            fi
-          }
-          job="${{ steps.job.outputs.name }}"
-          case "$job" in
-            probe)   python probe/fetch.py; commit probe ;;
-            radar)   python radar.py weekly; python radar.py sync; commit radar ;;
-            remind)  python radar.py remind; commit remind ;;
-            igcheck) python publish.py check; python publish.py cleanup || true ;;
-            listposts) python publish.py list ;;
-            delete) python publish.py delete ;;
-            storypub) python pipeline.py storypub; commit stories; python publish.py stories; commit "stories published" ;;
-            results)
-              # stay up and check every 10 minutes while a game is in its window
-              for i in $(seq 1 27); do
-                # upcoming-game stories: rendered fresh and published 22 h before tip-off
-                python pipeline.py storypub || true
-                commit stories
-                python publish.py stories || true
-                commit "stories published"
-                python pipeline.py results
-                python publish.py prepare
-                commit results
-                python publish.py results
-                commit published
-                [ "$i" = "1" ] && { python publish.py cleanup || true; }
-                if [ "${{ steps.job.outputs.catchup }}" = "1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then break; fi
-                python3 gate.py || break
-                sleep 600
-                git pull -q --rebase
-              done ;;
-            *)       python pipeline.py "$job"; commit "$job" ;;
-          esac
+          export JOB="${{ steps.job.outputs.name }}" CATCHUP="${{ steps.job.outputs.catchup == '1' && '1' || '0' }}"
+          # a manual run (anything but a tick) does one pass and stops
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then export SINGLE=1; fi
+          bash scripts/run_job.sh
