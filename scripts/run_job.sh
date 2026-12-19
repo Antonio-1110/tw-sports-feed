@@ -2,7 +2,7 @@
 # Runs one pipeline job. Shared by GitHub Actions (.github/workflows/pipeline.yml) and the home
 # server (server/tick.sh), so both do exactly the same steps.
 #
-#   JOB      results | stories | storypub | radar | remind | igcheck | listposts | delete | probe | <pipeline.py job>
+#   JOB      results | stories | storypub | radar | remind | igcheck | listposts | delete | probe | hbl | <pipeline.py job>
 #   CATCHUP  1 = morning/noon catch-up pass (results only)
 #   SINGLE   1 = one results pass and stop (manual runs, and the home server, whose timer comes back
 #            every 10 minutes); otherwise stay up and re-check every 10 minutes while a game is in its window
@@ -23,6 +23,7 @@ commit() {
 
 case "$JOB" in
   probe)     python probe/fetch.py; commit probe ;;
+  hbl)       python sources/hbl.py collect; commit hbl ;;   # HBL standings, games and box scores into data/hbl/ (collection only)
   radar)     python radar.py weekly; python radar.py sync; commit radar ;;
   remind)    python radar.py remind; commit remind ;;
   igcheck)   python publish.py check; python publish.py cleanup || true ;;
