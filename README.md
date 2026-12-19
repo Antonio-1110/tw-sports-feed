@@ -29,6 +29,7 @@ The event radar (`radar.py`) is paused: nothing schedules it. Run it by hand if 
 
 ## Layout
 
+- `sources/hbl.py`: HBL (high school league) collector. It opens hbl.com.tw in headless Chromium, because the box scores are drawn by the page, and saves standings, games and every finished game's box score to `data/hbl/<season>/<division>/`. Collection only: nothing posts from it yet. Run it by hand with `python sources/hbl.py collect` on the server, or **Actions → pipeline → Run workflow** with `hbl`. `python sources/hbl.py standouts` lists the big games and per-game leaders from what is saved. Division ids for a new season come from the URL after 切換賽事 on the site's 賽程戰績 page (`DIVISIONS` at the top of the file).
 - `tpbl/`: the TPBL API scraper, the Traditional Chinese headline and subline engine (`narrative.py`), and the calendar files (`calendar_links.py`).
 - `render/`: result carousels (`render.py` split layout, `themes.py` paper and poster layouts) and upcoming stories (`preview.py`).
 - `state/`: games already posted, headline history (so phrasing isn't repeated) and layout rotation.
