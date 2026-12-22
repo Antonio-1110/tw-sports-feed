@@ -1,0 +1,319 @@
+{
+ "tpbl": {},
+ "plg": {
+  "勇士": {
+   "logo": "https://d36fypkbmmogz6.cloudfront.net/upload/p_team/logo_1_1730454157.png",
+   "palette": [
+    {
+     "hex": "#07254b",
+     "share": 0.583
+    },
+    {
+     "hex": "#ffffff",
+     "share": 0.162
+    },
+    {
+     "hex": "#008dc3",
+     "share": 0.143
+    },
+    {
+     "hex": "#155072",
+     "share": 0.068
+    },
+    {
+     "hex": "#80849d",
+     "share": 0.044
+    }
+   ]
+  },
+  "領航猿": {
+   "logo": "https://d36fypkbmmogz6.cloudfront.net/upload/p_team/logo_2_1730454167.png",
+   "palette": [
+    {
+     "hex": "#151455",
+     "share": 0.468
+    },
+    {
+     "hex": "#f0eef2",
+     "share": 0.159
+    },
+    {
+     "hex": "#de5510",
+     "share": 0.116
+    },
+    {
+     "hex": "#b27f52",
+     "share": 0.105
+    },
+    {
+     "hex": "#613d5a",
+     "share": 0.101
+    },
+    {
+     "hex": "#2a1c56",
+     "share": 0.052
+    }
+   ]
+  },
+  "方舟": {
+   "logo": "https://d36fypkbmmogz6.cloudfront.net/upload/p_team/logo_8_1760078581.png",
+   "palette": [
+    {
+     "hex": "#080404",
+     "share": 0.471
+    },
+    {
+     "hex": "#24ac82",
+     "share": 0.257
+    },
+    {
+     "hex": "#f6f7f7",
+     "share": 0.183
+    },
+    {
+     "hex": "#0e1410",
+     "share": 0.042
+    },
+    {
+     "hex": "#346753",
+     "share": 0.034
+    }
+   ]
+  },
+  "獵鷹": {
+   "logo": "https://d36fypkbmmogz6.cloudfront.net/upload/p_team/logo_7_1760078282.png",
+   "palette": [
+    {
+     "hex": "#160f0e",
+     "share": 0.297
+    },
+    {
+     "hex": "#6a0f18",
+     "share": 0.228
+    },
+    {
+     "hex": "#b01b2f",
+     "share": 0.223
+    },
+    {
+     "hex": "#b5977e",
+     "share": 0.155
+    },
+    {
+     "hex": "#5e161c",
+     "share": 0.05
+    },
+    {
+     "hex": "#3f1114",
+     "share": 0.046
+    }
+   ]
+  }
+ },
+ "tpvl": {
+  "css_colours": [
+   [
+    "--primary_color",
+    "#00A860"
+   ],
+   [
+    "--primary_color",
+    "#180030"
+   ],
+   [
+    "--primary_color",
+    "#1878C0"
+   ],
+   [
+    "--primary_color",
+    "#D84800"
+   ],
+   [
+    "--primary_color",
+    "#E698AF"
+   ]
+  ]
+ },
+ "tvl": {
+  "鳳凰": {
+   "logo": "https://s3.us-east-2.amazonaws.com/tvl.ctvba.org.tw/upload/team/logo_4_1792139049.png",
+   "palette": [
+    {
+     "hex": "#f1be9c",
+     "share": 0.243
+    },
+    {
+     "hex": "#060504",
+     "share": 0.212
+    },
+    {
+     "hex": "#1c0b0b",
+     "share": 0.208
+    },
+    {
+     "hex": "#d38350",
+     "share": 0.202
+    },
+    {
+     "hex": "#4f251e",
+     "share": 0.079
+    },
+    {
+     "hex": "#f7c9a5",
+     "share": 0.056
+    }
+   ]
+  },
+  "龍邁": {
+   "logo": "https://s3.us-east-2.amazonaws.com/tvl.ctvba.org.tw/upload/team/logo_5_1792032060.png",
+   "palette": [
+    {
+     "hex": "#121225",
+     "share": 0.226
+    },
+    {
+     "hex": "#ba8c43",
+     "share": 0.216
+    },
+    {
+     "hex": "#d7b35b",
+     "share": 0.16
+    },
+    {
+     "hex": "#31374c",
+     "share": 0.147
+    },
+    {
+     "hex": "#7c5834",
+     "share": 0.134
+    },
+    {
+     "hex": "#e7d47f",
+     "share": 0.117
+    }
+   ]
+  },
+  "美津濃": {
+   "logo": "https://s3.us-east-2.amazonaws.com/tvl.ctvba.org.tw/upload/team/logo_2_1792568187.png",
+   "palette": [
+    {
+     "hex": "#013883",
+     "share": 0.521
+    },
+    {
+     "hex": "#73acd7",
+     "share": 0.302
+    },
+    {
+     "hex": "#003581",
+     "share": 0.088
+    },
+    {
+     "hex": "#033883",
+     "share": 0.061
+    },
+    {
+     "hex": "#013882",
+     "share": 0.025
+    }
+   ]
+  },
+  "台電": {
+   "logo": "https://s3.us-east-2.amazonaws.com/tvl.ctvba.org.tw/upload/team/logo_1_1634727152.png",
+   "palette": [
+    {
+     "hex": "#00253b",
+     "share": 0.28
+    },
+    {
+     "hex": "#e85190",
+     "share": 0.248
+    },
+    {
+     "hex": "#feeede",
+     "share": 0.177
+    },
+    {
+     "hex": "#536981",
+     "share": 0.125
+    },
+    {
+     "hex": "#c3b083",
+     "share": 0.104
+    },
+    {
+     "hex": "#723957",
+     "share": 0.065
+    }
+   ]
+  },
+  "雲林": {
+   "logo": "https://s3.us-east-2.amazonaws.com/tvl.ctvba.org.tw/upload/team/logo_4_1792139049.png",
+   "palette": [
+    {
+     "hex": "#f1be9c",
+     "share": 0.243
+    },
+    {
+     "hex": "#060504",
+     "share": 0.212
+    },
+    {
+     "hex": "#1c0b0b",
+     "share": 0.208
+    },
+    {
+     "hex": "#d38350",
+     "share": 0.202
+    },
+    {
+     "hex": "#4f251e",
+     "share": 0.079
+    },
+    {
+     "hex": "#f7c9a5",
+     "share": 0.056
+    }
+   ]
+  },
+  "屏東": {
+   "logo": "https://s3.us-east-2.amazonaws.com/tvl.ctvba.org.tw/upload/team/logo_5_1792032060.png",
+   "palette": [
+    {
+     "hex": "#121225",
+     "share": 0.226
+    },
+    {
+     "hex": "#ba8c43",
+     "share": 0.216
+    },
+    {
+     "hex": "#d7b35b",
+     "share": 0.16
+    },
+    {
+     "hex": "#31374c",
+     "share": 0.147
+    },
+    {
+     "hex": "#7c5834",
+     "share": 0.134
+    },
+    {
+     "hex": "#e7d47f",
+     "share": 0.117
+    }
+   ]
+  }
+ },
+ "errors": [
+  "tpbl mars: HTTPError('403 Client Error: Forbidden for url: https://assets.tpbl.basketball/logos/mars.webp')",
+  "tpbl dea: HTTPError('403 Client Error: Forbidden for url: https://assets.tpbl.basketball/logos/dea.webp')",
+  "tpbl kings: HTTPError('403 Client Error: Forbidden for url: https://assets.tpbl.basketball/logos/kings.webp')",
+  "tpbl leopards: HTTPError('403 Client Error: Forbidden for url: https://assets.tpbl.basketball/logos/leopards.webp')",
+  "tpbl lioneers: HTTPError('403 Client Error: Forbidden for url: https://assets.tpbl.basketball/logos/lioneers.webp')",
+  "tpbl dreamers: HTTPError('403 Client Error: Forbidden for url: https://assets.tpbl.basketball/logos/dreamers.webp')",
+  "tpbl aquas: HTTPError('403 Client Error: Forbidden for url: https://assets.tpbl.basketball/logos/aquas.webp')",
+  "tpvl: HTTPError('400 Client Error: Bad Request for url: https://tpvl.tw/_next/image?url=https%3A%2F%2Fkeen-salmon-79456-img-cdn.b-cdn.net%2Ftaipei-east-power%2Flogo%2F1790774673171-logo-tep-primary-v2"
+ ]
+}
