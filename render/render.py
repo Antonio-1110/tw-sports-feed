@@ -167,23 +167,29 @@ LEAGUE_THEME = {
 LEAGUE_BADGE = {"tpbl": "TPBL", "plg": "PLG", "tpvl": "TPVL", "tvl-men": "企業聯賽 男子組", "tvl-women": "企業聯賽 女子組"}
 
 
+def league_tab(league, date):
+    """The league marker on every page of a post: a tab hanging from the top edge at the right, with the
+    league name and the game date. Same place and look on covers and inner pages, so a post's league
+    reads at a glance in the feed and in the grid. Filled with the league accent; a near-white accent
+    (企業聯賽) would vanish on light covers, so that league's tab is its navy with white text."""
+    base, acc = LEAGUE_THEME.get(league, ("#222222", "#ffffff"))
+    bg, ink = (base, "#ffffff") if _lum(acc) > 0.7 else (acc, base)
+    name, _, group = LEAGUE_BADGE.get(league, league.upper()).partition(" ")   # 企業聯賽 / 女子組
+    latin = name.isascii()
+    font = "font-family:Chakra;font-weight:700;letter-spacing:4px" if latin else "font-family:'Noto Sans CJK TC';font-weight:900;letter-spacing:2px"
+    if date.count(".") == 2:                       # 2026.12.20 -> 12/20 (the year adds width, not information)
+        _, m, d = date.split(".")
+        date = f"{int(m)}/{int(d)}"
+    second = f"{group} {date}" if group else date
+    return f"""<div data-league-tab="{league}" style="position:absolute;top:0;right:64px;z-index:31;background:{bg};color:{ink};
+ padding:28px 24px 16px;border-radius:0 0 18px 18px;text-align:center;line-height:1;box-shadow:0 8px 24px rgba(0,0,0,.28)">
+ <div style="{font};font-size:{44 if latin else 38}px;white-space:nowrap">{name}</div>
+ <div style="font-family:Chakra,'Noto Sans CJK TC';font-size:30px;margin-top:10px;opacity:.85;white-space:nowrap">{second}</div></div>"""
+
+
 def league_frame(r, big=False):
-    """Same on every slide of every post: a two-tone strip across the top and a league badge
-    (league + date) in the top-right corner, so the league is recognisable in the grid at a glance."""
-    lg = r.get("league", "tpbl")
-    base, acc = LEAGUE_THEME.get(lg, ("#222", "#fff"))
-    name = LEAGUE_BADGE.get(lg, r.get("league_label", ""))
-    # badge sits in the header row (same line as the FINAL / section pill) and ends above y≈105,
-    # so it never touches the headline below or the paper layout's rule line
-    fs, ds, top = (38, 24, 38) if big else (32, 21, 44)
-    return f"""<div style="position:absolute;left:0;right:0;top:0;height:16px;background:{base};z-index:20"></div>
-<div style="position:absolute;left:0;right:0;top:16px;height:6px;background:{acc};z-index:20"></div>
-<div style="position:absolute;top:{top}px;right:56px;z-index:21;display:flex;align-items:center;gap:12px;line-height:1;
- background:{base};border:3px solid {acc};border-radius:12px;padding:10px 16px;box-shadow:0 4px 18px rgba(0,0,0,.35)">
- <span style="font-family:Chakra;font-weight:700;font-size:{fs}px;letter-spacing:2px;color:{acc}">{name}</span>
- <span style="font-family:Chakra;font-size:{ds}px;color:rgba(255,255,255,.75)">{r['date'].replace('-', '.')}</span></div>"""
-
-
+    """Inner pages: the league tab (see league_tab)."""
+    return league_tab(r.get("league", "tpbl"), r["date"].replace("-", "."))
 
 
 

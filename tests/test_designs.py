@@ -6,7 +6,7 @@ games where the star player is on the winning OR the losing side, we check:
   * no element tagged for one team uses the other team's colours,
   * the star player's block is tagged with the star's own team (the 忻沃克 / 夢想家 bug),
   * names and scores of both teams are present and tagged,
-  * every style shows the league name in the league bar,
+  * every style shows the league tab (league name + date) and the handle,
   * team names and scores are set large enough to read on a phone.
 
 Run:  python -m pytest tests -q
@@ -121,8 +121,9 @@ def test_both_teams_named_and_scored(style, fn):
 def test_league_bar_present(style, fn, r):
     g = designs.game_from(copy.deepcopy(r), COVER)
     html = fn(g)
-    assert designs.LEAGUE_NAME[g["league"]] in html
-    assert f"height:{designs.BAR}px" in html
+    for part in designs.LEAGUE_NAME[g["league"]].split():          # 企業聯賽 / 男子組 sit on two lines
+        assert part in html
+    assert f'data-league-tab="{g["league"]}"' in html and "@pro_sport.taiwan" in html
 
 
 @pytest.mark.parametrize("style,fn", designs.STYLES)

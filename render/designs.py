@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import os
 import pathlib
+import re
 import sys
 
 sys.path[:0] = [str(pathlib.Path(__file__).parent), str(pathlib.Path(__file__).parent.parent / "tpbl")]
@@ -30,7 +31,7 @@ CSS = R.CSS + "".join(R.font_face(n, FS / p, w) for n, p, w in [
 .nw{white-space:nowrap}
 """
 LEAGUE_NAME = {"tpbl": "TPBL", "plg": "PLG", "tpvl": "TPVL", "tvl-men": "企業聯賽 男子組", "tvl-women": "企業聯賽 女子組"}
-BAR = 130          # league bar at the bottom of every design; content stays above 1350 - BAR
+BAR = 0            # the old bottom league bar is gone (league tab at the top instead)
 
 
 def lum(c):
@@ -63,15 +64,10 @@ def glow(c):
 
 
 def league_bar(g):
-    base, acc = R.LEAGUE_THEME.get(g["league"], ("#222", "#fff"))
-    return f"""<div style="position:absolute;left:0;right:0;top:0;height:16px;background:{base};z-index:30"></div>
-<div style="position:absolute;left:0;right:0;top:16px;height:6px;background:{acc};z-index:30"></div>
-<div style="position:absolute;left:0;right:0;bottom:0;height:{BAR}px;background:{base};border-top:8px solid {acc};z-index:30;
- display:flex;align-items:center;justify-content:space-between;padding:0 48px;color:#fff">
- <div style="display:flex;align-items:baseline;gap:26px">
-  <span class="sans nw" style="font-family:Chakra,'Noto Sans CJK TC';font-weight:900;font-size:{R.fit(g['badge'], 62, 400)}px;color:{acc};letter-spacing:2px">{g['badge']}</span>
-  <span class="sans nw" style="font-size:{40 if len(g['badge']) < 6 else 36}px;font-weight:700">{g['md']}{g['weekday']} 終場</span></div>
- <span class="nw" style="font-family:Chakra;font-size:32px;letter-spacing:1px;opacity:.9">@pro_sport.taiwan</span></div>"""
+    """Covers: the same league tab as the inner pages (top right) and a small handle at the bottom right.
+    (Name kept from the old full-width bottom bar it replaced.)"""
+    return R.league_tab(g["league"], g["date"]) + """<div class="nw" style="position:absolute;right:56px;bottom:40px;z-index:30;
+ font-family:Chakra;font-size:30px;letter-spacing:1px;color:#fff;background:rgba(10,10,13,.55);padding:6px 14px;border-radius:8px">@pro_sport.taiwan</div>"""
 
 
 def short_sub(text, limit=24):
@@ -219,11 +215,11 @@ def newspaper(g):
  <span style="display:flex;align-items:center;gap:18px"><span style="width:30px;height:96px;background:{t['main']}"></span><span class="serif nw" style="font-size:100px;font-weight:900">{t['short']}</span></span>
  <span style="font-family:Playfair;font-size:180px;line-height:1;color:{'inherit' if dim else on_light(t['main'])}">{t['score']}</span></div>"""  # noqa: E731
     return f"""<div class="slide" style="background:#efe9dc;color:#161412">
-<div style="position:absolute;left:48px;right:48px;top:40px;text-align:center;border-bottom:4px double #161412;padding-bottom:8px">
+<div style="position:absolute;left:48px;right:48px;top:40px;text-align:left;border-bottom:4px double #161412;padding-bottom:8px">
  <div class="serif" style="font-size:92px;font-weight:900;letter-spacing:22px;line-height:1.15">球場日報</div>
  <div class="serif" style="font-size:34px">{g['date']} {g['weekday']}　賽果特刊</div></div>
 <div style="position:absolute;left:48px;right:48px;top:250px">
- <div class="serif nw" style="font-size:{R.fit(g['head'], 112, 984)}px;font-weight:900;line-height:1.15">{g['head']}</div>
+ <div class="serif nw" style="font-size:{R.fit(g['head'], 112, 940)}px;font-weight:900;line-height:1.15">{g['head']}</div>
  <div class="serif nw" style="font-size:{max(38, R.fit(g['sub'], 42, 984))}px;margin-top:10px;color:#3a3530">{g['sub']}</div></div>
 <div style="position:absolute;left:48px;right:48px;top:470px;border-top:2px solid #161412;padding-top:14px">{row(W, False)}{row(L, True)}</div>
 <div style="position:absolute;left:48px;right:48px;top:900px" class="serif">{ls}</div>
@@ -317,7 +313,7 @@ def broadcast(g):
 <div class="sans" style="position:absolute;left:48px;right:48px;top:740px;font-size:44px;color:#fff">
  {line_table(g, cell="font-family:Oswald;font-size:50px;color:#8f9ab3;padding:12px 0;background:rgba(255,255,255,.06);border-bottom:3px solid #05070d;",
              head_style="font-family:Oswald;font-size:36px;color:#c9d3e6;padding-bottom:8px", hi=lambda s, w: f"color:{on_dark(g[s]['main'])};" if w else "")}</div>
-{f"""<div data-team="{g['star']['side']}" class="sans nw" style="position:absolute;left:48px;right:48px;top:1080px;text-align:center;font-size:42px;color:{on_dark(star_team(g)['main'])}">★ {star_team(g)['short']} {g['star']['name']}　{g['star']['line']}</div>""" if g['star'] else ''}
+{f"""<div data-team="{g['star']['side']}" class="sans nw" style="position:absolute;left:48px;right:48px;top:1080px;text-align:center;font-size:{max(32, R.fit(star_team(g)['short'] + g['star']['name'] + g['star']['line'] + '★　 ', 42, 980))}px;color:{on_dark(star_team(g)['main'])}">★ {star_team(g)['short']} {g['star']['name']}　{g['star']['line']}</div>""" if g['star'] else ''}
 {league_bar(g)}</div>"""
 
 
@@ -401,8 +397,8 @@ def chart(g):
         cap = f"各{g['unit']}結束分差　上方 {a['short']} 領先・下方 {h['short']} 領先"
     return f"""<div class="slide" style="background:#101114">
 <div style="position:absolute;left:48px;right:48px;top:60px">
- <div class="sans nw" style="font-size:{R.fit(g['head'], 92, 984)}px;font-weight:900">{g['head']}</div>
- <div class="sans nw" style="font-size:{max(38, R.fit(g['sub'], 42, 984))}px;color:#bbb;margin-top:10px">{g['sub']}</div></div>
+ <div class="sans nw" style="font-size:{R.fit(g['head'], 92, 700)}px;font-weight:900">{g['head']}</div>
+ <div class="sans nw" style="font-size:{max(38, R.fit(g['sub'], 42, 700))}px;color:#bbb;margin-top:10px">{g['sub']}</div></div>
 <div style="position:absolute;left:48px;right:48px;top:280px;display:flex;justify-content:space-between;align-items:center">
  <div data-team="away" style="display:flex;align-items:center;gap:20px"><span style="width:24px;height:130px;background:{a['main']}"></span><div>
   <div class="sans nw" style="font-size:96px;font-weight:900;color:{ca};line-height:1">{a['short']}</div>
@@ -526,7 +522,26 @@ NEEDS_STAR = {"brutal"}     # designs whose layout is built around a top player 
 STYLES = [("led", None), ("swiss", None), ("newspaper", None), ("sportspaper", None), ("brutal", None), ("broadcast", None),
           ("ticket", None), ("riso", None), ("chart", None), ("minimal", None), ("card", None), ("construct", None),
           ("comic", None), ("retro", None)]
-STYLES = [(k, globals()[k]) for k, _ in STYLES]
+SHIFT = 60         # the bottom bar is gone: content placed at top >= SHIFT_FROM moves down this much
+
+
+def _shifted(fn):
+    """Move a cover's content down into the space the old bottom bar used (and away from the league
+    tab at the top). Only absolutely placed boxes whose top is at least SHIFT_FROM move; full-bleed
+    backgrounds and top header bands stay where they are."""
+    import functools
+
+    @functools.wraps(fn)
+    def wrap(g):
+        return re.sub(r"(position:absolute;[^\"]*?\btop:)(\d+)px",
+                      lambda m: f"{m.group(1)}{int(m.group(2)) + SHIFT if int(m.group(2)) >= SHIFT_FROM else int(m.group(2))}px",
+                      fn(g))
+    return wrap
+
+
+SHIFT_FROM = 100
+NO_SHIFT = {"swiss", "ticket"}   # their parts interlock; they keep their own placement
+STYLES = [(k, globals()[k] if k in NO_SHIFT else _shifted(globals()[k])) for k, _ in STYLES]
 DESIGNS = [("01 LED 計分板", led), ("02 瑞士國際主義", swiss), ("03 報紙頭版", newspaper), ("04 日式體育報", sportspaper),
            ("05 新野獸派", brutal), ("06 轉播比分條", broadcast), ("07 球票票根", ticket), ("08 孔版印刷 Riso", riso),
            ("09 圖表主角", chart), ("10 極簡大字", minimal), ("11 球員卡", card), ("12 構成主義", construct),
