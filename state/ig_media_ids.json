@@ -133,5 +133,45 @@
   "id": "18379672768208676",
   "game_date": "2026-12-17",
   "published": "2026-12-18T13:54"
+ },
+ "tvl-men-20261220-ptpower-vs-phoenix": {
+  "id": "17873989026663338",
+  "game_date": "2026-12-20",
+  "published": "2026-12-22T22:02"
+ },
+ "tpvl-20261220-eastpower-vs-engineers": {
+  "id": "18078498533772438",
+  "game_date": "2026-12-20",
+  "published": "2026-12-22T22:02"
+ },
+ "tvl-women-20261220-cfc-vs-jinghua": {
+  "id": "17913178317601340",
+  "game_date": "2026-12-20",
+  "published": "2026-12-22T22:03"
+ },
+ "tpbl-20261220-lioneers-vs-kings": {
+  "id": "17995473282110757",
+  "game_date": "2026-12-20",
+  "published": "2026-12-22T22:03"
+ },
+ "tvl-men-20261220-sunford-vs-longmai": {
+  "id": "18200728990397561",
+  "game_date": "2026-12-20",
+  "published": "2026-12-22T22:03"
+ },
+ "plg-20261220-ghosthawks-vs-braves": {
+  "id": "17890927602504226",
+  "game_date": "2026-12-20",
+  "published": "2026-12-22T22:04"
+ },
+ "tpbl-20261220-mars-vs-leopards": {
+  "id": "18064115135802669",
+  "game_date": "2026-12-20",
+  "published": "2026-12-22T22:04"
+ },
+ "tpvl-20261220-tyleopards-vs-skyhawks": {
+  "id": "18114544877186618",
+  "game_date": "2026-12-20",
+  "published": "2026-12-22T22:05"
  }
 }
