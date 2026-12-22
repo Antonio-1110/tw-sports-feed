@@ -184,13 +184,13 @@ def story_html(g, schedule=(), post=None, asof=None):
   display:flex;align-items:center;justify-content:center;flex:0 0 120px">VS</div>
  {side_block(h, fh, '主隊', palette(g, 'home'))}
 </div>
-<div style="position:absolute;left:72px;right:72px;top:1300px;border-top:3px solid rgba(255,255,255,.35);padding-top:28px">
+<div style="position:absolute;left:72px;right:72px;top:1280px;border-top:3px solid rgba(255,255,255,.35);padding-top:28px">
  <div style="font-size:30px;font-weight:700;color:rgba(255,255,255,.6);margin-bottom:12px">看點</div>
  {''.join(f'<div style="font-size:{fit(t, 50, 936)}px;font-weight:900;line-height:1.45;white-space:nowrap">{html.escape(t)}</div>' for t in lines)}
 </div>
-<div style="position:absolute;left:72px;right:72px;top:1560px;background:rgba(10,10,13,.66);border-radius:28px;padding:30px 36px;text-align:center">
- <div style="font-size:48px;font-weight:900">賽後第一時間看戰報</div>
- <div style="font-size:38px;font-weight:700;margin-top:12px;color:rgba(255,255,255,.85)">追蹤 @pro_sport.taiwan</div>
+<div style="position:absolute;left:72px;right:72px;top:1545px;background:rgba(10,10,13,.66);border-radius:28px;padding:22px 30px;text-align:center;white-space:nowrap">
+ <span style="font-size:44px;font-weight:900">賽後第一時間看戰報</span>
+ <span style="font-size:38px;font-weight:700;margin-left:18px;color:rgba(255,255,255,.85)">追蹤 @pro_sport.taiwan</span>
 </div>
 </div>"""
 

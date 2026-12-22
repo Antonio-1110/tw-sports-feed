@@ -235,11 +235,11 @@ def sportspaper(g):
     W, L = g["W"], g["L"]
     hi, light = W["main"], W["acc"]
     vert = W["short"] + "勝"
-    vs = min(230, 980 // len(vert))
+    vs = min(215, 940 // len(vert))
     return f"""<div class="slide" style="background:#fffdf6;color:#111">
 <div data-team="{W['side']}" style="position:absolute;left:0;right:0;top:22px;height:130px;background:{hi};display:flex;align-items:center;padding:0 48px">
  <div class="sans" style="font-size:72px;font-weight:900;color:{W['ink']};letter-spacing:8px">終場速報</div></div>
-<div data-team="{W['side']}" style="position:absolute;right:40px;top:185px;writing-mode:vertical-rl;font-size:{vs}px;font-weight:900;line-height:1;
+<div data-team="{W['side']}" style="position:absolute;right:92px;top:185px;writing-mode:vertical-rl;font-size:{vs}px;font-weight:900;line-height:1;
  color:#111;text-shadow:10px 10px 0 {light}">{vert}</div>
 <div style="position:absolute;left:48px;top:190px;width:{1000 - vs - 80}px">
  <div style="display:flex;align-items:baseline;gap:16px">
@@ -418,10 +418,10 @@ def chart(g):
 # ---------------------------------------------------------------- 10 Minimal big type
 def minimal(g):
     W, L = g["W"], g["L"]
-    big = int(min(520, 1000 / ((len(str(W["score"])) + len(str(L["score"])) + 0.6) * 0.46)))
+    big = int(min(500, 930 / ((len(str(W["score"])) + len(str(L["score"])) + 0.6) * 0.46)))
     return f"""<div class="slide" style="background:{W['main']};color:{W['ink']}">
 <div data-team="{L['side']}" style="position:absolute;right:0;top:22px;width:300px;bottom:{BAR}px;background:{L['main']}"></div>
-<div style="position:absolute;left:30px;right:30px;top:130px;font-family:Anton;font-size:{big}px;line-height:.9;letter-spacing:-6px;height:560px;display:flex;align-items:center;justify-content:center;
+<div style="position:absolute;left:60px;right:60px;top:130px;font-family:Anton;font-size:{big}px;line-height:.9;letter-spacing:-6px;height:560px;display:flex;align-items:center;justify-content:center;
  text-shadow:0 10px 40px rgba(0,0,0,.25)">{W['score']}<span style="opacity:.4">:</span>{L['score']}</div>
 <div style="position:absolute;left:52px;right:52px;top:720px;display:flex;justify-content:space-between" class="sans">
  <span data-team="{W['side']}" class="nw" style="font-size:120px;font-weight:900">{W['short']}</span><span data-team="{L['side']}" class="nw" style="font-size:104px;font-weight:900;color:{L['ink']};opacity:.8">{L['short']}</span></div>
@@ -512,10 +512,10 @@ def retro(g):
     stripes = f"background:linear-gradient(180deg,{W['acc']} 0 22%,{W['main']} 22% 50%,{L['acc']} 50% 72%,{L['main']} 72%)"
     return f"""<div class="slide" style="background:#111">
 <div style="position:absolute;left:-100px;right:-100px;top:650px;height:280px;{stripes};transform:skewY(-8deg)"></div>
-<div data-team="{W['side']}" style="position:absolute;left:44px;top:70px;font-family:Anton;font-style:italic;font-size:{360 if len(str(W['score'])) < 3 else 280}px;line-height:.85;color:#fff;transform:skewX(-10deg);
+<div data-team="{W['side']}" style="position:absolute;left:104px;top:70px;font-family:Anton;font-style:italic;font-size:{360 if len(str(W['score'])) < 3 else 280}px;line-height:.85;color:#fff;transform:skewX(-10deg);
  text-shadow:10px 10px 0 {W['main']},20px 20px 0 {W['acc']}">{W['score']}</div>
-<div data-team="{W['side']}" class="sans nw" style="position:absolute;right:52px;top:120px;font-size:{R.fit(W['short'], 124, 420)}px;font-weight:900;color:#fff;transform:skewX(-10deg);text-shadow:6px 6px 0 {W['main']}">{W['short']}</div>
-<div data-team="{L['side']}" class="sans nw" style="position:absolute;right:52px;top:300px;font-size:72px;font-weight:900;color:{on_dark(L['main'])};transform:skewX(-10deg)">vs {L['short']} <span style="font-family:Anton;font-size:110px">{L['score']}</span></div>
+<div data-team="{W['side']}" class="sans nw" style="position:absolute;right:96px;top:120px;font-size:{R.fit(W['short'], 124, 400)}px;font-weight:900;color:#fff;transform:skewX(-10deg);text-shadow:6px 6px 0 {W['main']}">{W['short']}</div>
+<div data-team="{L['side']}" class="sans nw" style="position:absolute;right:96px;top:300px;font-size:72px;font-weight:900;color:{on_dark(L['main'])};transform:skewX(-10deg)">vs {L['short']} <span style="font-family:Anton;font-size:110px">{L['score']}</span></div>
 <div style="position:absolute;left:52px;right:52px;top:990px;transform:skewX(-6deg)">
  <div class="sans nw" style="font-size:{R.fit(g['head'], 84, 960)}px;font-weight:900;color:#fff">{g['head']}</div>
  <div class="sans nw" style="font-size:{max(38, R.fit(g['sub'], 42, 960))}px;margin-top:10px;color:#ddd">{g['sub']}</div></div>

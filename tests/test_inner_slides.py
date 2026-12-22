@@ -87,3 +87,19 @@ def test_standings_worst_case_columns_fixed():
 
 def test_standings_note_shortened():
     assert R.short_note("積分：3-0／3-1 勝得 3 分、3-2 勝得 2 分、2-3 敗得 1 分") == "積分：3-0、3-1 勝 3 分・3-2 勝 2 分・2-3 敗 1 分"
+
+
+def test_every_team_colour_is_readable_on_dark_inner_pages():
+    import render as R
+    for key, (name, main, acc) in R.TEAM_STYLE.items():
+        assert R.contrast(R.visible(main, 3.0)) >= 3.0, name
+        assert R.contrast(R.visible(acc, 4.5)) >= 4.5, name
+    assert R.visible("#e0ae00", 3.0) == "#e0ae00"          # bright colours stay as they are
+
+
+def test_progress_dots_mark_the_current_page():
+    import re
+    import render as R
+    html = R.progress_dots(3, 5, {"league": "plg"})
+    widths = re.findall(r"width:(\d+)px", html)
+    assert widths == ["14", "14", "44", "14", "14"] and 'data-dots="3/5"' in html

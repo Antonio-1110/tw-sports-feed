@@ -124,6 +124,38 @@ def short(r, side):
     return (t.get("short") or t["name"], colour, _lighten(colour))
 
 
+def _lum(hex_colour):
+    h = hex_colour.lstrip("#")
+    c = [int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    c = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+
+DARK_BG = "#0a0a0d"
+
+
+def contrast(a, b=DARK_BG):
+    la, lb = sorted((_lum(a), _lum(b)), reverse=True)
+    return (la + 0.05) / (lb + 0.05)
+
+
+def visible(hex_colour, need=3.5):
+    """The team colour, lightened just enough to stand out on the dark inner pages (WCAG contrast >= need).
+    Bright colours come back unchanged; near-black ones (工程師 #180030) get lifted towards their own tint."""
+    c = hex_colour or "#888888"
+    for step in range(0, 21):
+        out = _lighten(c, step / 20)
+        if contrast(out) >= need:
+            return out
+    return "#ffffff"
+
+
+def short_dark(r, side):
+    """short() for the dark inner pages: same team, colours made readable on #0a0a0d."""
+    name, main, acc = short(r, side)
+    return name, visible(main, 3.0), visible(acc, 4.5)
+
+
 # league colours for the standings slide (base, accent), sampled from each league's own site/artwork
 LEAGUE_THEME = {
     "tpbl": ("#0b1c33", "#8fb0d8"),        # TPBL site: deep navy, light-blue accent
@@ -522,7 +554,7 @@ def _slide(bg, tag, inner, top=140):
 <div class="bg" style="background:{bg}"></div>
 <div class="streaks"></div><div class="grain"></div>
 <div class="top"><span class="pill">{tag}</span></div>
-<div style="position:absolute;left:56px;right:56px;top:{top}px">{inner}</div>
+<div style="position:absolute;left:56px;right:56px;top:{top}px;text-wrap:pretty">{inner}</div>
 {footer(None)}</div>"""
 
 
@@ -535,20 +567,20 @@ def _title(text, A, H):
 
 def quarters_slide(r):
     """All quarters (and overtimes) on one page: score, what happened, top scorer."""
-    A, H = short(r, "away"), short(r, "home")
+    A, H = short_dark(r, "away"), short_dark(r, "home")
     n = len(r["periods"])
     roomy = n <= 4
     rowh = (1250 - 270) // n if roomy else (1190 - 270) // n      # overtime: shorter rows, smaller score
     rows = ""
     for i, p in enumerate(r["periods"]):
         head, sub, accent = narrative.period_headline(r, i)
-        ac = short(r, accent)
+        ac = short_dark(r, accent)
         win = "away" if p["away_pts"] > p["home_pts"] else ("home" if p["home_pts"] > p["away_pts"] else None)
-        sc = lambda s_: f"color:{short(r, s_)[2]}" if win == s_ else "color:rgba(255,255,255,.5)"  # noqa: E731
+        sc = lambda s_: f"color:{short_dark(r, s_)[2]}" if win == s_ else "color:rgba(255,255,255,.5)"  # noqa: E731
         tops = [(s_, t) for s_ in ("away", "home") for t in p["top_scorers"][s_][:1]]
         star = max(tops, key=lambda x: x[1]["pts"]) if tops else None
         star_html = (f'<div style="font-size:38px;margin-top:6px;color:{DIM};white-space:nowrap">得分王 '
-                     f'<b style="color:{short(r, star[0])[2]}">{star[1]["name"]} {star[1]["pts"]} 分</b></div>') if star else ""
+                     f'<b style="color:{short_dark(r, star[0])[2]}">{star[1]["name"]} {star[1]["pts"]} 分</b></div>') if star else ""
         sub_html = (f'<div style="font-size:{MIN_TEXT}px;color:{ac[2]};margin-top:4px;line-height:1.3;display:-webkit-box;'
                     f'-webkit-line-clamp:{2 if roomy else 1};-webkit-box-orient:vertical;overflow:hidden">{sub}</div>') if sub else ""
         rows += f"""<div style="display:flex;gap:28px;align-items:center;height:{rowh}px;border-top:3px solid rgba(255,255,255,.16)">
@@ -559,7 +591,7 @@ def quarters_slide(r):
  <div style="font-size:{max(44, fit(head, 56, 640))}px;font-weight:900;white-space:nowrap;overflow:hidden">{head}</div>
  {sub_html if roomy else ''}{star_html}</div></div>"""
     lead = "away" if r["away_score"] > r["home_score"] else "home"
-    bg = f"radial-gradient(circle at 92% 0%,{short(r, lead)[1]} 0,transparent 55%),#0a0a0d"
+    bg = f"radial-gradient(circle at 92% 0%,{short_dark(r, lead)[1]} 0,transparent 55%),#0a0a0d"
     return _slide(bg, "Quarters", _title("各節戰況", A, H) + rows)
 
 
@@ -584,7 +616,7 @@ def _bars(items, A, H, rowh):
 
 def basket_compare(r):
     """Team comparison only (players moved to their own page), big numbers."""
-    A, H = short(r, "away"), short(r, "home")
+    A, H = short_dark(r, "away"), short_dark(r, "home")
     T = r.get("team_stats") or {}
     ta, th = T.get("away") or {}, T.get("home") or {}
     items = []
@@ -604,11 +636,11 @@ def basket_compare(r):
 
 def players_slide(r, volley=False):
     """Each team's top three scorers, stacked full width so every line can be large."""
-    A, H = short(r, "away"), short(r, "home")
+    A, H = short_dark(r, "away"), short_dark(r, "home")
     key = "points" if volley else "pts"
     blocks = ""
     for s_ in ("away", "home"):
-        st = short(r, s_)
+        st = short_dark(r, s_)
         rows = ""
         for x in sorted(r.get("box", {}).get(s_, []), key=lambda x: -(x.get(key) or 0))[:3]:
             if volley:
@@ -629,7 +661,7 @@ def players_slide(r, volley=False):
 
 def volley_compare(r):
     """Where each side's points came from, big."""
-    A, H = short(r, "away"), short(r, "home")
+    A, H = short_dark(r, "away"), short_dark(r, "home")
     tot = {s: sum(p[f"{s}_pts"] for p in r["periods"]) for s in ("away", "home")}
     agg = {s: {k: sum(x.get(k, 0) for x in r["box"].get(s, [])) for k in ("attack", "block", "ace", "points")} for s in ("away", "home")}
     for s in ("away", "home"):
@@ -637,7 +669,7 @@ def volley_compare(r):
     items = [("總得分", tot["away"], tot["home"], f"{tot['away']}", f"{tot['home']}")]
     for k, lab in (("attack", "攻擊得分"), ("block", "攔網得分"), ("ace", "發球得分"), ("gift", "對手失誤")):
         items.append((lab, agg["away"][k], agg["home"][k], f"{agg['away'][k]}", f"{agg['home'][k]}"))
-    sets = "".join(f"""<div style="flex:1;text-align:center;background:rgba(255,255,255,.07);padding:12px 0;border-top:8px solid {short(r, 'away' if p['away_pts'] > p['home_pts'] else 'home')[1]}">
+    sets = "".join(f"""<div style="flex:1;text-align:center;background:rgba(255,255,255,.07);padding:12px 0;border-top:8px solid {short_dark(r, 'away' if p['away_pts'] > p['home_pts'] else 'home')[1]}">
 <div style="font-size:36px;color:{DIM}">{'決勝局' if p['label'] == 'S5' else '第' + '一二三四五'[i] + '局'}</div>
 <div class="anton" style="font-size:60px">{p['away_pts']}-{p['home_pts']}</div></div>""" for i, p in enumerate(r["periods"]))
     bg = f"linear-gradient(135deg,{A[1]}66 0,transparent 42%,transparent 58%,{H[1]}66 100%),#0a0a0d"
@@ -647,7 +679,7 @@ def volley_compare(r):
 
 def positions_slide(r):
     """Position-by-position comparison, three big lines per player."""
-    A, H = short(r, "away"), short(r, "home")
+    A, H = short_dark(r, "away"), short_dark(r, "home")
     rows = ""
     for pos, lab, metric, fn, key in POSITIONS:
         cells = []
@@ -808,6 +840,45 @@ def pick_style(r, hist, has_star):
     return min(pool, key=lambda k: (last_seen[k], keys.index(k)))
 
 
+def progress_dots(n, total, r):
+    """Where this page sits in the carousel: one dot per page, the current one a wider pill in the league accent."""
+    acc = LEAGUE_THEME.get(r.get("league", "tpbl"), ("#222", "#fff"))[1]
+    dots = "".join(f'<span style="display:inline-block;height:14px;border-radius:7px;margin-right:10px;'
+                   f'width:{44 if i == n else 14}px;background:{acc if i == n else "rgba(255,255,255,.35)"}"></span>'
+                   for i in range(1, total + 1))
+    return f'<div data-dots="{n}/{total}" style="position:absolute;left:64px;bottom:60px;line-height:0;z-index:21">{dots}</div>'
+
+
+def build_slides(r, g, style, art=None):
+    """HTML of every slide of a result post: rotating cover style, inner pages, league table."""
+    import designs
+    volley = r.get("sport") == "volleyball"
+    layout = league_layout(r)
+    if volley and layout not in ("split", "board"):
+        layout = "split"
+    if volley:
+        first = board_cover(r) if layout == "board" else cover(r, art)
+        slides = [first] + ([] if r.get("no_box") else [volley_compare(r), players_slide(r, volley=True)])
+        if any(p.get("raw", {}).get("position") for s_ in ("home", "away") for p in r["box"].get(s_, [])):
+            slides.append(positions_slide(r))
+    elif layout == "split":
+        slides = [cover(r, art)]
+    else:
+        import themes
+        c, q = themes.THEMES[layout]
+        slides = [c(r)]
+    if not volley:   # cover (design per league) + first half + second half (with OT) + team stats
+        n = len(r["periods"])
+        slides += [quarters_slide(r), basket_compare(r), players_slide(r)]
+    last = standings_slide(r)            # every post ends with the league table
+    if last:
+        slides.append(last)
+    slides[0] = dict(designs.STYLES)[style](g)          # rotating cover style; it carries its own league bar
+    frames = [""] + [league_frame(r) + progress_dots(n, len(slides), r) for n in range(2, len(slides) + 1)]
+    slides = [sl[:sl.rstrip().rfind("</div>")] + fr + "</div>" for sl, fr in zip(slides, frames)]
+    return slides
+
+
 def render(result_path, out_dir, art=None, layout="auto"):
     r = json.loads(pathlib.Path(result_path).read_text(encoding="utf-8"))
     # headline plan: avoid phrasings used in the last ~10 posts
@@ -830,29 +901,7 @@ def render(result_path, out_dir, art=None, layout="auto"):
     (pathlib.Path(out_dir) / "plan.json").write_text(json.dumps(
         {"cover": list(plan["cover"]), "periods": [list(x[:2]) for x in plan["periods"]]}, ensure_ascii=False, indent=1), encoding="utf-8")
     hist_path.write_text(json.dumps(hist[-50:], ensure_ascii=False, indent=1), encoding="utf-8")
-    layout = league_layout(r)
-    if volley and layout not in ("split", "board"):
-        layout = "split"
-    if volley:
-        first = board_cover(r) if layout == "board" else cover(r, art)
-        slides = [first] + ([] if r.get("no_box") else [volley_compare(r), players_slide(r, volley=True)])
-        if any(p.get("raw", {}).get("position") for s_ in ("home", "away") for p in r["box"].get(s_, [])):
-            slides.append(positions_slide(r))
-    elif layout == "split":
-        slides = [cover(r, art)]
-    else:
-        import themes
-        c, q = themes.THEMES[layout]
-        slides = [c(r)]
-    if not volley:   # cover (design per league) + first half + second half (with OT) + team stats
-        n = len(r["periods"])
-        slides += [quarters_slide(r), basket_compare(r), players_slide(r)]
-    last = standings_slide(r)            # every post ends with the league table
-    if last:
-        slides.append(last)
-    slides[0] = dict(designs.STYLES)[style](g)          # rotating cover style; it carries its own league bar
-    frames = [""] + [league_frame(r)] * (len(slides) - 1)
-    slides = [sl[:sl.rstrip().rfind("</div>")] + fr + "</div>" for sl, fr in zip(slides, frames)]
+    slides = build_slides(r, g, style, art)
     os.makedirs(out_dir, exist_ok=True)
     paths = []
     with sync_playwright() as pw:
