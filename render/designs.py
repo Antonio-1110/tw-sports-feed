@@ -575,6 +575,8 @@ def _shifted(fn):
 SHIFT_FROM = 100
 NO_SHIFT = {"swiss", "ticket"}   # their parts interlock; they keep their own placement
 STYLES = [(k, globals()[k] if k in NO_SHIFT else _shifted(globals()[k])) for k, _ in STYLES]
+import designs2  # noqa: E402  covers 15-30, laid out for the full canvas (no shift)
+STYLES += designs2.NEW_STYLES
 DESIGNS = [("01 LED 計分板", led), ("02 瑞士國際主義", swiss), ("03 報紙頭版", newspaper), ("04 日式體育報", sportspaper),
            ("05 新野獸派", brutal), ("06 轉播比分條", broadcast), ("07 球票票根", ticket), ("08 孔版印刷 Riso", riso),
            ("09 圖表主角", chart), ("10 極簡大字", minimal), ("11 球員卡", card), ("12 構成主義", construct),
