@@ -87,6 +87,41 @@ def game(data_path, plan_path):
     return game_from(r, plan["cover"])
 
 
+def _win_cell(t):
+    bg = t["main"] if R.contrast(t["main"]) >= 1.6 else t["acc"]
+    return f"background:{bg};color:{R._ink(bg)};font-weight:700;"
+
+
+def chip(t, size=None):
+    """A team marker on a dark page: the team's field colour (or its ink when the field is too dark
+    to see), with readable text on top. Team colour goes on the surface, not into small text."""
+    bg = t["main"] if R.contrast(t["main"]) >= 1.6 else t["acc"]
+    fs = f"font-size:{size}px;" if size else ""
+    return (f'<span style="display:inline-block;background:{bg};color:{R._ink(bg)};padding:2px 14px;'
+            f'border-radius:8px;font-weight:900;{fs}">{t["short"]}</span>')
+
+
+def _close(a, b):
+    """Two field colours a viewer would not tell apart at a glance."""
+    ha, hb = a.lstrip("#"), b.lstrip("#")
+    return sum((int(ha[i:i + 2], 16) - int(hb[i:i + 2], 16)) ** 2 for i in (0, 2, 4)) ** .5 < 90
+
+
+def _teams(r, win, lose):
+    """Both teams' colours. If their field colours clash (戰神 vs 獵鷹 reds; 國王 vs 夢想家 blacks),
+    the away team plays in its second palette colour, like an away kit."""
+    def team(s):
+        name, main, acc = R.short(r, s)
+        return {"side": s, "short": name, "name": r[s]["name"], "main": main, "acc": R.hue(main, acc),
+                "score": r[s + "_score"], "ink": R._ink(main)}
+    t = {"away": team("away"), "home": team("home")}
+    if _close(t["away"]["main"], t["home"]["main"]):
+        pal = R.TEAM_PALETTE.get(r["away"].get("key"), [])
+        alt = next((c for c in pal if not _close(c, t["home"]["main"]) and not _close(c, "#ffffff")), t["away"]["acc"])
+        t["away"].update(main=alt, ink=R._ink(alt), acc=R.hue(alt, t["away"]["acc"]))
+    return {"away": t["away"], "home": t["home"], "W": t[win], "L": t[lose], "win": win}
+
+
 def game_from(r, cover):
     """Everything a cover design needs. Every team-owned item carries its side ("away"/"home"),
     so designs colour it with that team's colours (see tests/test_designs.py)."""
@@ -112,7 +147,7 @@ def game_from(r, cover):
         "date": d.replace("-", "."), "md": f"{int(d[5:7])}/{int(d[8:10])}", "weekday": r.get("weekday", ""),
         "venue": r.get("venue") or "", "att": r.get("attendance"),
         "head": cover[0], "sub": short_sub(cover[1]),
-        "away": team("away"), "home": team("home"), "W": team(win), "L": team(lose), "win": win,
+        **_teams(r, win, lose),
         "periods": [(p_["label"], p_["away_pts"], p_["home_pts"], p_["away_total"], p_["home_total"]) for p_ in r["periods"]],
         "star": ({"name": p.get("name", ""), "side": s_, "team": R.short(r, s_)[0], "line": line, "pts": p.get(key, 0)}
                  if s_ and p.get(key) else None),
@@ -168,7 +203,7 @@ def led(g):
  {digits(t['score'], glow(t['main']), not won)}</div>"""
     ls = line_table(g, cell="font-family:VT323;font-size:58px;padding:2px 0;color:#9a9a9a;",
                     head_style="font-family:VT323;font-size:42px;color:#777",
-                    hi=lambda s, w: f"color:{on_dark(g[s]['main'])};" if w else "")
+                    hi=lambda s, w: f"color:{g[s]['acc']};" if w else "")
     return f"""<div class="slide" style="background:#0b0b0b">
 <div class="bg" style="background:radial-gradient(ellipse at 50% 0%,#2a2a2a,#0b0b0b 60%)"></div>
 <div style="position:absolute;left:48px;top:52px;font-family:VT323;font-size:60px;color:#ff3b2f;letter-spacing:6px;text-shadow:0 0 16px #ff3b2f">● FINAL</div>
@@ -177,7 +212,7 @@ def led(g):
 <div style="position:absolute;left:48px;right:48px;top:870px">
  <div class="sans nw" style="font-size:{R.fit(g['head'], 88, 980)}px;font-weight:900">{g['head']}</div>
  <div class="sans nw" style="font-size:{max(38, R.fit(g['sub'], 42, 980))}px;color:#cfcfcf;margin-top:14px">{g['sub']}</div>
- {f"""<div data-team="{g['star']['side']}" class="sans nw" style="font-size:40px;margin-top:26px;color:{on_dark(star_team(g)['main'])}">★ {g['star']['name']}　{g['star']['line']}</div>""" if g['star'] else ''}</div>
+ {f"""<div data-team="{g['star']['side']}" class="sans nw" style="font-size:{max(32, R.fit(star_team(g)['short'] + g['star']['name'] + g['star']['line'] + '★　 ', 40, 900))}px;margin-top:26px;color:#fff">{chip(star_team(g))} ★ {g['star']['name']}　{g['star']['line']}</div>""" if g['star'] else ''}</div>
 {league_bar(g)}</div>"""
 
 
@@ -312,8 +347,8 @@ def broadcast(g):
  <div class="sans nw" style="font-size:{max(38, R.fit(g['sub'], 42, 984))}px;color:#c9d3e6;margin-top:14px">{g['sub']}</div></div>
 <div class="sans" style="position:absolute;left:48px;right:48px;top:740px;font-size:44px;color:#fff">
  {line_table(g, cell="font-family:Oswald;font-size:50px;color:#8f9ab3;padding:12px 0;background:rgba(255,255,255,.06);border-bottom:3px solid #05070d;",
-             head_style="font-family:Oswald;font-size:36px;color:#c9d3e6;padding-bottom:8px", hi=lambda s, w: f"color:{on_dark(g[s]['main'])};" if w else "")}</div>
-{f"""<div data-team="{g['star']['side']}" class="sans nw" style="position:absolute;left:48px;right:48px;top:1080px;text-align:center;font-size:{max(32, R.fit(star_team(g)['short'] + g['star']['name'] + g['star']['line'] + '★　 ', 42, 980))}px;color:{on_dark(star_team(g)['main'])}">★ {star_team(g)['short']} {g['star']['name']}　{g['star']['line']}</div>""" if g['star'] else ''}
+             head_style="font-family:Oswald;font-size:36px;color:#c9d3e6;padding-bottom:8px", hi=lambda s, w: _win_cell(g[s]) if w else "")}</div>
+{f"""<div data-team="{g['star']['side']}" class="sans nw" style="position:absolute;left:48px;right:48px;top:1080px;text-align:center;font-size:{max(32, R.fit(star_team(g)['short'] + g['star']['name'] + g['star']['line'] + '★　 ', 42, 980))}px;color:#fff">{chip(star_team(g))} ★ {g['star']['name']}　{g['star']['line']}</div>""" if g['star'] else ''}
 {league_bar(g)}</div>"""
 
 
@@ -364,7 +399,7 @@ def riso(g):
 # ---------------------------------------------------------------- 09 Chart as hero
 def chart(g):
     a, h = g["away"], g["home"]
-    ca, ch = on_dark(a["main"]), on_dark(h["main"])
+    ca, ch = a["acc"], h["acc"]
     per = g["periods"]
     W_, H_ = 984, 420
     if g["volley"]:
@@ -511,7 +546,7 @@ def retro(g):
 <div data-team="{W['side']}" style="position:absolute;left:104px;top:70px;font-family:Anton;font-style:italic;font-size:{360 if len(str(W['score'])) < 3 else 280}px;line-height:.85;color:#fff;transform:skewX(-10deg);
  text-shadow:10px 10px 0 {W['main']},20px 20px 0 {W['acc']}">{W['score']}</div>
 <div data-team="{W['side']}" class="sans nw" style="position:absolute;right:96px;top:120px;font-size:{R.fit(W['short'], 124, 400)}px;font-weight:900;color:#fff;transform:skewX(-10deg);text-shadow:6px 6px 0 {W['main']}">{W['short']}</div>
-<div data-team="{L['side']}" class="sans nw" style="position:absolute;right:96px;top:300px;font-size:72px;font-weight:900;color:{on_dark(L['main'])};transform:skewX(-10deg)">vs {L['short']} <span style="font-family:Anton;font-size:110px">{L['score']}</span></div>
+<div data-team="{L['side']}" class="sans nw" style="position:absolute;right:96px;top:300px;font-size:72px;font-weight:900;color:{L['acc']};transform:skewX(-10deg)">vs {L['short']} <span style="font-family:Anton;font-size:110px">{L['score']}</span></div>
 <div style="position:absolute;left:52px;right:52px;top:990px;transform:skewX(-6deg)">
  <div class="sans nw" style="font-size:{R.fit(g['head'], 84, 960)}px;font-weight:900;color:#fff">{g['head']}</div>
  <div class="sans nw" style="font-size:{max(38, R.fit(g['sub'], 42, 960))}px;margin-top:10px;color:#ddd">{g['sub']}</div></div>

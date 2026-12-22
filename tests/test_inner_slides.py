@@ -59,8 +59,10 @@ def test_all_quarters_listed_including_overtime():
 def test_turnovers_fewer_is_better():
     A, H = ("A", "#111111", "#aaaaaa"), ("H", "#222222", "#bbbbbb")
     row = R._bars([("失誤", 12, 11, "12", "11")], A, H, 90)
-    # the home side (11, fewer) is the one drawn in its team colour
-    assert "color:#bbbbbb" in row and "color:#aaaaaa" not in row
+    # the home side (11, fewer) leads: its number is white and its bar is at full strength
+    away_num, home_num = re.findall(r'font-size:60px;color:([^"]+)"', row)
+    assert home_num == "#fff" and away_num != "#fff"
+    assert re.search(r"background:#222222;opacity:1;", row) and re.search(r"background:#111111;opacity:0?\.55", row)
 
 
 def test_players_page_has_three_per_team():

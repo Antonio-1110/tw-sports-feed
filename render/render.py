@@ -16,42 +16,45 @@ from playwright.sync_api import sync_playwright
 HERE = pathlib.Path(__file__).parent
 FONTS = HERE / "node_modules/@fontsource"
 
-TEAM_STYLE = {  # short name, main colour (backgrounds), accent (text/pills on dark)
-    # TPBL (team colours per each club; checked 2026-12)
-    "mars":     ("戰神",   "#c8102e", "#e8c26a"),   # Taishin red + gold
-    "dea":      ("特攻",   "#1c3f9e", "#f5c518"),   # dark blue + yellow
-    "kings":    ("國王",   "#e0ae00", "#ffe066"),   # "Glory Yellow" + black
+TEAM_STYLE = {  # short name, FIELD (the team's colour areas), INK (its name/numbers on dark pages)
+    # Both come from the team's own official colours (Wikipedia team colours; PLG logos sampled from
+    # pleagueofficial.com, tools/team_colours.py; TPVL primaries from tpvl.tw). INK is the palette colour
+    # that reads on #0a0a0d (WCAG >= 4.5): never a made-up tint. Checked 2026-12.
+    # TPBL
+    "mars":     ("戰神",   "#c8102e", "#ef3a4f"),   # red, black, white
+    "dea":      ("特攻",   "#12307e", "#f5c518"),   # dark blue, yellow
+    "kings":    ("國王",   "#141414", "#f5c400"),   # yellow, black, white (black field, yellow ink)
     "leopards": ("雲豹",   "#1f9d55", "#f2c230"),   # green, yellow, purple
-    "lioneers": ("攻城獅", "#6b3fa0", "#c9a8ff"),   # purple (獅紫軍)
-    "dreamers": ("夢想家", "#6fb32a", "#d4ff5c"),   # black/white/grey + fluorescent green
-    "aquas":    ("海神",   "#2f6fd6", "#7fe0c8"),   # deep indigo, sky blue, 海神綠
-    # PLG
-    "braves":     ("勇士",   "#0b2a63", "#3fd3d3"),   # navy, aqua, white
-    "pilots":     ("領航猿", "#e05a00", "#ffb27a"),   # orange (橘海) + navy
-    "ghosthawks": ("獵鷹",   "#a81830", "#e8c26a"),   # red, gold, black, white
-    "ark":        ("方舟",   "#18a878", "#8ff0c8"),   # black, green, white
-    # TPVL: primary colours as the league sets them on tpvl.tw (match pages override these when present)
-    "eastpower":  ("伊斯特", "#d84800", "#ffb07a"),
-    "tyleopards": ("雲豹",   "#e698af", "#ffd3e0"),
-    "engineers":  ("工程師", "#180030", "#d8b0e8"),
-    "winstreak":  ("連莊",   "#00a860", "#7ff0b8"),
-    "skyhawks":   ("天鷹",   "#1878c0", "#8fd0ff"),
+    "lioneers": ("攻城獅", "#5b2d8e", "#a77be0"),   # purple, black, blue
+    "dreamers": ("夢想家", "#141414", "#c8f400"),   # black, white, gray, fluorescent green
+    "aquas":    ("海神",   "#1b2350", "#3aa0ff"),   # deep indigo, blue, green
+    # PLG (colours sampled from the official logos)
+    "braves":     ("勇士",   "#07254b", "#1aa6e0"),   # navy, aqua (#008dc3), white
+    "pilots":     ("領航猿", "#de5510", "#ff7a33"),   # orange, navy (#151455), white
+    "ghosthawks": ("獵鷹",   "#b01b2f", "#d6b48c"),   # red, black, tan (#b5977e)
+    "ark":        ("方舟",   "#141414", "#2cc391"),   # black, green (#24ac82), white
+    # TPVL: primaries as the league sets them on tpvl.tw (match pages override these when present)
+    "eastpower":  ("伊斯特", "#d84800", "#ff7a2e"),
+    "tyleopards": ("雲豹",   "#e698af", "#f2a7bf"),
+    "engineers":  ("工程師", "#180030", "#b46ad0"),   # deep purple + its purple (#904890)
+    "winstreak":  ("連莊",   "#00a860", "#1fd17f"),
+    "skyhawks":   ("天鷹",   "#1878c0", "#4aa8f0"),
 }
 
-# Each team's colour combination, main colour first (used for stripes and bands)
+# Each team's colour combination (stripes and bands), field colour first
 TEAM_PALETTE = {
-    "mars":     ["#c8102e", "#d4a84a", "#111111"],   # red / gold / black
-    "dea":      ["#1c3f9e", "#f5c518"],              # dark blue / yellow
-    "kings":    ["#e0ae00", "#111111"],              # yellow / black
-    "leopards": ["#1f9d55", "#6a3fa0", "#f2c230"],   # green / purple / yellow
-    "lioneers": ["#6b3fa0", "#ffffff"],              # purple / white
-    "dreamers": ["#6fb32a", "#111111", "#f2f2f2"],   # fluorescent green / black / white
-    "aquas":    ["#2f6fd6", "#1b2350", "#2fb38f"],   # sky blue / deep indigo / green
-    "braves":     ["#0b2a63", "#00a3a3", "#ffffff"],   # navy / aqua / white
-    "pilots":     ["#e05a00", "#0b0b4f", "#ffffff"],   # orange / navy / white
-    "ghosthawks": ["#a81830", "#d4a84a", "#111111"],   # red / gold / black
-    "ark":        ["#18a878", "#111111", "#f2f2f2"],   # green / black / white
-    "eastpower":  ["#d84800", "#111111", "#f2f2f2"],   # orange / black / white
+    "mars":     ["#c8102e", "#141414", "#ffffff"],   # red / black / white
+    "dea":      ["#12307e", "#f5c518"],              # dark blue / yellow
+    "kings":    ["#f5c400", "#141414", "#ffffff"],   # yellow / black / white
+    "leopards": ["#1f9d55", "#f2c230", "#6a3fa0"],   # green / yellow / purple
+    "lioneers": ["#5b2d8e", "#141414", "#2f6fd6"],   # purple / black / blue
+    "dreamers": ["#141414", "#c8f400", "#8c8c8c"],   # black / fluorescent green / gray
+    "aquas":    ["#1b2350", "#2f6fd6", "#2fb38f"],   # deep indigo / blue / green
+    "braves":     ["#07254b", "#008dc3", "#ffffff"],   # navy / aqua / white
+    "pilots":     ["#de5510", "#151455", "#ffffff"],   # orange / navy / white
+    "ghosthawks": ["#b01b2f", "#160f0e", "#b5977e"],   # red / black / tan
+    "ark":        ["#141414", "#24ac82", "#ffffff"],   # black / green / white
+    "eastpower":  ["#d84800", "#141414", "#f2f2f2"],   # orange / black / white
     "tyleopards": ["#e698af", "#303030", "#f2f2f2"],   # pink / charcoal / white
     "engineers":  ["#180030", "#904890", "#f2f2f2"],   # deep purple / purple / white
     "winstreak":  ["#00a860", "#001860", "#ffffff"],   # green / navy / white
@@ -150,10 +153,21 @@ def visible(hex_colour, need=3.5):
     return "#ffffff"
 
 
+def hue(main, ink):
+    """One colour per team on a dark page: its field colour if that reads on #0a0a0d (contrast >= 4.5),
+    otherwise its ink. 雲豹 stays green, 國王 becomes yellow, 戰神 a brighter red."""
+    return main if contrast(main) >= 4.5 else ink
+
+
 def short_dark(r, side):
-    """short() for the dark inner pages: same team, colours made readable on #0a0a0d."""
+    """short() for the dark inner pages: (name, bar colour, text colour), both from the team's own
+    palette: the field colour where it shows on #0a0a0d, otherwise the team's ink (國王 yellow,
+    夢想家 fluorescent green). Teams without a curated ink (企業聯賽 jerseys) get a lightened tint."""
     name, main, acc = short(r, side)
-    return name, visible(main, 3.0), visible(acc, 4.5)
+    curated = r[side].get("key") in TEAM_STYLE
+    ink = acc if curated and contrast(acc) >= 4.5 else visible(acc, 4.5)
+    one = hue(main, ink)
+    return name, one, one
 
 
 # league colours for the standings slide (base, accent), sampled from each league's own site/artwork
@@ -564,11 +578,17 @@ def _slide(bg, tag, inner, top=140):
 {footer(None)}</div>"""
 
 
+def team_chip(t):
+    """Team name on its own colour (name, colour, ...): the colour is the surface, the text stays readable."""
+    return (f'<span style="display:inline-block;background:{t[1]};color:{_ink(t[1])};padding:2px 14px;'
+            f'border-radius:8px">{t[0]}</span>')
+
+
 def _title(text, A, H):
     return f"""<div style="display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px">
  <div style="font-size:76px;font-weight:900">{text}</div>
- <div style="font-size:44px;font-weight:900;white-space:nowrap"><span style="color:{A[2]}">{A[0]}</span>
-  <span style="color:rgba(255,255,255,.45);font-size:36px"> vs </span><span style="color:{H[2]}">{H[0]}</span></div></div>"""
+ <div style="font-size:40px;font-weight:900;white-space:nowrap">{team_chip(A)}
+  <span style="color:rgba(255,255,255,.45);font-size:36px"> vs </span>{team_chip(H)}</div></div>"""
 
 
 def quarters_slide(r):
@@ -586,8 +606,8 @@ def quarters_slide(r):
         tops = [(s_, t) for s_ in ("away", "home") for t in p["top_scorers"][s_][:1]]
         star = max(tops, key=lambda x: x[1]["pts"]) if tops else None
         star_html = (f'<div style="font-size:38px;margin-top:6px;color:{DIM};white-space:nowrap">得分王 '
-                     f'<b style="color:{short_dark(r, star[0])[2]}">{star[1]["name"]} {star[1]["pts"]} 分</b></div>') if star else ""
-        sub_html = (f'<div style="font-size:{MIN_TEXT}px;color:{ac[2]};margin-top:4px;line-height:1.3;display:-webkit-box;'
+                     f'<b style="color:#fff">{star[1]["name"]} {star[1]["pts"]} 分</b></div>') if star else ""
+        sub_html = (f'<div style="font-size:{MIN_TEXT}px;color:rgba(255,255,255,.82);margin-top:4px;line-height:1.3;display:-webkit-box;'
                     f'-webkit-line-clamp:{2 if roomy else 1};-webkit-box-orient:vertical;overflow:hidden">{sub}</div>') if sub else ""
         rows += f"""<div style="display:flex;gap:28px;align-items:center;height:{rowh}px;border-top:3px solid rgba(255,255,255,.16)">
 <div style="width:250px;flex:0 0 250px">
@@ -612,11 +632,11 @@ def _bars(items, A, H, rowh):
         m = max(a, h, 1)
         lead_a, lead_h = (a < h, h < a) if lab in LOWER_IS_BETTER else (a > h, h > a)
         out += f"""<div style="display:flex;align-items:center;gap:14px;height:{rowh}px">
-<span class="anton" style="width:150px;text-align:right;font-size:60px;color:{A[2] if lead_a else 'rgba(255,255,255,.62)'}">{fa}</span>
+<span class="anton" style="width:150px;text-align:right;font-size:60px;color:{'#fff' if lead_a else 'rgba(255,255,255,.5)'}">{fa}</span>
 <div style="flex:1;display:flex;justify-content:flex-end"><div style="height:24px;width:{a / m * 100:.0f}%;background:{A[1]};opacity:{1 if lead_a else .55};border-radius:12px 0 0 12px"></div></div>
 <span style="width:210px;text-align:center;font-size:40px;font-weight:900;white-space:nowrap">{lab}</span>
 <div style="flex:1"><div style="height:24px;width:{h / m * 100:.0f}%;background:{H[1]};opacity:{1 if lead_h else .55};border-radius:0 12px 12px 0"></div></div>
-<span class="anton" style="width:150px;font-size:60px;color:{H[2] if lead_h else 'rgba(255,255,255,.62)'}">{fh}</span></div>"""
+<span class="anton" style="width:150px;font-size:60px;color:{'#fff' if lead_h else 'rgba(255,255,255,.5)'}">{fh}</span></div>"""
     return out
 
 
@@ -659,8 +679,8 @@ def players_slide(r, volley=False):
 <span class="anton" style="width:140px;text-align:right;font-size:96px;line-height:1;color:{st[2]}">{x.get(key) or 0}</span>
 <div style="min-width:0"><div style="font-size:52px;font-weight:900;white-space:nowrap;line-height:1.15">{x['name']}<span style="font-size:36px;color:rgba(255,255,255,.55);font-weight:400"> #{x['number']}</span></div>
 <div style="font-size:{max(MIN_TEXT, fit(line, 38, 780))}px;color:{DIM};white-space:nowrap;margin-top:2px">{line}</div></div></div>"""
-        blocks += f"""<div style="margin-bottom:18px"><div style="display:flex;align-items:center;gap:18px;font-size:48px;font-weight:900;color:{st[2]}">
-<span style="width:20px;height:52px;background:{st[1]}"></span>{st[0]}<span style="font-size:38px;color:{DIM};font-weight:700">得分前三</span></div>{rows}</div>"""
+        blocks += f"""<div style="margin-bottom:18px"><div style="display:flex;align-items:center;gap:18px;font-size:46px;font-weight:900">
+{team_chip(st)}<span style="font-size:38px;color:{DIM};font-weight:700">得分前三</span></div>{rows}</div>"""
     bg = f"linear-gradient(180deg,{A[1]}55 0,#0a0a0d 45%,#0a0a0d 55%,{H[1]}55 100%)"
     return _slide(bg, "Players", f'<div style="font-size:76px;font-weight:900;margin-bottom:6px">得分王</div>{blocks}')
 
