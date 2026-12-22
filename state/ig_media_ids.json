@@ -173,5 +173,45 @@
   "id": "18114544877186618",
   "game_date": "2026-12-20",
   "published": "2026-12-22T22:05"
+ },
+ "tvl-men-20261219-longmai-vs-ptpower": {
+  "id": "18112289792527355",
+  "game_date": "2026-12-19",
+  "published": "2026-12-22T22:14"
+ },
+ "tpvl-20261219-tyleopards-vs-engineers": {
+  "id": "18149204737589646",
+  "game_date": "2026-12-19",
+  "published": "2026-12-22T22:15"
+ },
+ "tpbl-20261219-aquas-vs-kings": {
+  "id": "17919274521286678",
+  "game_date": "2026-12-19",
+  "published": "2026-12-22T22:15"
+ },
+ "tvl-men-20261219-phoenix-vs-sunford": {
+  "id": "18105415076549267",
+  "game_date": "2026-12-19",
+  "published": "2026-12-22T22:16"
+ },
+ "plg-20261219-pilots-vs-braves": {
+  "id": "18087310118722764",
+  "game_date": "2026-12-19",
+  "published": "2026-12-22T22:16"
+ },
+ "tpbl-20261219-dreamers-vs-leopards": {
+  "id": "18036320219683229",
+  "game_date": "2026-12-19",
+  "published": "2026-12-22T22:17"
+ },
+ "tpvl-20261219-winstreak-vs-skyhawks": {
+  "id": "18124036531780171",
+  "game_date": "2026-12-19",
+  "published": "2026-12-22T22:17"
+ },
+ "tvl-women-20261219-jinghua-vs-cfc": {
+  "id": "17923368660542921",
+  "game_date": "2026-12-19",
+  "published": "2026-12-22T22:17"
  }
 }
