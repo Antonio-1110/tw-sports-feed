@@ -1,0 +1,468 @@
+{
+ "league": "tvl-women",
+ "league_label": "企業聯賽 女子組",
+ "sport": "volleyball",
+ "hashtags": [
+  "企業排球聯賽",
+  "台灣排球"
+ ],
+ "game_id": "tvl-women-295",
+ "date": "2026-12-19",
+ "time": "17:00",
+ "weekday": "(六)",
+ "venue": "屏東縣立體育館",
+ "status": "COMPLETED",
+ "home": {
+  "id": "cfc",
+  "key": "cfc",
+  "name": "新北中纖",
+  "short": "中纖",
+  "color": "#efce45",
+  "logo": null
+ },
+ "away": {
+  "id": "jinghua",
+  "key": "jinghua",
+  "name": "臺北鯨華",
+  "short": "鯨華",
+  "color": "#265a9c",
+  "logo": null
+ },
+ "home_score": 0,
+ "away_score": 3,
+ "attendance": null,
+ "periods": [
+  {
+   "period": 1,
+   "label": "S1",
+   "home_pts": 21,
+   "away_pts": 25,
+   "home_total": 0,
+   "away_total": 1,
+   "top_scorers": {
+    "home": [],
+    "away": []
+   },
+   "stats": {
+    "home": {},
+    "away": {}
+   },
+   "players": {
+    "home": [],
+    "away": []
+   }
+  },
+  {
+   "period": 2,
+   "label": "S2",
+   "home_pts": 22,
+   "away_pts": 25,
+   "home_total": 0,
+   "away_total": 2,
+   "top_scorers": {
+    "home": [],
+    "away": []
+   },
+   "stats": {
+    "home": {},
+    "away": {}
+   },
+   "players": {
+    "home": [],
+    "away": []
+   }
+  },
+  {
+   "period": 3,
+   "label": "S3",
+   "home_pts": 22,
+   "away_pts": 25,
+   "home_total": 0,
+   "away_total": 3,
+   "top_scorers": {
+    "home": [],
+    "away": []
+   },
+   "stats": {
+    "home": {},
+    "away": {}
+   },
+   "players": {
+    "home": [],
+    "away": []
+   }
+  }
+ ],
+ "box": {
+  "home": [
+   {
+    "number": 1,
+    "name": "陳喬恩",
+    "position": "中間手",
+    "attack": 8,
+    "block": 4,
+    "ace": 0,
+    "points": 12
+   },
+   {
+    "number": 5,
+    "name": "張庭瑋",
+    "position": "舉球員",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 7,
+    "name": "Miku Isogai",
+    "position": "主攻手",
+    "attack": 8,
+    "block": 0,
+    "ace": 0,
+    "points": 8
+   },
+   {
+    "number": 8,
+    "name": "李詠彤",
+    "position": "主攻手",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 9,
+    "name": "馬德蓉",
+    "position": "中間手",
+    "attack": 5,
+    "block": 3,
+    "ace": 0,
+    "points": 8
+   },
+   {
+    "number": 12,
+    "name": "范張予馨",
+    "position": "自由球員",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 13,
+    "name": "Natthimar Kubkaew",
+    "position": "主攻手",
+    "attack": 7,
+    "block": 2,
+    "ace": 0,
+    "points": 9
+   },
+   {
+    "number": 14,
+    "name": "周亦柔",
+    "position": "副攻手",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 17,
+    "name": "盧佳玟",
+    "position": "中間手",
+    "attack": 0,
+    "block": 1,
+    "ace": 0,
+    "points": 1
+   },
+   {
+    "number": 18,
+    "name": "陳妮君",
+    "position": "主攻手",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 22,
+    "name": "陳羽嫺",
+    "position": "主攻手",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 28,
+    "name": "張稦豈",
+    "position": "副攻手",
+    "attack": 8,
+    "block": 0,
+    "ace": 0,
+    "points": 8
+   },
+   {
+    "number": 66,
+    "name": "陳妘臻",
+    "position": "舉球員",
+    "attack": 1,
+    "block": 1,
+    "ace": 0,
+    "points": 2
+   },
+   {
+    "number": 77,
+    "name": "杜家馨",
+    "position": "中間手",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   }
+  ],
+  "away": [
+   {
+    "number": 1,
+    "name": "林良黛",
+    "position": "主攻手",
+    "attack": 2,
+    "block": 0,
+    "ace": 1,
+    "points": 3
+   },
+   {
+    "number": 4,
+    "name": "金彩娜",
+    "position": "舉球員",
+    "attack": 1,
+    "block": 4,
+    "ace": 0,
+    "points": 5
+   },
+   {
+    "number": 5,
+    "name": "陳薏",
+    "position": "主攻手",
+    "attack": 8,
+    "block": 0,
+    "ace": 0,
+    "points": 8
+   },
+   {
+    "number": 6,
+    "name": "翁梓勻",
+    "position": "中間手",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 7,
+    "name": "林書荷",
+    "position": "主攻手",
+    "attack": 11,
+    "block": 1,
+    "ace": 1,
+    "points": 13
+   },
+   {
+    "number": 9,
+    "name": "甘可慧",
+    "position": "中間手",
+    "attack": 6,
+    "block": 2,
+    "ace": 0,
+    "points": 8
+   },
+   {
+    "number": 14,
+    "name": "陳莉鈞",
+    "position": "主攻手",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 15,
+    "name": "許恆芸",
+    "position": "主攻手",
+    "attack": 9,
+    "block": 0,
+    "ace": 0,
+    "points": 9
+   },
+   {
+    "number": 17,
+    "name": "曾琬淳",
+    "position": "中間手",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 18,
+    "name": "邱詩晴",
+    "position": "自由球員",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 19,
+    "name": "丁佩瑩",
+    "position": "自由球員",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 20,
+    "name": "池長璇",
+    "position": "主攻手",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 21,
+    "name": "蔡旻軒",
+    "position": "舉球員",
+    "attack": 0,
+    "block": 0,
+    "ace": 0,
+    "points": 0
+   },
+   {
+    "number": 25,
+    "name": "黃惠婷",
+    "position": "中間手",
+    "attack": 5,
+    "block": 2,
+    "ace": 0,
+    "points": 7
+   }
+  ]
+ },
+ "storylines": [],
+ "checks": {
+  "sets_match_schedule": true,
+  "names_match": true,
+  "has_box": true
+ },
+ "is_final": true,
+ "form": {
+  "home": {
+   "wins": 1,
+   "losses": 6,
+   "streak_type": "L",
+   "streak": 1
+  },
+  "away": {
+   "wins": 6,
+   "losses": 1,
+   "streak_type": "W",
+   "streak": 4
+  }
+ },
+ "form_before": {
+  "home": {
+   "wins": 1,
+   "losses": 5,
+   "streak_type": "W",
+   "streak": 1
+  },
+  "away": {
+   "wins": 5,
+   "losses": 1,
+   "streak_type": "W",
+   "streak": 3
+  }
+ },
+ "standings": {
+  "title": "企業聯賽女子組 戰績",
+  "asof": "12/19",
+  "rows": [
+   {
+    "key": "jinghua",
+    "name": "鯨華",
+    "color": "#265a9c",
+    "w": 6,
+    "l": 1,
+    "pts": 18,
+    "pct": 0.8571428571428571,
+    "streak": "4連勝",
+    "last5": [
+     "L",
+     "W",
+     "W",
+     "W",
+     "W"
+    ],
+    "rank": 1
+   },
+   {
+    "key": "khpower",
+    "name": "台電",
+    "color": "#ac2518",
+    "w": 4,
+    "l": 4,
+    "pts": 13,
+    "pct": 0.5,
+    "streak": "2連勝",
+    "last5": [
+     "L",
+     "L",
+     "L",
+     "W",
+     "W"
+    ],
+    "rank": 2
+   },
+   {
+    "key": "yili",
+    "name": "義力",
+    "color": "#0a4951",
+    "w": 4,
+    "l": 4,
+    "pts": 11,
+    "pct": 0.5,
+    "streak": "3連敗",
+    "last5": [
+     "L",
+     "W",
+     "L",
+     "L",
+     "L"
+    ],
+    "rank": 3
+   },
+   {
+    "key": "cfc",
+    "name": "中纖",
+    "color": "#efce45",
+    "w": 1,
+    "l": 6,
+    "pts": 3,
+    "pct": 0.14285714285714285,
+    "streak": "1連敗",
+    "last5": [
+     "L",
+     "L",
+     "L",
+     "W",
+     "L"
+    ],
+    "rank": 4
+   }
+  ],
+  "note": "積分：3-0／3-1 勝得 3 分、3-2 勝得 2 分、2-3 敗得 1 分"
+ }
+}

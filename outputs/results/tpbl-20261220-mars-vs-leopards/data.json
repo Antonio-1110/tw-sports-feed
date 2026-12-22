@@ -1,0 +1,1701 @@
+{
+ "game_id": 27575,
+ "date": "2026-12-20",
+ "time": "17:00",
+ "weekday": "(日)",
+ "venue": "桃園巨蛋",
+ "status": "COMPLETED",
+ "is_live": false,
+ "home": {
+  "id": 5,
+  "name": "桃園台啤永豐雲豹",
+  "key": "leopards",
+  "name_en": "Taoyuan Leopards",
+  "logo": "https://assets.tpbl.basketball/logos/leopards.webp"
+ },
+ "away": {
+  "id": 8,
+  "name": "臺北台新戰神",
+  "key": "mars",
+  "name_en": "Taipei Taishin Mars",
+  "logo": "https://assets.tpbl.basketball/logos/mars.webp"
+ },
+ "home_score": 117,
+ "away_score": 113,
+ "live_stream_url": "https://youtube.com/live/NDKn93LVgvU?feature=share",
+ "ticket_url": "https://leopards.kktix.cc/events/ce41b16e",
+ "form": {
+  "home": {
+   "wins": 3,
+   "losses": 6,
+   "streak_type": "W",
+   "streak": 1
+  },
+  "away": {
+   "wins": 4,
+   "losses": 5,
+   "streak_type": "L",
+   "streak": 1
+  }
+ },
+ "attendance": 4278,
+ "recap_url": "https://youtu.be/0sQmcO_1FOE",
+ "periods": [
+  {
+   "period": 1,
+   "label": "Q1",
+   "home_pts": 21,
+   "away_pts": 29,
+   "home_total": 21,
+   "away_total": 29,
+   "top_scorers": {
+    "home": [
+     {
+      "name": "高錦瑋",
+      "number": "5",
+      "pts": 6
+     }
+    ],
+    "away": [
+     {
+      "name": "林庭謙",
+      "number": "0",
+      "pts": 6
+     },
+     {
+      "name": "吳永盛",
+      "number": "14",
+      "pts": 6
+     }
+    ]
+   },
+   "stats": {
+    "home": {
+     "field_goals": "5/11",
+     "field_goals_percentage": "45.5",
+     "three_pointers": "1/4",
+     "free_throws": "10/16",
+     "rebounds": 13,
+     "steals": 0,
+     "turnovers": 5,
+     "points_in_paint": 8,
+     "fast_break_points": 2,
+     "second_chance_points": 3
+    },
+    "away": {
+     "field_goals": "9/22",
+     "field_goals_percentage": "40.9",
+     "three_pointers": "7/14",
+     "free_throws": "4/4",
+     "rebounds": 7,
+     "steals": 2,
+     "turnovers": 1,
+     "points_in_paint": 2,
+     "fast_break_points": 0,
+     "second_chance_points": 5
+    }
+   },
+   "players": {
+    "home": [
+     {
+      "name": "高錦瑋",
+      "number": "5",
+      "pts": 6,
+      "reb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "2/4",
+      "three": "1/2"
+     },
+     {
+      "name": "徐宏瑋",
+      "number": "6",
+      "pts": 0,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     },
+     {
+      "name": "張兆辰",
+      "number": "9",
+      "pts": 0,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     },
+     {
+      "name": "莫騰",
+      "number": "10",
+      "pts": 4,
+      "reb": 3,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "fg": "1/2",
+      "three": "0/1"
+     },
+     {
+      "name": "莊博元",
+      "number": "11",
+      "pts": 0,
+      "reb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     },
+     {
+      "name": "林信寬",
+      "number": "12",
+      "pts": 0,
+      "reb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/1",
+      "three": "0/0"
+     },
+     {
+      "name": "米勒",
+      "number": "13",
+      "pts": 4,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 2,
+      "fg": "0/1",
+      "three": "0/1"
+     },
+     {
+      "name": "錢肯尼",
+      "number": "23",
+      "pts": 2,
+      "reb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "1/1",
+      "three": "0/0"
+     },
+     {
+      "name": "桑尼",
+      "number": "33",
+      "pts": 5,
+      "reb": 3,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "1/2",
+      "three": "0/0"
+     },
+     {
+      "name": "曹薰襄",
+      "number": "57",
+      "pts": 0,
+      "reb": 1,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     }
+    ],
+    "away": [
+     {
+      "name": "林庭謙",
+      "number": "0",
+      "pts": 6,
+      "reb": 0,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "fg": "2/7",
+      "three": "2/5"
+     },
+     {
+      "name": "丁聖儒",
+      "number": "2",
+      "pts": 2,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     },
+     {
+      "name": "江均",
+      "number": "6",
+      "pts": 0,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     },
+     {
+      "name": "劉彥廷",
+      "number": "7",
+      "pts": 0,
+      "reb": 1,
+      "ast": 0,
+      "stl": 1,
+      "blk": 0,
+      "fg": "0/2",
+      "three": "0/1"
+     },
+     {
+      "name": "葛瑞菲",
+      "number": "10",
+      "pts": 0,
+      "reb": 2,
+      "ast": 1,
+      "stl": 1,
+      "blk": 0,
+      "fg": "0/2",
+      "three": "0/0"
+     },
+     {
+      "name": "吳永盛",
+      "number": "14",
+      "pts": 6,
+      "reb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "2/2",
+      "three": "2/2"
+     },
+     {
+      "name": "馬雷利亞",
+      "number": "17",
+      "pts": 2,
+      "reb": 2,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "fg": "1/2",
+      "three": "0/1"
+     },
+     {
+      "name": "麥基",
+      "number": "25",
+      "pts": 5,
+      "reb": 0,
+      "ast": 3,
+      "stl": 0,
+      "blk": 0,
+      "fg": "2/4",
+      "three": "1/2"
+     },
+     {
+      "name": "雷蒙恩",
+      "number": "33",
+      "pts": 5,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "1/1",
+      "three": "1/1"
+     },
+     {
+      "name": "陳冠全",
+      "number": "62",
+      "pts": 3,
+      "reb": 1,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "fg": "1/2",
+      "three": "1/2"
+     }
+    ]
+   }
+  },
+  {
+   "period": 2,
+   "label": "Q2",
+   "home_pts": 28,
+   "away_pts": 25,
+   "home_total": 49,
+   "away_total": 54,
+   "top_scorers": {
+    "home": [
+     {
+      "name": "錢肯尼",
+      "number": "23",
+      "pts": 9
+     }
+    ],
+    "away": [
+     {
+      "name": "丁聖儒",
+      "number": "2",
+      "pts": 8
+     }
+    ]
+   },
+   "stats": {
+    "home": {
+     "field_goals": "11/17",
+     "field_goals_percentage": "64.7",
+     "three_pointers": "4/8",
+     "free_throws": "2/4",
+     "rebounds": 9,
+     "steals": 4,
+     "turnovers": 4,
+     "points_in_paint": 12,
+     "fast_break_points": 0,
+     "second_chance_points": 5
+    },
+    "away": {
+     "field_goals": "8/18",
+     "field_goals_percentage": "44.4",
+     "three_pointers": "5/10",
+     "free_throws": "4/4",
+     "rebounds": 8,
+     "steals": 2,
+     "turnovers": 4,
+     "points_in_paint": 6,
+     "fast_break_points": 0,
+     "second_chance_points": 2
+    }
+   },
+   "players": {
+    "home": [
+     {
+      "name": "高錦瑋",
+      "number": "5",
+      "pts": 5,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "2/2",
+      "three": "1/1"
+     },
+     {
+      "name": "張兆辰",
+      "number": "9",
+      "pts": 2,
+      "reb": 2,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "1/1",
+      "three": "0/0"
+     },
+     {
+      "name": "莫騰",
+      "number": "10",
+      "pts": 0,
+      "reb": 0,
+      "ast": 1,
+      "stl": 2,
+      "blk": 0,
+      "fg": "0/1",
+      "three": "0/1"
+     },
+     {
+      "name": "莊博元",
+      "number": "11",
+      "pts": 6,
+      "reb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "2/2",
+      "three": "2/2"
+     },
+     {
+      "name": "米勒",
+      "number": "13",
+      "pts": 4,
+      "reb": 1,
+      "ast": 2,
+      "stl": 2,
+      "blk": 0,
+      "fg": "1/3",
+      "three": "0/1"
+     },
+     {
+      "name": "錢肯尼",
+      "number": "23",
+      "pts": 9,
+      "reb": 2,
+      "ast": 2,
+      "stl": 0,
+      "blk": 0,
+      "fg": "4/6",
+      "three": "1/2"
+     },
+     {
+      "name": "桑尼",
+      "number": "33",
+      "pts": 2,
+      "reb": 2,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "1/1",
+      "three": "0/0"
+     },
+     {
+      "name": "曹薰襄",
+      "number": "57",
+      "pts": 0,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/1",
+      "three": "0/1"
+     }
+    ],
+    "away": [
+     {
+      "name": "林庭謙",
+      "number": "0",
+      "pts": 7,
+      "reb": 0,
+      "ast": 3,
+      "stl": 0,
+      "blk": 0,
+      "fg": "1/3",
+      "three": "1/1"
+     },
+     {
+      "name": "丁聖儒",
+      "number": "2",
+      "pts": 8,
+      "reb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "3/6",
+      "three": "2/4"
+     },
+     {
+      "name": "劉彥廷",
+      "number": "7",
+      "pts": 0,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     },
+     {
+      "name": "葛瑞菲",
+      "number": "10",
+      "pts": 2,
+      "reb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "1/1",
+      "three": "0/0"
+     },
+     {
+      "name": "吳永盛",
+      "number": "14",
+      "pts": 0,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/1",
+      "three": "0/0"
+     },
+     {
+      "name": "馬雷利亞",
+      "number": "17",
+      "pts": 3,
+      "reb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "1/3",
+      "three": "1/2"
+     },
+     {
+      "name": "麥基",
+      "number": "25",
+      "pts": 2,
+      "reb": 3,
+      "ast": 1,
+      "stl": 1,
+      "blk": 0,
+      "fg": "1/3",
+      "three": "0/2"
+     },
+     {
+      "name": "雷蒙恩",
+      "number": "33",
+      "pts": 3,
+      "reb": 0,
+      "ast": 0,
+      "stl": 1,
+      "blk": 0,
+      "fg": "1/1",
+      "three": "1/1"
+     },
+     {
+      "name": "陳冠全",
+      "number": "62",
+      "pts": 0,
+      "reb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     }
+    ]
+   }
+  },
+  {
+   "period": 3,
+   "label": "Q3",
+   "home_pts": 29,
+   "away_pts": 24,
+   "home_total": 78,
+   "away_total": 78,
+   "top_scorers": {
+    "home": [
+     {
+      "name": "米勒",
+      "number": "13",
+      "pts": 12
+     }
+    ],
+    "away": [
+     {
+      "name": "麥基",
+      "number": "25",
+      "pts": 9
+     }
+    ]
+   },
+   "stats": {
+    "home": {
+     "field_goals": "9/17",
+     "field_goals_percentage": "52.9",
+     "three_pointers": "1/2",
+     "free_throws": "10/10",
+     "rebounds": 11,
+     "steals": 2,
+     "turnovers": 2,
+     "points_in_paint": 12,
+     "fast_break_points": 2,
+     "second_chance_points": 8
+    },
+    "away": {
+     "field_goals": "9/19",
+     "field_goals_percentage": "47.4",
+     "three_pointers": "5/13",
+     "free_throws": "1/3",
+     "rebounds": 7,
+     "steals": 1,
+     "turnovers": 4,
+     "points_in_paint": 8,
+     "fast_break_points": 0,
+     "second_chance_points": 6
+    }
+   },
+   "players": {
+    "home": [
+     {
+      "name": "高錦瑋",
+      "number": "5",
+      "pts": 2,
+      "reb": 0,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "fg": "1/1",
+      "three": "0/0"
+     },
+     {
+      "name": "莫騰",
+      "number": "10",
+      "pts": 6,
+      "reb": 4,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "3/4",
+      "three": "0/0"
+     },
+     {
+      "name": "莊博元",
+      "number": "11",
+      "pts": 0,
+      "reb": 0,
+      "ast": 0,
+      "stl": 1,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     },
+     {
+      "name": "林信寬",
+      "number": "12",
+      "pts": 0,
+      "reb": 0,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     },
+     {
+      "name": "米勒",
+      "number": "13",
+      "pts": 12,
+      "reb": 4,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "fg": "3/6",
+      "three": "0/0"
+     },
+     {
+      "name": "錢肯尼",
+      "number": "23",
+      "pts": 7,
+      "reb": 1,
+      "ast": 0,
+      "stl": 1,
+      "blk": 0,
+      "fg": "2/4",
+      "three": "1/2"
+     },
+     {
+      "name": "桑尼",
+      "number": "33",
+      "pts": 2,
+      "reb": 1,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/2",
+      "three": "0/0"
+     },
+     {
+      "name": "曹薰襄",
+      "number": "57",
+      "pts": 0,
+      "reb": 0,
+      "ast": 2,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     }
+    ],
+    "away": [
+     {
+      "name": "林庭謙",
+      "number": "0",
+      "pts": 6,
+      "reb": 0,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "fg": "2/4",
+      "three": "2/4"
+     },
+     {
+      "name": "丁聖儒",
+      "number": "2",
+      "pts": 0,
+      "reb": 0,
+      "ast": 4,
+      "stl": 1,
+      "blk": 0,
+      "fg": "0/2",
+      "three": "0/2"
+     },
+     {
+      "name": "劉彥廷",
+      "number": "7",
+      "pts": 2,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "1/1",
+      "three": "0/0"
+     },
+     {
+      "name": "葛瑞菲",
+      "number": "10",
+      "pts": 7,
+      "reb": 5,
+      "ast": 0,
+      "stl": 0,
+      "blk": 1,
+      "fg": "3/4",
+      "three": "1/1"
+     },
+     {
+      "name": "吳永盛",
+      "number": "14",
+      "pts": 0,
+      "reb": 0,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/1",
+      "three": "0/1"
+     },
+     {
+      "name": "馬雷利亞",
+      "number": "17",
+      "pts": 0,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/1",
+      "three": "0/1"
+     },
+     {
+      "name": "麥基",
+      "number": "25",
+      "pts": 9,
+      "reb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "3/3",
+      "three": "2/2"
+     },
+     {
+      "name": "雷蒙恩",
+      "number": "33",
+      "pts": 0,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/3",
+      "three": "0/2"
+     }
+    ]
+   }
+  },
+  {
+   "period": 4,
+   "label": "Q4",
+   "home_pts": 39,
+   "away_pts": 35,
+   "home_total": 117,
+   "away_total": 113,
+   "top_scorers": {
+    "home": [
+     {
+      "name": "高錦瑋",
+      "number": "5",
+      "pts": 17
+     }
+    ],
+    "away": [
+     {
+      "name": "麥基",
+      "number": "25",
+      "pts": 13
+     }
+    ]
+   },
+   "stats": {
+    "home": {
+     "field_goals": "13/22",
+     "field_goals_percentage": "59.1",
+     "three_pointers": "8/10",
+     "free_throws": "5/5",
+     "rebounds": 11,
+     "steals": 1,
+     "turnovers": 1,
+     "points_in_paint": 10,
+     "fast_break_points": 0,
+     "second_chance_points": 5
+    },
+    "away": {
+     "field_goals": "11/16",
+     "field_goals_percentage": "68.8",
+     "three_pointers": "8/9",
+     "free_throws": "5/10",
+     "rebounds": 6,
+     "steals": 1,
+     "turnovers": 1,
+     "points_in_paint": 4,
+     "fast_break_points": 0,
+     "second_chance_points": 2
+    }
+   },
+   "players": {
+    "home": [
+     {
+      "name": "高錦瑋",
+      "number": "5",
+      "pts": 17,
+      "reb": 1,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "fg": "6/8",
+      "three": "4/4"
+     },
+     {
+      "name": "莫騰",
+      "number": "10",
+      "pts": 2,
+      "reb": 2,
+      "ast": 1,
+      "stl": 0,
+      "blk": 2,
+      "fg": "1/2",
+      "three": "0/0"
+     },
+     {
+      "name": "莊博元",
+      "number": "11",
+      "pts": 6,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "2/3",
+      "three": "2/3"
+     },
+     {
+      "name": "林信寬",
+      "number": "12",
+      "pts": 0,
+      "reb": 0,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/1",
+      "three": "0/0"
+     },
+     {
+      "name": "米勒",
+      "number": "13",
+      "pts": 8,
+      "reb": 8,
+      "ast": 3,
+      "stl": 1,
+      "blk": 0,
+      "fg": "2/4",
+      "three": "0/1"
+     },
+     {
+      "name": "錢肯尼",
+      "number": "23",
+      "pts": 6,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "2/3",
+      "three": "2/2"
+     },
+     {
+      "name": "桑尼",
+      "number": "33",
+      "pts": 0,
+      "reb": 0,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/1",
+      "three": "0/0"
+     },
+     {
+      "name": "曹薰襄",
+      "number": "57",
+      "pts": 0,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     }
+    ],
+    "away": [
+     {
+      "name": "林庭謙",
+      "number": "0",
+      "pts": 10,
+      "reb": 2,
+      "ast": 3,
+      "stl": 0,
+      "blk": 0,
+      "fg": "3/4",
+      "three": "3/4"
+     },
+     {
+      "name": "丁聖儒",
+      "number": "2",
+      "pts": 0,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     },
+     {
+      "name": "葛瑞菲",
+      "number": "10",
+      "pts": 4,
+      "reb": 3,
+      "ast": 0,
+      "stl": 1,
+      "blk": 1,
+      "fg": "1/2",
+      "three": "0/0"
+     },
+     {
+      "name": "吳永盛",
+      "number": "14",
+      "pts": 8,
+      "reb": 0,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "fg": "3/4",
+      "three": "2/2"
+     },
+     {
+      "name": "馬雷利亞",
+      "number": "17",
+      "pts": 0,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     },
+     {
+      "name": "麥基",
+      "number": "25",
+      "pts": 13,
+      "reb": 0,
+      "ast": 2,
+      "stl": 0,
+      "blk": 0,
+      "fg": "4/6",
+      "three": "3/3"
+     },
+     {
+      "name": "雷蒙恩",
+      "number": "33",
+      "pts": 0,
+      "reb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     }
+    ]
+   }
+  }
+ ],
+ "team_stats": {
+  "home": {
+   "field_goals": "38/67",
+   "field_goals_percentage": "56.7",
+   "three_pointers": "14/24",
+   "three_pointers_percentage": "58.3",
+   "free_throws": "27/35",
+   "rebounds": 44,
+   "assists": 20,
+   "steals": 7,
+   "blocks": 4,
+   "turnovers": 12,
+   "points_in_paint": 42,
+   "fast_break_points": 4,
+   "second_chance_points": 21
+  },
+  "away": {
+   "field_goals": "37/75",
+   "field_goals_percentage": "49.3",
+   "three_pointers": "25/46",
+   "three_pointers_percentage": "54.3",
+   "free_throws": "14/21",
+   "rebounds": 28,
+   "assists": 23,
+   "steals": 6,
+   "blocks": 2,
+   "turnovers": 10,
+   "points_in_paint": 20,
+   "fast_break_points": 0,
+   "second_chance_points": 15
+  }
+ },
+ "box": {
+  "home": [
+   {
+    "name": "高錦瑋",
+    "number": "5",
+    "starter": true,
+    "minutes": 38.0,
+    "pts": 30,
+    "reb": 2,
+    "ast": 2,
+    "stl": 0,
+    "blk": 0,
+    "tov": 4,
+    "fg": "11/15",
+    "three": "6/7",
+    "ft": "2/3",
+    "plus_minus": 10,
+    "pir": 23
+   },
+   {
+    "name": "米勒",
+    "number": "13",
+    "starter": true,
+    "minutes": 37.2,
+    "pts": 28,
+    "reb": 13,
+    "ast": 6,
+    "stl": 3,
+    "blk": 2,
+    "tov": 2,
+    "fg": "6/14",
+    "three": "0/3",
+    "ft": "16/18",
+    "plus_minus": 10,
+    "pir": 35
+   },
+   {
+    "name": "錢肯尼",
+    "number": "23",
+    "starter": true,
+    "minutes": 36.8,
+    "pts": 24,
+    "reb": 4,
+    "ast": 2,
+    "stl": 1,
+    "blk": 0,
+    "tov": 3,
+    "fg": "9/14",
+    "three": "4/6",
+    "ft": "2/4",
+    "plus_minus": 13,
+    "pir": 16
+   },
+   {
+    "name": "莫騰",
+    "number": "10",
+    "starter": true,
+    "minutes": 39.6,
+    "pts": 12,
+    "reb": 9,
+    "ast": 3,
+    "stl": 2,
+    "blk": 2,
+    "tov": 1,
+    "fg": "5/9",
+    "three": "0/2",
+    "ft": "2/2",
+    "plus_minus": 10,
+    "pir": 22
+   },
+   {
+    "name": "莊博元",
+    "number": "11",
+    "starter": true,
+    "minutes": 34.3,
+    "pts": 12,
+    "reb": 2,
+    "ast": 0,
+    "stl": 1,
+    "blk": 0,
+    "tov": 1,
+    "fg": "4/5",
+    "three": "4/5",
+    "ft": "0/0",
+    "plus_minus": 13,
+    "pir": 11
+   },
+   {
+    "name": "桑尼",
+    "number": "33",
+    "starter": false,
+    "minutes": 19.0,
+    "pts": 9,
+    "reb": 6,
+    "ast": 2,
+    "stl": 0,
+    "blk": 0,
+    "tov": 0,
+    "fg": "2/6",
+    "three": "0/0",
+    "ft": "5/8",
+    "plus_minus": -12,
+    "pir": 9
+   },
+   {
+    "name": "張兆辰",
+    "number": "9",
+    "starter": false,
+    "minutes": 4.8,
+    "pts": 2,
+    "reb": 2,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "tov": 0,
+    "fg": "1/1",
+    "three": "0/0",
+    "ft": "0/0",
+    "plus_minus": -2,
+    "pir": 4
+   },
+   {
+    "name": "林信寬",
+    "number": "12",
+    "starter": false,
+    "minutes": 9.4,
+    "pts": 0,
+    "reb": 1,
+    "ast": 2,
+    "stl": 0,
+    "blk": 0,
+    "tov": 0,
+    "fg": "0/2",
+    "three": "0/0",
+    "ft": "0/0",
+    "plus_minus": -6,
+    "pir": 1
+   },
+   {
+    "name": "徐宏瑋",
+    "number": "6",
+    "starter": false,
+    "minutes": 4.3,
+    "pts": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "tov": 0,
+    "fg": "0/0",
+    "three": "0/0",
+    "ft": "0/0",
+    "plus_minus": -4,
+    "pir": -1
+   },
+   {
+    "name": "曹薰襄",
+    "number": "57",
+    "starter": false,
+    "minutes": 16.4,
+    "pts": 0,
+    "reb": 1,
+    "ast": 3,
+    "stl": 0,
+    "blk": 0,
+    "tov": 1,
+    "fg": "0/1",
+    "three": "0/1",
+    "ft": "0/0",
+    "plus_minus": -12,
+    "pir": -1
+   }
+  ],
+  "away": [
+   {
+    "name": "麥基",
+    "number": "25",
+    "starter": true,
+    "minutes": 41.6,
+    "pts": 29,
+    "reb": 4,
+    "ast": 6,
+    "stl": 1,
+    "blk": 0,
+    "tov": 2,
+    "fg": "10/16",
+    "three": "6/9",
+    "ft": "3/5",
+    "plus_minus": 0,
+    "pir": 27
+   },
+   {
+    "name": "林庭謙",
+    "number": "0",
+    "starter": true,
+    "minutes": 40.6,
+    "pts": 29,
+    "reb": 2,
+    "ast": 8,
+    "stl": 0,
+    "blk": 0,
+    "tov": 1,
+    "fg": "8/18",
+    "three": "8/14",
+    "ft": "5/8",
+    "plus_minus": -6,
+    "pir": 21
+   },
+   {
+    "name": "吳永盛",
+    "number": "14",
+    "starter": false,
+    "minutes": 23.1,
+    "pts": 14,
+    "reb": 1,
+    "ast": 2,
+    "stl": 0,
+    "blk": 0,
+    "tov": 0,
+    "fg": "5/8",
+    "three": "4/5",
+    "ft": "0/0",
+    "plus_minus": 4,
+    "pir": 14
+   },
+   {
+    "name": "葛瑞菲",
+    "number": "10",
+    "starter": true,
+    "minutes": 29.5,
+    "pts": 13,
+    "reb": 11,
+    "ast": 1,
+    "stl": 2,
+    "blk": 2,
+    "tov": 2,
+    "fg": "5/9",
+    "three": "1/1",
+    "ft": "2/4",
+    "plus_minus": -16,
+    "pir": 17
+   },
+   {
+    "name": "丁聖儒",
+    "number": "2",
+    "starter": false,
+    "minutes": 28.3,
+    "pts": 10,
+    "reb": 1,
+    "ast": 4,
+    "stl": 1,
+    "blk": 0,
+    "tov": 2,
+    "fg": "3/8",
+    "three": "2/6",
+    "ft": "2/2",
+    "plus_minus": -5,
+    "pir": 7
+   },
+   {
+    "name": "雷蒙恩",
+    "number": "33",
+    "starter": true,
+    "minutes": 31.3,
+    "pts": 8,
+    "reb": 1,
+    "ast": 0,
+    "stl": 1,
+    "blk": 0,
+    "tov": 1,
+    "fg": "2/5",
+    "three": "2/4",
+    "ft": "2/2",
+    "plus_minus": -5,
+    "pir": 3
+   },
+   {
+    "name": "馬雷利亞",
+    "number": "17",
+    "starter": false,
+    "minutes": 22.4,
+    "pts": 5,
+    "reb": 3,
+    "ast": 1,
+    "stl": 0,
+    "blk": 0,
+    "tov": 2,
+    "fg": "2/6",
+    "three": "1/4",
+    "ft": "0/0",
+    "plus_minus": 9,
+    "pir": 0
+   },
+   {
+    "name": "陳冠全",
+    "number": "62",
+    "starter": false,
+    "minutes": 7.3,
+    "pts": 3,
+    "reb": 2,
+    "ast": 1,
+    "stl": 0,
+    "blk": 0,
+    "tov": 0,
+    "fg": "1/2",
+    "three": "1/2",
+    "ft": "0/0",
+    "plus_minus": 6,
+    "pir": 4
+   },
+   {
+    "name": "劉彥廷",
+    "number": "7",
+    "starter": true,
+    "minutes": 12.9,
+    "pts": 2,
+    "reb": 1,
+    "ast": 0,
+    "stl": 1,
+    "blk": 0,
+    "tov": 0,
+    "fg": "1/3",
+    "three": "0/1",
+    "ft": "0/0",
+    "plus_minus": -9,
+    "pir": -1
+   },
+   {
+    "name": "江均",
+    "number": "6",
+    "starter": false,
+    "minutes": 2.9,
+    "pts": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "tov": 0,
+    "fg": "0/0",
+    "three": "0/0",
+    "ft": "0/0",
+    "plus_minus": 2,
+    "pir": -2
+   }
+  ]
+ },
+ "leaders": {
+  "home": {
+   "pts": [
+    {
+     "name": "高錦瑋",
+     "number": "5",
+     "pts": 30
+    }
+   ],
+   "reb": [
+    {
+     "name": "米勒",
+     "number": "13",
+     "reb": 13
+    }
+   ],
+   "ast": [
+    {
+     "name": "米勒",
+     "number": "13",
+     "ast": 6
+    }
+   ]
+  },
+  "away": {
+   "pts": [
+    {
+     "name": "麥基",
+     "number": "25",
+     "pts": 29
+    },
+    {
+     "name": "林庭謙",
+     "number": "0",
+     "pts": 29
+    }
+   ],
+   "reb": [
+    {
+     "name": "葛瑞菲",
+     "number": "10",
+     "reb": 11
+    }
+   ],
+   "ast": [
+    {
+     "name": "林庭謙",
+     "number": "0",
+     "ast": 8
+    }
+   ]
+  }
+ },
+ "storylines": [
+  "桃園台啤永豐雲豹 came from behind after trailing at the end of a quarter",
+  "臺北台新戰神 won Q1 29-21",
+  "高錦瑋 (桃園台啤永豐雲豹) scored 30",
+  "米勒 (桃園台啤永豐雲豹) double-double: 28 pts 13 reb",
+  "錢肯尼 (桃園台啤永豐雲豹) scored 24",
+  "麥基 (臺北台新戰神) scored 29",
+  "林庭謙 (臺北台新戰神) scored 29",
+  "米勒 (桃園台啤永豐雲豹) scored 12 in Q3",
+  "高錦瑋 (桃園台啤永豐雲豹) scored 17 in Q4",
+  "麥基 (臺北台新戰神) scored 13 in Q4",
+  "桃園台啤永豐雲豹 out-rebounded 臺北台新戰神 44-28"
+ ],
+ "checks": {
+  "has_periods": true,
+  "final_score_known": true,
+  "periods_sum_home": true,
+  "periods_sum_away": true,
+  "box_sum_home": true,
+  "box_sum_away": true
+ },
+ "is_final": true,
+ "angles": [
+  {
+   "kind": "team_record_tpm",
+   "score": 10,
+   "side": "away",
+   "player": null,
+   "head": "戰神25記三分創紀錄",
+   "sub": "打破 TPBL 單場 24 記三分紀錄"
+  },
+  {
+   "kind": "streak_end",
+   "score": 9,
+   "side": "home",
+   "player": null,
+   "head": "雲豹終止五連敗",
+   "sub": "雲豹終止五連敗"
+  },
+  {
+   "kind": "career_tpm",
+   "score": 7,
+   "side": "home",
+   "player": "錢肯尼",
+   "head": "錢肯尼寫TPBL生涯新高",
+   "sub": "錢肯尼 4 記三分，TPBL生涯新高",
+   "val": 4
+  },
+  {
+   "kind": "comeback",
+   "score": 7,
+   "side": "home",
+   "player": null,
+   "head": "雲豹落後13分逆轉",
+   "sub": "雲豹一度落後 13 分逆轉"
+  },
+  {
+   "kind": "season_pts",
+   "score": 5,
+   "side": "home",
+   "player": "高錦瑋",
+   "head": "高錦瑋本季新高",
+   "sub": "高錦瑋 30 分，本季新高",
+   "val": 30
+  },
+  {
+   "kind": "season_pts",
+   "score": 5,
+   "side": "away",
+   "player": "麥基",
+   "head": "麥基本季新高",
+   "sub": "麥基 29 分，本季新高",
+   "val": 29
+  },
+  {
+   "kind": "season_tpm",
+   "score": 5,
+   "side": "away",
+   "player": "林庭謙",
+   "head": "林庭謙本季新高",
+   "sub": "林庭謙 8 記三分，本季新高",
+   "val": 8
+  },
+  {
+   "kind": "season_tpm",
+   "score": 5,
+   "side": "home",
+   "player": "莊博元",
+   "head": "莊博元本季新高",
+   "sub": "莊博元 4 記三分，本季新高",
+   "val": 4
+  }
+ ],
+ "quarter_runs": {
+  "3": [
+   "home",
+   8
+  ],
+  "4": [
+   "home",
+   8
+  ]
+ },
+ "quarter_swings": {
+  "1": 3,
+  "3": 5,
+  "4": 7
+ },
+ "standings": {
+  "title": "TPBL 戰績",
+  "asof": "12/20",
+  "rows": [
+   {
+    "key": "kings",
+    "name": "國王",
+    "color": null,
+    "w": 8,
+    "l": 2,
+    "pts": 0,
+    "pct": 0.8,
+    "streak": "6連勝",
+    "last5": [
+     "W",
+     "W",
+     "W",
+     "W",
+     "W"
+    ],
+    "gb": 0.0,
+    "rank": 1
+   },
+   {
+    "key": "aquas",
+    "name": "海神",
+    "color": null,
+    "w": 7,
+    "l": 3,
+    "pts": 0,
+    "pct": 0.7,
+    "streak": "1連敗",
+    "last5": [
+     "W",
+     "W",
+     "W",
+     "W",
+     "L"
+    ],
+    "gb": 1.0,
+    "rank": 2
+   },
+   {
+    "key": "lioneers",
+    "name": "攻城獅",
+    "color": null,
+    "w": 4,
+    "l": 3,
+    "pts": 0,
+    "pct": 0.5714285714285714,
+    "streak": "1連敗",
+    "last5": [
+     "L",
+     "W",
+     "W",
+     "W",
+     "L"
+    ],
+    "gb": 2.5,
+    "rank": 3
+   },
+   {
+    "key": "mars",
+    "name": "戰神",
+    "color": null,
+    "w": 4,
+    "l": 5,
+    "pts": 0,
+    "pct": 0.4444444444444444,
+    "streak": "1連敗",
+    "last5": [
+     "L",
+     "L",
+     "W",
+     "W",
+     "L"
+    ],
+    "gb": 3.5,
+    "rank": 4
+   },
+   {
+    "key": "dea",
+    "name": "特攻",
+    "color": null,
+    "w": 4,
+    "l": 6,
+    "pts": 0,
+    "pct": 0.4,
+    "streak": "2連敗",
+    "last5": [
+     "L",
+     "L",
+     "W",
+     "L",
+     "L"
+    ],
+    "gb": 4.0,
+    "rank": 5
+   },
+   {
+    "key": "leopards",
+    "name": "雲豹",
+    "color": null,
+    "w": 3,
+    "l": 6,
+    "pts": 0,
+    "pct": 0.3333333333333333,
+    "streak": "1連勝",
+    "last5": [
+     "L",
+     "L",
+     "L",
+     "L",
+     "W"
+    ],
+    "gb": 4.5,
+    "rank": 6
+   },
+   {
+    "key": "dreamers",
+    "name": "夢想家",
+    "color": null,
+    "w": 3,
+    "l": 8,
+    "pts": 0,
+    "pct": 0.2727272727272727,
+    "streak": "1連勝",
+    "last5": [
+     "W",
+     "L",
+     "L",
+     "L",
+     "W"
+    ],
+    "gb": 5.5,
+    "rank": 7
+   }
+  ],
+  "note": "依勝率排序（勝率相同以勝場數排列）；官方名次以聯盟公布為準"
+ }
+}
