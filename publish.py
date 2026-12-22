@@ -228,7 +228,7 @@ def results():
             print("holding", f.name, "until an earlier game is posted")
             break                                         # keep everything after it in order too
         r = json.loads((f / "data.json").read_text(encoding="utf-8"))
-        if (today - dt.date.fromisoformat(r["date"])).days > MAX_AGE_DAYS:
+        if (today - dt.date.fromisoformat(r["date"])).days > max(MAX_AGE_DAYS, int(os.environ.get("LOOKBACK_DAYS") or 0)):
             print("too old, skipping", f.name)
             done.append(f.name)
             continue
