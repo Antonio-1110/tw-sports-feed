@@ -20,14 +20,15 @@ TEAM_STYLE = {  # short name, FIELD (the team's colour areas), INK (its name/num
     # Both come from the team's own official colours (Wikipedia team colours; PLG logos sampled from
     # pleagueofficial.com, tools/team_colours.py; TPVL primaries from tpvl.tw). INK is the palette colour
     # that reads on #0a0a0d (WCAG >= 4.5): never a made-up tint. Checked 2026-12.
-    # TPBL
-    "mars":     ("戰神",   "#c8102e", "#ef3a4f"),   # red, black, white
-    "dea":      ("特攻",   "#12307e", "#f5c518"),   # dark blue, yellow
-    "kings":    ("國王",   "#141414", "#f5c400"),   # yellow, black, white (black field, yellow ink)
-    "leopards": ("雲豹",   "#1f9d55", "#f2c230"),   # green, yellow, purple
-    "lioneers": ("攻城獅", "#5b2d8e", "#a77be0"),   # purple, black, blue
-    "dreamers": ("夢想家", "#141414", "#c8f400"),   # black, white, gray, fluorescent green
-    "aquas":    ("海神",   "#1b2350", "#3aa0ff"),   # deep indigo, blue, green
+    # TPBL: field colours are the ones TPBL itself gives each team on its official graphics
+    # (2025-26 opening-games artwork, sampled); ink from the same family where the field is too dark
+    "mars":     ("戰神",   "#bc0809", "#ef3a4f"),   # red, black, white
+    "dea":      ("特攻",   "#d0a410", "#d0a410"),   # gold (league artwork), dark blue
+    "kings":    ("國王",   "#cbc00f", "#cbc00f"),   # yellow, black, white
+    "leopards": ("雲豹",   "#06774b", "#22b06c"),   # deep green, yellow, purple
+    "lioneers": ("攻城獅", "#551ece", "#a77be0"),   # violet, black, blue
+    "dreamers": ("夢想家", "#70bd0d", "#70bd0d"),   # green, black, white, gray
+    "aquas":    ("海神",   "#0b65cd", "#3aa0ff"),   # blue, deep indigo, green
     # PLG (colours sampled from the official logos)
     "braves":     ("勇士",   "#07254b", "#1aa6e0"),   # navy, aqua (#008dc3), white
     "pilots":     ("領航猿", "#de5510", "#ff7a33"),   # orange, navy (#151455), white
@@ -43,13 +44,13 @@ TEAM_STYLE = {  # short name, FIELD (the team's colour areas), INK (its name/num
 
 # Each team's colour combination (stripes and bands), field colour first
 TEAM_PALETTE = {
-    "mars":     ["#c8102e", "#141414", "#ffffff"],   # red / black / white
-    "dea":      ["#12307e", "#f5c518"],              # dark blue / yellow
-    "kings":    ["#f5c400", "#141414", "#ffffff"],   # yellow / black / white
-    "leopards": ["#1f9d55", "#f2c230", "#6a3fa0"],   # green / yellow / purple
-    "lioneers": ["#5b2d8e", "#141414", "#2f6fd6"],   # purple / black / blue
-    "dreamers": ["#141414", "#c8f400", "#8c8c8c"],   # black / fluorescent green / gray
-    "aquas":    ["#1b2350", "#2f6fd6", "#2fb38f"],   # deep indigo / blue / green
+    "mars":     ["#bc0809", "#141414", "#ffffff"],   # red / black / white
+    "dea":      ["#d0a410", "#12307e"],              # gold / dark blue
+    "kings":    ["#cbc00f", "#141414", "#ffffff"],   # yellow / black / white
+    "leopards": ["#06774b", "#f2c230", "#6a3fa0"],   # deep green / yellow / purple
+    "lioneers": ["#551ece", "#141414", "#2f6fd6"],   # violet / black / blue
+    "dreamers": ["#70bd0d", "#141414", "#8c8c8c"],   # green / black / gray
+    "aquas":    ["#0b65cd", "#1b2350", "#2fb38f"],   # blue / deep indigo / green
     "braves":     ["#07254b", "#008dc3", "#ffffff"],   # navy / aqua / white
     "pilots":     ["#de5510", "#151455", "#ffffff"],   # orange / navy / white
     "ghosthawks": ["#b01b2f", "#160f0e", "#b5977e"],   # red / black / tan
@@ -159,14 +160,39 @@ def hue(main, ink):
     return main if contrast(main) >= 4.5 else ink
 
 
+def _close(a, b, limit=90):
+    """Two colours a viewer would not tell apart at a glance (RGB distance)."""
+    ha, hb = a.lstrip("#"), b.lstrip("#")
+    return sum((int(ha[i:i + 2], 16) - int(hb[i:i + 2], 16)) ** 2 for i in (0, 2, 4)) ** .5 < limit
+
+
+def team_colours(r):
+    """{side: (name, field, hue)} for both teams of a game. hue is the one colour a team shows on dark
+    pages (render.hue). When the two teams would look alike (戰神 vs 獵鷹 reds, 國王 vs 特攻 golds,
+    two blacks), the away team switches to another colour of its own palette, like an away kit:
+    first for its field, then for its hue (white is allowed there)."""
+    out = {}
+    for side in ("away", "home"):
+        name, main, acc = short(r, side)
+        curated = r[side].get("key") in TEAM_STYLE
+        ink = acc if curated and contrast(acc) >= 4.5 else visible(acc, 4.5)
+        out[side] = [name, main, hue(main, ink)]
+    pal = TEAM_PALETTE.get(r["away"].get("key"), [])
+    home = out["home"]
+    if _close(out["away"][1], home[1]):
+        alt = next((c for c in pal if not _close(c, home[1]) and not _close(c, "#ffffff")), None)
+        if alt:
+            out["away"][1] = alt
+    if _close(out["away"][2], home[2]):
+        alt = next((c for c in pal + ["#ffffff"] if contrast(c) >= 3 and not _close(c, home[2])), "#ffffff")
+        out["away"][2] = alt
+    return {k: tuple(v) for k, v in out.items()}
+
+
 def short_dark(r, side):
-    """short() for the dark inner pages: (name, bar colour, text colour), both from the team's own
-    palette: the field colour where it shows on #0a0a0d, otherwise the team's ink (國王 yellow,
-    夢想家 fluorescent green). Teams without a curated ink (企業聯賽 jerseys) get a lightened tint."""
-    name, main, acc = short(r, side)
-    curated = r[side].get("key") in TEAM_STYLE
-    ink = acc if curated and contrast(acc) >= 4.5 else visible(acc, 4.5)
-    one = hue(main, ink)
+    """short() for the dark inner pages: (name, colour, colour), the team's one colour on #0a0a0d,
+    after the away-kit rule (team_colours)."""
+    name, _, one = team_colours(r)[side]
     return name, one, one
 
 

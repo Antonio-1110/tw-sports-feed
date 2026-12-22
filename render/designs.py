@@ -108,17 +108,15 @@ def _close(a, b):
 
 
 def _teams(r, win, lose):
-    """Both teams' colours. If their field colours clash (戰神 vs 獵鷹 reds; 國王 vs 夢想家 blacks),
-    the away team plays in its second palette colour, like an away kit."""
+    """Both teams' colours, after the away-kit rule (render.team_colours): if the two teams would
+    look alike, the away team plays in another colour of its own palette."""
+    tc = R.team_colours(r)
+
     def team(s):
-        name, main, acc = R.short(r, s)
-        return {"side": s, "short": name, "name": r[s]["name"], "main": main, "acc": R.hue(main, acc),
+        name, main, one = tc[s]
+        return {"side": s, "short": name, "name": r[s]["name"], "main": main, "acc": one,
                 "score": r[s + "_score"], "ink": R._ink(main)}
     t = {"away": team("away"), "home": team("home")}
-    if _close(t["away"]["main"], t["home"]["main"]):
-        pal = R.TEAM_PALETTE.get(r["away"].get("key"), [])
-        alt = next((c for c in pal if not _close(c, t["home"]["main"]) and not _close(c, "#ffffff")), t["away"]["acc"])
-        t["away"].update(main=alt, ink=R._ink(alt), acc=R.hue(alt, t["away"]["acc"]))
     return {"away": t["away"], "home": t["home"], "W": t[win], "L": t[lose], "win": win}
 
 
