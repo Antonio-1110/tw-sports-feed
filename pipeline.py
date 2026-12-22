@@ -40,7 +40,9 @@ def save(name, obj):
     (STATE / name).write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-def run_results(lookback_days=2):
+def run_results(lookback_days=None):
+    # LOOKBACK_DAYS widens the window for a manual backfill of missed games (default 2 days)
+    lookback_days = lookback_days if lookback_days is not None else int(os.environ.get("LOOKBACK_DAYS") or 2)
     import render  # noqa: E402  (imports playwright)
     run_history()  # keep the history database current before writing headlines
     posted = load("posted_results.json", [])
