@@ -24,6 +24,7 @@ commit() {
 case "$JOB" in
   probe)     python probe/fetch.py; commit probe ;;
   teamcolours) python tools/team_colours.py; commit teamcolours ;;
+  visualcheck) python tools/check_visuals.py ;;
   radar)     python radar.py weekly; python radar.py sync; commit radar ;;
   remind)    python radar.py remind; commit remind ;;
   igcheck)   python publish.py check; python publish.py cleanup || true ;;
