@@ -17,7 +17,8 @@ import tempfile
 ANIM_JS = r"""
 (() => {
   const els = [...document.querySelectorAll('[data-a]')];
-  els.forEach(el => { el.dataset.o = getComputedStyle(el).opacity; el.dataset.to = el.textContent.trim(); });
+  els.forEach(el => { el.dataset.o = getComputedStyle(el).opacity; el.dataset.to = el.textContent.trim();
+    el.dataset.cp = el.style.clipPath || ''; el.dataset.fi = el.style.filter || ''; });
   const clamp = x => Math.max(0, Math.min(1, x));
   const out3 = p => 1 - Math.pow(1 - p, 3);
   const back = p => { const c = 1.9; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
@@ -41,14 +42,15 @@ ANIM_JS = r"""
         if (k === 'dim') { op *= 1 - .65 * s; continue; }   // the loser fades while the winner pulses
         if (k === 'glow') { const c = el.dataset.gc || 'currentColor', g = s * +(el.dataset.gs || 1);  // team colour halo; gs = strength
           const br = +(el.dataset.gb ?? .5);          // gb = brightness boost (0 for already-glowing text)
-          el.style.filter = g ? `brightness(${1 + br * g}) drop-shadow(0 0 ${28 * g}px ${c}) drop-shadow(0 0 ${70 * g}px ${c})` : '';
+          el.style.filter = g ? `${el.dataset.fi} brightness(${1 + br * g}) drop-shadow(0 0 ${28 * g}px ${c}) drop-shadow(0 0 ${70 * g}px ${c})` : el.dataset.fi;
           sc *= 1 + .04 * s; continue; }
         if (k === 'slideL') { tx -= (1 - e) * 1200; op *= clamp(p * 3); }
         else if (k === 'slideR') { tx += (1 - e) * 1200; op *= clamp(p * 3); }
         else if (k === 'fadeUp') { ty += (1 - e) * 70; op *= e; }
         else if (k === 'slam') { sc *= 1 + (1 - e) * 1.6; op *= clamp(p * 4); }
         else if (k === 'pop') { sc *= p <= 0 ? 0 : back(p); op *= p > 0 ? 1 : 0; }
-        else if (k === 'wipe') { clip = `inset(0 ${(1 - e) * 100}%% 0 0)`; }
+        else if (k === 'wipe') { if (p < 1 && !el.dataset.cp) clip = `inset(0 ${(1 - e) * 100}%% 0 0)`;
+          if (el.dataset.cp) op *= e; }   // a shape with its own clip outline fades in instead
         else if (k === 'drop') { ty -= (1 - bounce(p)) * 1500; }
         else if (k === 'count') { const to = +el.dataset.to;
           if (!isNaN(to)) el.textContent = String(Math.round(to * e)); }
@@ -57,22 +59,56 @@ ANIM_JS = r"""
           op *= p >= 1 ? 1 : p <= 0 ? 0 : ([0,1,0,0,1,1,0,1,1,1,0,1,1,1][f] ? 1 : .12); }
       }
       el.style.translate = `${tx}px ${ty}px`; el.style.scale = String(sc);
-      el.style.opacity = String(op * +el.dataset.o); el.style.clipPath = clip || '';
+      el.style.opacity = String(op * +el.dataset.o); el.style.clipPath = clip || el.dataset.cp;
     }
   };
 })();
 """
 
 
+# How each style's pieces enter when its template has no hand-placed data-a hints.
+STYLE_MOTION = {
+    "swiss": "fadeUp", "newspaper": "wipe", "sportspaper": "wipe", "brutal": "slam", "broadcast": "slide",
+    "riso": "slide", "chart": "fadeUp", "minimal": "fadeUp", "card": "drop", "construct": "slide", "comic": "pop",
+    "split": "slide", "stack": "slide", "scorebug": "slide", "bracket": "slide", "stamp": "slam", "magazine": "fadeUp",
+    "gradient": "fadeUp", "pixel": "flicker", "court": "pop", "receipt": "drop", "tape": "pop", "outline": "wipe",
+    "bauhaus": "pop", "fighter": "slide", "typo": "wipe",
+}
+
+AUTO_JS = r"""
+(flavor) => {
+  const slide = document.querySelector('.slide'); if (!slide || slide.querySelector('[data-a]')) return 0;
+  const pieces = [...slide.children].filter(c => !c.matches('[data-league-tab]') && !/@pro_sport/.test(c.textContent));
+  pieces.sort((x, y) => x.getBoundingClientRect().top - y.getBoundingClientRect().top);
+  const step = Math.min(.2, 1.6 / Math.max(1, pieces.length)); let n = 0;
+  pieces.forEach((c, i) => {
+    const d = (.1 + i * step).toFixed(2), text = c.textContent.trim().length > 0;
+    let k = flavor;
+    if (!text) k = flavor === 'drop' ? 'fadeUp' : 'wipe';          // shapes and stripes sweep in
+    else if (flavor === 'slide') { const side = c.dataset.team || (c.querySelector('[data-team]') || {dataset: {}}).dataset.team;
+      k = side === 'home' ? 'slideR' : side === 'away' ? 'slideL' : 'fadeUp'; }
+    const u = {drop: 1.0, slam: .45, pop: .5, flicker: .8, wipe: .7}[k] || .6;
+    c.dataset.a = `${k}:${d}:${u}`; n++;
+    for (const el of c.querySelectorAll('*')) {                      // big numbers count up
+      if (el.children.length || !/^\d{1,3}$/.test(el.textContent.trim())) continue;
+      if (parseFloat(getComputedStyle(el).fontSize) < 90 || el.closest('svg')) continue;
+      el.dataset.a = `count:${(+d + .1).toFixed(2)}:1.0`;
+    }
+  });
+  return n;
+}
+"""
+
 ENTER, PULSE, PULSES, OUT = 2.6, 3.6, 2, 0.9   # entrance as before; two slow breaths
 SECONDS = ENTER + PULSE * PULSES + OUT          # 10.7 s
 
 
-def film(page, html, out, seconds=SECONDS, fps=30, size=(1080, 1350)):
+def film(page, html, out, seconds=SECONDS, fps=30, size=(1080, 1350), style=None):
     """Render `html` (a full document) to a seamlessly looping H.264 MP4 at `out`. Returns the path."""
     page.set_viewport_size({"width": size[0], "height": size[1]})
     page.set_content(html)
     page.wait_for_timeout(300)                     # fonts
+    page.evaluate(AUTO_JS, STYLE_MOTION.get(style, "fadeUp"))   # no-op where the template has its own hints
     hold = ENTER + PULSE * PULSES
     page.evaluate(ANIM_JS % {"enter": ENTER, "hold": hold, "out": seconds - hold, "pulse": PULSE})
     tmp = pathlib.Path(tempfile.mkdtemp())
