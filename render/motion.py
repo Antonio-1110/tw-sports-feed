@@ -64,8 +64,8 @@ ANIM_JS = r"""
 """
 
 
-ENTER, PULSE, PULSES, OUT = 2.6, 2.6, 2, 0.9   # two slow breaths
-SECONDS = ENTER + PULSE * PULSES + OUT          # 8.7 s
+ENTER, PULSE, PULSES, OUT = 2.6, 3.6, 2, 0.9   # entrance as before; two slow breaths
+SECONDS = ENTER + PULSE * PULSES + OUT          # 10.7 s
 
 
 def film(page, html, out, seconds=SECONDS, fps=30, size=(1080, 1350)):
