@@ -536,10 +536,13 @@ def retro(g):
     stripes = f"background:linear-gradient(180deg,{W['acc']} 0 22%,{W['main']} 22% 50%,{L['acc']} 50% 72%,{L['main']} 72%)"
     return f"""<div class="slide" style="background:#111">
 <div style="position:absolute;left:-100px;right:-100px;top:650px;height:280px;{stripes};transform:skewY(-8deg)"></div>
-<div data-team="{W['side']}" style="position:absolute;left:104px;top:70px;font-family:Anton;font-style:italic;font-size:{360 if len(str(W['score'])) < 3 else 280}px;line-height:.85;color:#fff;transform:skewX(-10deg);
+<div style="position:absolute;left:96px;right:96px;top:110px;display:flex;align-items:center;gap:110px">
+ <div data-team="{W['side']}" style="flex:none;font-family:Anton;font-style:italic;font-size:{360 if len(str(W['score'])) < 3 else 280}px;line-height:.85;color:#fff;transform:skewX(-10deg);
  text-shadow:10px 10px 0 {W['main']},20px 20px 0 {W['acc']}">{W['score']}</div>
-<div data-team="{W['side']}" class="sans nw" style="position:absolute;right:96px;top:120px;font-size:{R.fit(W['short'], 124, 400)}px;font-weight:900;color:#fff;transform:skewX(-10deg);text-shadow:6px 6px 0 {W['main']}">{W['short']}</div>
-<div data-team="{L['side']}" class="sans nw" style="position:absolute;right:96px;top:300px;font-size:72px;font-weight:900;color:{L['acc']};transform:skewX(-10deg)">vs {L['short']} <span style="font-family:Anton;font-size:110px">{L['score']}</span></div>
+ <div style="min-width:0">
+  <div data-team="{W['side']}" class="sans nw" style="font-size:{R.fit(W['short'], 124, 520 if len(str(W['score'])) < 2 else 400 if len(str(W['score'])) < 3 else 300)}px;font-weight:900;color:#fff;transform:skewX(-10deg);text-shadow:6px 6px 0 {W['main']}">{W['short']}</div>
+  <div data-team="{L['side']}" class="sans nw" style="margin-top:18px;font-size:64px;font-weight:900;color:{L['acc']};transform:skewX(-10deg)">vs {L['short']} <span style="font-family:Anton;font-size:96px">{L['score']}</span></div>
+ </div></div>
 <div style="position:absolute;left:52px;right:52px;top:990px;transform:skewX(-6deg)">
  <div class="sans nw" style="font-size:{R.fit(g['head'], 84, 960)}px;font-weight:900;color:#fff">{g['head']}</div>
  <div class="sans nw" style="font-size:{max(38, R.fit(g['sub'], 42, 960))}px;margin-top:10px;color:#ddd">{g['sub']}</div></div>
