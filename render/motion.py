@@ -1,10 +1,13 @@
 """Animated covers: the still cover HTML plus `data-a` motion hints, filmed frame by frame.
 
 An element opts in with  data-a="kind:delay:duration"  (several joined with "|").
-Kinds: slideL slideR fadeUp slam pop wipe drop count flicker.
-Without the animator the attributes do nothing, so stills are unchanged. Every animation
-ends at the element's still state, and the clip holds the finished cover to the end, so the
-last frame is exactly the still cover.
+Kinds: slideL slideR fadeUp slam pop wipe drop count flicker, plus glow (the winner's pulse).
+Without the animator the attributes do nothing, so stills are unchanged.
+
+Timeline (one seamless loop, since Instagram always repeats videos):
+  0 – ENTER   entrance; every element ends at its still state
+  ENTER – HOLD  the finished cover, the winner pulsing (whole pulses, starting and ending at rest)
+  HOLD – END  outro: the entrance played back fast in reverse, ending on the empty first frame
 """
 import pathlib
 import shutil
@@ -21,17 +24,23 @@ ANIM_JS = r"""
   const bounce = p => { const n = 7.5625, d = 2.75;
     if (p < 1 / d) return n * p * p; if (p < 2 / d) return n * (p -= 1.5 / d) * p + .75;
     if (p < 2.5 / d) return n * (p -= 2.25 / d) * p + .9375; return n * (p -= 2.625 / d) * p + .984375; };
+  const ENTER = %(enter)s, HOLD = %(hold)s, OUT = %(out)s, PULSE = %(pulse)s;
   window.__seek = t => {
+    let te = t, s = 0;
+    if (t >= HOLD) { const q = clamp((t - HOLD) / OUT); te = ENTER * (1 - q * q * (3 - 2 * q)); }
+    else if (t > ENTER) { s = .5 - .5 * Math.cos(2 * Math.PI * (t - ENTER) / PULSE); }
     for (const el of els) {
       let tx = 0, ty = 0, sc = 1, op = 1, clip = null;
       for (const spec of el.dataset.a.split('|')) {
-        const [k, d, u] = spec.split(':'); const p = clamp((t - +d) / +u), e = out3(p);
+        const [k, d, u] = spec.split(':'); const p = clamp((te - +d) / +u), e = out3(p);
+        if (k === 'glow') { el.style.filter = s ? `brightness(${1 + .35 * s}) drop-shadow(0 0 ${22 * s}px currentColor)` : '';
+          sc *= 1 + .035 * s; continue; }
         if (k === 'slideL') { tx -= (1 - e) * 1200; op *= clamp(p * 3); }
         else if (k === 'slideR') { tx += (1 - e) * 1200; op *= clamp(p * 3); }
         else if (k === 'fadeUp') { ty += (1 - e) * 70; op *= e; }
         else if (k === 'slam') { sc *= 1 + (1 - e) * 1.6; op *= clamp(p * 4); }
         else if (k === 'pop') { sc *= p <= 0 ? 0 : back(p); op *= p > 0 ? 1 : 0; }
-        else if (k === 'wipe') { clip = `inset(0 ${(1 - e) * 100}% 0 0)`; }
+        else if (k === 'wipe') { clip = `inset(0 ${(1 - e) * 100}%% 0 0)`; }
         else if (k === 'drop') { ty -= (1 - bounce(p)) * 1500; }
         else if (k === 'count') { const to = +el.dataset.to;
           if (!isNaN(to)) el.textContent = String(Math.round(to * e)); }
@@ -47,12 +56,17 @@ ANIM_JS = r"""
 """
 
 
-def film(page, html, out, seconds=6.0, fps=30, size=(1080, 1350)):
-    """Render `html` (a full document) to an H.264 MP4 at `out`. Returns the path."""
+ENTER, PULSE, PULSES, OUT = 2.6, 1.6, 3, 0.9
+SECONDS = ENTER + PULSE * PULSES + OUT          # 8.3 s
+
+
+def film(page, html, out, seconds=SECONDS, fps=30, size=(1080, 1350)):
+    """Render `html` (a full document) to a seamlessly looping H.264 MP4 at `out`. Returns the path."""
     page.set_viewport_size({"width": size[0], "height": size[1]})
     page.set_content(html)
     page.wait_for_timeout(300)                     # fonts
-    page.evaluate(ANIM_JS)
+    hold = ENTER + PULSE * PULSES
+    page.evaluate(ANIM_JS % {"enter": ENTER, "hold": hold, "out": seconds - hold, "pulse": PULSE})
     tmp = pathlib.Path(tempfile.mkdtemp())
     try:
         for i in range(round(seconds * fps)):

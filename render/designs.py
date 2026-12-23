@@ -185,7 +185,7 @@ def led(g):
 
     def digits(n, col, dim):
         return f"""<div style="position:relative;display:inline-block;font-family:VT323;font-size:220px;line-height:.78;color:{col};opacity:{.6 if dim else 1};
- text-shadow:0 0 18px {col}aa,0 0 44px {col}66"><span data-a="count:.7:1.3">{n}</span><div style="position:absolute;inset:0;{dots}"></div></div>"""
+ text-shadow:0 0 18px {col}aa,0 0 44px {col}66"><span data-a="count:.7:1.3{'' if dim else '|glow:0:0'}" style="display:inline-block">{n}</span><div style="position:absolute;inset:0;{dots}"></div></div>"""
     rows = ""
     for s in ("away", "home"):
         t = g[s]
@@ -357,7 +357,7 @@ def ticket(g):
  <div style="padding:34px 46px">
   <div class="sans nw" style="font-size:{R.fit(g['head'], 80, 870)}px;font-weight:900">{g['head']}</div>
   <div style="display:grid;grid-template-columns:1fr auto;margin-top:30px;align-items:center">
-   <span data-team="{W['side']}" class="sans nw" style="font-size:112px;font-weight:900;color:{on_light(W['main'])}">{W['short']}</span><span data-team="{W['side']}" style="font-family:Bebas;font-size:230px;line-height:.85;color:{on_light(W['main'])}" data-a="count:.9:1.1">{W['score']}</span>
+   <span data-team="{W['side']}" class="sans nw" style="font-size:112px;font-weight:900;color:{on_light(W['main'])}">{W['short']}</span><span data-team="{W['side']}" style="font-family:Bebas;font-size:230px;line-height:.85;color:{on_light(W['main'])};display:inline-block" data-a="count:.9:1.1|glow:0:0">{W['score']}</span>
    <span data-team="{L['side']}" class="sans nw" style="font-size:112px;font-weight:900;color:{on_light(L['main'])};opacity:.7">{L['short']}</span><span data-team="{L['side']}" style="font-family:Bebas;font-size:230px;line-height:.85;color:{on_light(L['main'])};opacity:.6" data-a="count:.9:1.1">{L['score']}</span></div></div>
  <div style="position:absolute;left:0;right:0;top:770px;border-top:8px dashed #1c1c22;opacity:.5"></div>
  <div style="position:absolute;left:46px;right:46px;top:800px;display:grid;grid-template-columns:1fr 1.6fr;font-family:Plex;font-size:32px;color:#777;row-gap:2px">
@@ -537,7 +537,7 @@ def retro(g):
     return f"""<div class="slide" style="background:#111">
 <div data-a="wipe:0:.7" style="position:absolute;left:-100px;right:-100px;top:650px;height:280px;{stripes};transform:skewY(-8deg)"></div>
 <div style="position:absolute;left:96px;right:96px;top:110px;display:flex;align-items:center;gap:110px">
- <div data-team="{W['side']}" data-a="slam:.45:.45" style="flex:none;font-family:Anton;font-style:italic;font-size:{360 if len(str(W['score'])) < 3 else 280}px;line-height:.85;color:#fff;transform:skewX(-10deg);
+ <div data-team="{W['side']}" data-a="slam:.45:.45|glow:0:0" style="flex:none;font-family:Anton;font-style:italic;font-size:{360 if len(str(W['score'])) < 3 else 280}px;line-height:.85;color:#fff;transform:skewX(-10deg);
  text-shadow:10px 10px 0 {W['main']},20px 20px 0 {W['acc']}"><span data-a="count:.45:.9">{W['score']}</span></div>
  <div style="min-width:0">
   <div data-team="{W['side']}" data-a="slideR:.85:.5" class="sans nw" style="font-size:{R.fit(W['short'], 124, 520 if len(str(W['score'])) < 2 else 400 if len(str(W['score'])) < 3 else 300)}px;font-weight:900;color:#fff;transform:skewX(-10deg);text-shadow:6px 6px 0 {W['main']}">{W['short']}</div>
