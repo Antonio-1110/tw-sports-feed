@@ -237,10 +237,22 @@ def neon(g):
     def sign(t, top):
         c = D.glow(_surface(t))
         win = t["side"] == g["win"]
-        return f"""<div data-team="{t['side']}" style="position:absolute;left:64px;right:64px;top:{top}px;display:flex;align-items:center;justify-content:space-between">
- <span data-a="flicker:{.5 if t['side'] == 'away' else 1.0}:.8{'' if win else '|dim:0:0'}" class="sans nw" style="font-size:{_fit(t['short'], 140, 560)}px;font-weight:900;color:#fff;text-shadow:0 0 8px {c},0 0 24px {c},0 0 60px {c};opacity:{1 if win else .7}">{t['short']}</span>
+        return f"""<div data-team="{t['side']}" style="position:absolute;left:104px;right:104px;top:{top}px;display:flex;align-items:center;justify-content:space-between">
+ <span data-a="flicker:{.5 if t['side'] == 'away' else 1.0}:.8{'' if win else '|dim:0:0'}" class="sans nw" style="font-size:{_fit(t['short'], 140, 520)}px;font-weight:900;color:#fff;text-shadow:0 0 8px {c},0 0 24px {c},0 0 60px {c};opacity:{1 if win else .7}">{t['short']}</span>
  <span data-a="flicker:{.8 if t['side'] == 'away' else 1.3}:.8{'' if win else '|dim:0:0'}" style="font-family:Bebas;font-size:240px;line-height:1;color:#fff;text-shadow:0 0 10px {c},0 0 30px {c},0 0 70px {c};opacity:{1 if win else .7}">{t['score']}</span></div>"""
-    return f"""<div class="slide" style="background:radial-gradient(ellipse at 50% 40%,#1a1426 0,#060509 70%)">
+    ca, ch = D.glow(_surface(a)), D.glow(_surface(h))
+    cw = ch if g["win"] == "home" else ca
+    # dark brick wall (SVG pattern), each sign's colour spilling onto it, and a vignette
+    from urllib.parse import quote
+    svg = ("<svg xmlns='http://www.w3.org/2000/svg' width='240' height='120'><g fill='none' stroke='#fff' "
+           "stroke-opacity='.11' stroke-width='4'><path d='M0 2H240M0 62H240M2 2V62M122 62V120'/></g></svg>")
+    brick = f"url(data:image/svg+xml,{quote(svg, safe='')})"
+    wall = (f"background:radial-gradient(ellipse 760px 300px at 50% 420px,{ca}30,transparent 70%),"
+            f"radial-gradient(ellipse 760px 300px at 50% 710px,{ch}30,transparent 70%),"
+            f"radial-gradient(ellipse at 50% 45%,transparent 40%,#000000a8 100%),{brick},#0d0a12")
+    return f"""<div class="slide" style="{wall}">
+<div data-a="flicker:.2:.9" style="position:absolute;left:52px;right:52px;top:262px;height:590px;border:6px solid #fff;border-radius:34px;
+ box-shadow:0 0 10px {cw},0 0 34px {cw},0 0 80px {cw}88,inset 0 0 10px {cw},inset 0 0 34px {cw}88"></div>
 <div data-a="flicker:0:.9" style="position:absolute;left:64px;top:140px;font-family:Bebas;font-size:80px;letter-spacing:12px;color:#fff;text-shadow:0 0 12px #fff">FINAL</div>
 {sign(a, 290)}{sign(h, 580)}
 <div data-a="fadeUp:2.0:.6" style="position:absolute;left:64px;right:64px;top:930px">{_head(g, size=80, width=950)}</div>
