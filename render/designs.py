@@ -357,7 +357,7 @@ def ticket(g):
  <div style="padding:34px 46px">
   <div class="sans nw" style="font-size:{R.fit(g['head'], 80, 870)}px;font-weight:900">{g['head']}</div>
   <div style="display:grid;grid-template-columns:1fr auto;margin-top:30px;align-items:center">
-   <span data-team="{W['side']}" class="sans nw" style="font-size:112px;font-weight:900;color:{on_light(W['main'])}">{W['short']}</span><span data-team="{W['side']}" style="font-family:Bebas;font-size:230px;line-height:.85;color:{on_light(W['main'])};display:inline-block" data-a="count:.9:1.1|glow:0:0" data-gc="{W['main']}" data-gs=".45">{W['score']}</span>
+   <span data-team="{W['side']}" class="sans nw" style="font-size:112px;font-weight:900;color:{on_light(W['main'])}">{W['short']}</span><span data-team="{W['side']}" style="font-family:Bebas;font-size:230px;line-height:.85;color:{on_light(W['main'])};display:inline-block" data-a="count:.9:1.1|glow:0:0" data-gc="{W['main']}" data-gs=".1">{W['score']}</span>
    <span data-team="{L['side']}" class="sans nw" style="font-size:112px;font-weight:900;color:{on_light(L['main'])};opacity:.7">{L['short']}</span><span data-team="{L['side']}" style="font-family:Bebas;font-size:230px;line-height:.85;color:{on_light(L['main'])};opacity:.6" data-a="count:.9:1.1">{L['score']}</span></div></div>
  <div style="position:absolute;left:0;right:0;top:770px;border-top:8px dashed #1c1c22;opacity:.5"></div>
  <div style="position:absolute;left:46px;right:46px;top:800px;display:grid;grid-template-columns:1fr 1.6fr;font-family:Plex;font-size:32px;color:#777;row-gap:2px">
