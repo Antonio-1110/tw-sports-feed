@@ -2,9 +2,9 @@
 # One tick of the home server. The laptop only keeps the time: it asks GitHub Actions to do the run
 # (server/dispatch.py) and changes nothing in this folder except following origin/main.
 # Two systemd timers start it (installed by server/timers.sh):
-#   tick.sh daily  09:10 every day: Mon/Thu story batch, catch-up of any missed game, refresh the
-#                  schedule, then plan.py writes the game timer for the next 36 h
-#   tick.sh game   at the times plan.py wrote (tip-off + 2 h for results, tip-off - 22 h for stories);
+#   tick.sh daily  09:10 every day: calendar files + bio page (site job), catch-up of any missed
+#                  game and of any story whose window is open, refresh the schedule, then plan.py writes the game timer for the next 36 h
+#   tick.sh game   at the times plan.py wrote (tip-off + 2 h for results, tip-off - 23 h for stories);
 #                  the GitHub run keeps checking every 10 min while a game is in its results window
 # Every tick re-plans at the end, so a moved game is picked up. The event radar is paused (run it by
 # hand from GitHub Actions if needed). Logs: journalctl --user -u 'tw-sports-*' -n 100
@@ -40,7 +40,7 @@ echo "$(date '+%F %H:%M') mode=$MODE"
 rc=0
 if [ "$MODE" = "daily" ]; then
   # one after the other, and wait: the plan below needs the schedule the results run refreshes
-  case "$(date +%u)" in 1|4) python3 server/dispatch.py stories --wait || rc=1 ;; esac
+  python3 server/dispatch.py site --wait || rc=1            # calendar files + bio page, no story PNGs
   python3 server/dispatch.py results --catchup --wait || rc=1
   sync
 else

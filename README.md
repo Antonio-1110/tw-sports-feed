@@ -8,9 +8,9 @@ The home server (a laptop, set up with `server/setup.sh`) keeps the time, becaus
 
 | Run | When | What it does |
 |---|---|---|
-| daily | 09:10 every day (at boot if the laptop was off) | Refreshes the schedule, posts any game that was missed, and on Mon + Thu renders the story batch and Business Suite checklist into `outputs/stories/<date>/` and publishes the calendar files and bio page to `docs/`. Then `plan.py` sets the game timer for the next 36 h. |
+| daily | 09:10 every day (at boot if the laptop was off) | Refreshes the schedule, publishes the calendar files and bio page to `docs/`, posts any game result that was missed and any story whose window is open. Then `plan.py` sets the game and story timers for the next 36 h. |
 | game | tip-off + 2 h | Waits until the box score adds up, then renders the result carousel into `outputs/results/<date>_<id>/` and posts it. Re-checks every 10 min until the game is posted or its window closes. |
-| story | tip-off − 22 h (TPBL, PLG), retried hourly for 5 h | Renders and posts the upcoming-game story as a 10 s video (`render/motion.py`). If filming or the upload fails, the still image goes out instead. Repo variable `STORY_VIDEO=off` goes back to stills. |
+| story | tip-off − 23 h (TPBL, PLG, TPVL), retried hourly for 5 h | Renders the upcoming-game story from fresh records and posts it as a 10 s video (`render/motion.py`). If filming or the upload fails, the still image goes out instead. Repo variable `STORY_VIDEO=off` goes back to stills. It stays up 24 h, so until 1 h after tip-off. Any run between 23 h and 1 h before tip-off posts it if it is still missing; closer than 1 h it is skipped. |
 
 See the plan: `python3 plan.py`. Next runs: `systemctl --user list-timers 'tw-sports-*'`.
 
@@ -21,9 +21,9 @@ The event radar (`radar.py`) is paused: nothing schedules it. Run it by hand if 
 With setup complete and `IG_PUBLISH=on`, publishing is automated:
 
 1. **Results:** GitHub Actions renders and publishes final-game carousels to Instagram. `outputs/results/` is the archive.
-2. **Upcoming stories:** individual stories are rendered and published 22 hours before tip-off. The Monday/Thursday `outputs/stories/<date>/checklist.html` is a preview and optional manual fallback.
+2. **Upcoming stories:** individual stories are rendered and published 23 hours before tip-off (TPBL, PLG, TPVL). Nothing to do.
 
-Only use the checklist manually if you have paused Instagram publishing or want to schedule the preview batch separately in Meta Business Suite. Upload each story, add the shown link sticker, and schedule it for the shown time. Games listed under 下次批次 are built in the next run, once the teams' in-between games are done.
+To see the coming week's stories ahead of time (and the links for a sticker you add by hand), run the `stories` job: **Actions → pipeline → Run workflow** with `stories`, then open `outputs/stories/<date>/checklist.html`. Upload each story in Meta Business Suite only if you have paused Instagram publishing.
 
 ## One-time setup
 

@@ -5,6 +5,8 @@ background follows the team ahead on sets (two-tone when level), like basketball
 """
 from __future__ import annotations
 
+import datetime as dt
+
 TEAMS = {  # slug -> (key, short, English)
     "taipei-east-power": ("eastpower", "伊斯特", "Taipei East Power"),
     "taoyuan-leopards": ("tyleopards", "雲豹", "Taoyuan Leopards"),
@@ -80,3 +82,59 @@ def to_result(m, sched_match, schedule=()):
         f["streak_type"] = t
         r["form"][side] = f
     return r
+
+
+# Fallback venue names for the schedule's venue slugs, used only when the match page gives none.
+VENUES = {
+    "fengshan": "鳳山體育館", "hsinchu-stadium": "新竹市立體育館", "ntu-sports-center": "臺大綜合體育館",
+    "ntus": "臺體大體育館", "chungyuan": "中原大學體育館", "ncku-chungcheng": "成大中正堂",
+}
+IN_PROGRESS = dt.timedelta(hours=3)   # a match this fresh may not be final yet
+
+
+def preview_items(schedule, now, days=2, venue_name=None):
+    """Upcoming TPVL matches within `days`, in the same shape as tpbl_scraper.preview_items (for the
+    stories): both teams' record, streak, last-5 form and this season's earlier meetings.
+    game_id is "tpvl-<slug>", the same key the schedule cache and published_stories use.
+    venue_name: optional slug -> name lookup (the match page), called only within 24 h of the start;
+    VENUES is the fallback."""
+    start = lambda m: dt.datetime.fromisoformat(m["start_time"])  # noqa: E731
+    final = [m for m in schedule if m["status"] == "final" and start(m) + IN_PROGRESS <= now]
+    final_slugs = {m["slug"] for m in final}
+    end = now.date() + dt.timedelta(days=days)
+    out = []
+    for m in schedule:
+        if m["slug"] in final_slugs or m.get("postponed") or not m.get("home") or not m.get("away"):
+            continue
+        s = start(m)
+        if not (now.date() - dt.timedelta(days=1) <= s.date() <= end):
+            continue
+        venue = ""
+        if venue_name and now >= s - dt.timedelta(hours=24):   # look up only matches whose story is near
+            try:
+                venue = venue_name(m["slug"]) or ""
+            except Exception:  # noqa: BLE001
+                venue = ""
+        venue = venue or VENUES.get(m.get("venue") or "", "")
+        item = {"game_id": f"tpvl-{m['slug']}", "league": "tpvl", "date": s.date().isoformat(),
+                "time": s.strftime("%H:%M"), "weekday": f"({WEEKDAY[s.weekday()]})", "venue": venue,
+                "home": _team(m["home"], None), "away": _team(m["away"], None), "form": {}, "h2h": []}
+        for side in ("home", "away"):
+            slug = m[side]
+            f = form(final, slug, "9999-12-31")
+            seq = []
+            for x in final:
+                if slug in (x["home"], x["away"]):
+                    me = "home" if x["home"] == slug else "away"
+                    op = "away" if me == "home" else "home"
+                    seq.append("W" if (x[f"{me}_sets"] or 0) > (x[f"{op}_sets"] or 0) else "L")
+            f["last5"] = "".join(seq[-5:])
+            item["form"][side] = f
+        for x in final:
+            if {x["home"], x["away"]} == {m["home"], m["away"]}:
+                ws, ls = ("home", "away") if (x["home_sets"] or 0) > (x["away_sets"] or 0) else ("away", "home")
+                item["h2h"].append({"date": x["start_time"][:10], "winner": _team(x[ws], None)["key"],
+                                    "winner_pts": x[f"{ws}_sets"], "loser": _team(x[ls], None)["key"],
+                                    "loser_pts": x[f"{ls}_sets"]})
+        out.append(item)
+    return out
