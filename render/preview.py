@@ -160,7 +160,7 @@ def story_html(g, schedule=(), post=None, asof=None):
 
     def side_block(st, f, role, pal, key):
         return f"""<div style="flex:1;background:rgba(10,10,13,.62);border-radius:28px;padding:30px 30px 34px">
- <div style="font-size:30px;color:rgba(255,255,255,.75);margin-bottom:10px">{monogram(key, st[0], st[1], 64)}{role}</div>
+ <div style="font-size:30px;color:rgba(255,255,255,.75);margin-bottom:6px">{role}</div>
  <div style="font-size:{fit(st[0], 140, 360)}px;font-weight:900;line-height:1.05;white-space:nowrap;text-shadow:0 4px 18px rgba(0,0,0,.45)">{st[0]}</div>
  <div style="margin:22px 0;line-height:0"><span style="display:inline-block;border:3px solid rgba(255,255,255,.55);line-height:0">{stripe(pal)}</span></div>
  <div style="font-size:40px;font-weight:700">{f['wins']}勝{f['losses']}敗<span style="font-size:24px;font-weight:400;color:rgba(255,255,255,.6)">{asof_txt}</span></div>

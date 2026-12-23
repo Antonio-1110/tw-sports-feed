@@ -89,6 +89,16 @@ def team_pattern(key):
     return f"background-image:{img};background-size:{size};"
 
 
+def team_badge(key, name, field, size=None):
+    """The team name styled as the team's mark: field colour, a rim in its second palette colour and its
+    texture inside, readable text on top. Used wherever a team name sits as a label (no extra icon)."""
+    pal = TEAM_PALETTE.get(key, [])
+    rim = next((c for c in pal[1:] if not _close(c, field, 40)), None) or ("#ffffff" if _lum(field) < .35 else "#141414")
+    fs = f"font-size:{size}px;" if size else ""
+    return (f'<span data-badge="{key}" style="display:inline-block;background:{field};{team_pattern(key)}color:{_ink(field)};'
+            f'box-shadow:inset 0 0 0 4px {rim};padding:4px 18px;border-radius:10px;font-weight:900;vertical-align:middle;{fs}">{name}</span>')
+
+
 def monogram(key, name, field, size=56):
     """A team's monogram: the first character of its name on its field colour, rimmed with its
     second palette colour (or a lighter/darker field when it has none)."""
@@ -641,10 +651,8 @@ def _slide(bg, tag, inner, top=140):
 
 
 def team_chip(t):
-    """Team name on its own colour, led by its monogram (short_dark tuple: name, colour, colour, key, field)."""
-    mono = monogram(t[3], t[0], t[4], 60) if len(t) > 4 else ""
-    return (f'<span style="white-space:nowrap">{mono}<span style="display:inline-block;background:{t[1]};color:{_ink(t[1])};padding:2px 14px;'
-            f'border-radius:8px;vertical-align:middle">{t[0]}</span></span>')
+    """Team name as its badge (short_dark tuple: name, colour, colour, key, field)."""
+    return team_badge(t[3], t[0], t[4]) if len(t) > 4 else team_badge(None, t[0], t[1])
 
 
 def _title(text, A, H):

@@ -93,14 +93,8 @@ def _win_cell(t):
 
 
 def chip(t, size=None):
-    """A team marker on a dark page: the team's field colour (or its ink when the field is too dark
-    to see), with readable text on top. Team colour goes on the surface, not into small text."""
-    bg = t["main"] if R.contrast(t["main"]) >= 1.6 else t["acc"]
-    fs = f"font-size:{size}px;" if size else ""
-    return (R.monogram(t.get("key"), t["short"], t["main"], 50) +
-            f'<span style="display:inline-block;background:{bg};color:{R._ink(bg)};padding:2px 14px;'
-            f'border-radius:8px;font-weight:900;{fs}">{t["short"]}</span>')
-
+    """A team label on a cover: the team name styled as its badge (render.team_badge)."""
+    return R.team_badge(t.get("key"), t["short"], t["main"], size)
 
 def _close(a, b):
     """Two field colours a viewer would not tell apart at a glance."""

@@ -171,6 +171,7 @@ def test_team_blocks_carry_their_own_pattern():
         assert any(want in (el.get("style") or "") for el in soup.select(f'[data-team="{s}"]')), s
 
 
-def test_monogram_is_first_character_and_readable():
-    html = R.monogram("aquas", "海神", "#0b65cd", 60)
-    assert ">海<" in html and "font-size:37px" in html
+def test_team_badge_styles_the_name_itself():
+    html = R.team_badge("aquas", "海神", "#0b65cd")
+    assert html.count("海神") == 1 and ">海<" not in html            # the name once, no extra monogram
+    assert "#0b65cd" in html and R.team_pattern("aquas").split(";")[0] in html
