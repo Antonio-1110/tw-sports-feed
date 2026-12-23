@@ -207,30 +207,52 @@ def hue(main, ink):
 
 
 def _close(a, b, limit=90):
-    """Two colours a viewer would not tell apart at a glance (RGB distance)."""
+    """Two colours a viewer would not tell apart at a glance (RGB distance). Two real colours whose hues
+    are 35 degrees or more apart (雲豹 pink vs 工程師 purple) are told apart even when the distance is small."""
+    import colorsys
     ha, hb = a.lstrip("#"), b.lstrip("#")
-    return sum((int(ha[i:i + 2], 16) - int(hb[i:i + 2], 16)) ** 2 for i in (0, 2, 4)) ** .5 < limit
+    ra, rb = [[int(h[i:i + 2], 16) / 255 for i in (0, 2, 4)] for h in (ha, hb)]
+    (h1, s1, v1), (h2, s2, v2) = colorsys.rgb_to_hsv(*ra), colorsys.rgb_to_hsv(*rb)
+    if min(s1, s2) >= .25 and min(v1, v2) >= .2 and min(abs(h1 - h2), 1 - abs(h1 - h2)) * 360 >= 35:
+        return False
+    return sum((x - y) ** 2 for x, y in zip(ra, rb)) ** .5 * 255 < limit
+
+
+def _neutral(c):
+    """Black, white or grey: carries no team identity on its own."""
+    import colorsys
+    c = c.lstrip("#")
+    h, sat, v = colorsys.rgb_to_hsv(*[int(c[i:i + 2], 16) / 255 for i in (0, 2, 4)])
+    return sat < .25 or v < .2
 
 
 def team_colours(r):
     """{side: (name, field, hue)} for both teams of a game. hue is the one colour a team shows on dark
     pages (render.hue). When the two teams would look alike (戰神 vs 獵鷹 reds, 國王 vs 特攻 golds,
     two blacks), the away team switches to another colour of its own palette, like an away kit:
-    first for its field, then for its hue (white is allowed there)."""
+    first for its field, then for its hue (white is allowed there).
+    A team whose main colour is black/white/grey (方舟's black) shows its first real palette colour instead,
+    and a switched away kit prefers a real colour too, so every team is recognisable by colour."""
     out = {}
     for side in ("away", "home"):
         name, main, acc = short(r, side)
+        if _neutral(main):
+            main = next((c for c in TEAM_PALETTE.get(r[side].get("key"), []) + [acc] if not _neutral(c)), main)
         curated = r[side].get("key") in TEAM_STYLE
         ink = acc if curated and contrast(acc) >= 4.5 else visible(acc, 4.5)
+        if _neutral(ink) and not _neutral(main):
+            ink = visible(main, 4.5)          # 台電's grey ink: show its navy, lifted, instead
         out[side] = [name, main, hue(main, ink)]
     pal = TEAM_PALETTE.get(r["away"].get("key"), [])
     home = out["home"]
     if _close(out["away"][1], home[1]):
-        alt = next((c for c in pal if not _close(c, home[1]) and not _close(c, "#ffffff")), None)
+        free = [c for c in pal if not _close(c, home[1]) and not _close(c, "#ffffff")]
+        alt = next((c for c in free if not _neutral(c)), None) or next(iter(free), None)
         if alt:
             out["away"][1] = alt
     if _close(out["away"][2], home[2]):
-        alt = next((c for c in pal + ["#ffffff"] if contrast(c) >= 3 and not _close(c, home[2])), "#ffffff")
+        ok = [c for c in pal + [_lighten(c, .4) for c in pal] if contrast(c) >= 3 and not _close(c, home[2])]
+        alt = next((c for c in ok if not _neutral(c)), None) or next(iter(ok), "#ffffff")   # a real colour before white
         out["away"][2] = alt
     return {k: tuple(v) for k, v in out.items()}
 
@@ -998,13 +1020,36 @@ def render(result_path, out_dir, art=None, layout="auto"):
     (pathlib.Path(out_dir) / "plan.json").write_text(json.dumps(
         {"cover": list(plan["cover"]), "periods": [list(x[:2]) for x in plan["periods"]]}, ensure_ascii=False, indent=1), encoding="utf-8")
     hist_path.write_text(json.dumps(hist[-50:], ensure_ascii=False, indent=1), encoding="utf-8")
-    slides = build_slides(r, g, style, art)
     os.makedirs(out_dir, exist_ok=True)
+    # Pre-publish gate: every slide goes through tools/check_visuals (info, size, position, team colour)
+    # as it is drawn. A cover that fails is swapped for the next style that passes; anything else that
+    # fails writes CHECK_FAILED.txt, and publish.py holds the post.
+    import sys as _sys
+    _sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "tools"))
+    import check_visuals
+    failed = pathlib.Path(out_dir) / "CHECK_FAILED.txt"
+    failed.unlink(missing_ok=True)
+    problems = [f"data: {p}" for p in check_visuals.data_problems(r) if "warning" not in p]
     paths = []
     with sync_playwright() as pw:
         b = pw.chromium.launch(executable_path=os.environ.get("CHROME_PATH", "/usr/bin/google-chrome"), args=["--no-sandbox"])
         pg = b.new_page(viewport={"width": 1080, "height": 1350})
+        order = [style] + [k for k, _ in designs.STYLES if k != style and not (k in designs.NEEDS_STAR and not g["star"])]
+        for cand in order:                                # cover: first style in rotation order that passes
+            slides = build_slides(r, g, cand, art)
+            cover_probs = check_visuals.check_page(pg, slides[0], 1, r, g, cand)[1]
+            if not cover_probs:
+                break
+            print(f"cover style {cand} failed the check, trying the next: {cover_probs[:2]}")
+        else:
+            problems += [f"cover: {p}" for p in cover_probs]
+        if cand != style:
+            style = cand
+            hist[-1]["style"] = style
+            hist_path.write_text(json.dumps(hist[-50:], ensure_ascii=False, indent=1), encoding="utf-8")
         for n, body in enumerate(slides, 1):
+            if n > 1:
+                problems += [f"slide {n}: {p}" for p in check_visuals.check_page(pg, body, n, r, g, style)[1]]
             doctype = "<!DOCTYPE html>" if n == 1 else ""          # cover styles are written for standards mode
             pg.set_content(f"{doctype}<html><head><meta charset=utf-8><style>{designs.CSS}</style></head><body>{body}</body></html>")
             pg.wait_for_timeout(150)
@@ -1012,6 +1057,9 @@ def render(result_path, out_dir, art=None, layout="auto"):
             pg.screenshot(path=path)
             paths.append(path)
         b.close()
+    if problems:
+        failed.write_text("\n".join(problems) + "\n", encoding="utf-8")
+        print("CHECK FAILED — this post will be held:\n  " + "\n  ".join(problems))
     return paths
 
 

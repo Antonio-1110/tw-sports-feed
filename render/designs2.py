@@ -51,7 +51,7 @@ def split(g):
 {half(a, "0 0,100% 0,100% 12%,0 72%", "left:64px", "left")}
 {half(h, "0 72%,100% 12%,100% 82%,0 82%", "right:64px", "right")}
 <div style="position:absolute;left:0;right:0;top:82%;bottom:0;background:#0d0d10"></div>
-<div style="position:absolute;left:56px;right:56px;top:1130px">{_head(g, size=72)}</div>
+<div style="position:absolute;left:56px;right:56px;top:1116px">{_head(g, size=72, width=690)}</div>
 {D.league_bar(g)}</div>"""
 
 
@@ -317,8 +317,8 @@ def fighter(g):
         mine = [(p[1] > p[2]) if t["side"] == "away" else (p[2] > p[1]) for p in g["periods"]]
         segs = "".join(f'<div style="flex:1;background:{_surface(t) if w else "#2a2030"}"></div>' for w in (mine[::-1] if align == "right" else mine))
         return f"""<div data-team="{t['side']}" style="flex:1;text-align:{align}">
- <div class="sans nw" style="font-size:{_fit(t['short'], 70, 420)}px;font-weight:900;color:#fff">{t['short']}</div>
- <div style="height:44px;border:4px solid #fff;margin-top:10px;display:flex;gap:4px;background:#fff">{segs}</div>
+ <div class="sans nw" style="font-size:{_fit(t['short'], 70, 420)}px;font-weight:900;color:{t['acc']}">{t['short']}</div>
+ <div style="height:44px;border:4px solid {t['acc']};margin-top:10px;display:flex;gap:4px;background:{t['acc']}">{segs}</div>
  <div style="font-family:Chakra;font-size:30px;color:#bbb;margin-top:8px">贏 {sum(mine)} {g['unit']}</div>
  <div style="font-family:Anton;font-size:{220 if len(str(t['score'])) < 3 else 180}px;line-height:1;margin-top:10px;color:{t['acc'] if t['side'] == g['win'] else '#888'}">{t['score']}</div></div>"""
     W = g["W"]
@@ -345,8 +345,8 @@ def typo(g):
  <div data-team="{W['side']}"><div class="sans nw" style="font-size:{_fit(W['short'], 64, 400)}px;font-weight:900;color:{D.on_light(W['main'])}">{W['short']}</div>
   <div style="font-family:Anton;font-size:{200 if len(str(W['score'])) < 3 else 170}px;line-height:1">{W['score']}</div></div>
  <div style="font-family:Anton;font-size:100px;color:#999;padding-bottom:30px">—</div>
- <div data-team="{L['side']}" style="text-align:right"><div class="sans nw" style="font-size:{_fit(L['short'], 64, 400)}px;font-weight:900;color:#666">{L['short']}</div>
-  <div style="font-family:Anton;font-size:{200 if len(str(L['score'])) < 3 else 170}px;line-height:1;color:#666">{L['score']}</div></div></div>
+ <div data-team="{L['side']}" style="text-align:right"><div class="sans nw" style="font-size:{_fit(L['short'], 64, 400)}px;font-weight:900;color:{D.on_light(L['main'])};opacity:.75">{L['short']}</div>
+  <div style="font-family:Anton;font-size:{200 if len(str(L['score'])) < 3 else 170}px;line-height:1;color:{D.on_light(L['main'])};opacity:.6">{L['score']}</div></div></div>
 {D.league_bar(g)}</div>"""
 
 

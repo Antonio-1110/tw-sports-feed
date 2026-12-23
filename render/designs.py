@@ -444,6 +444,7 @@ def minimal(g):
     W, L = g["W"], g["L"]
     big = int(min(500, 930 / ((len(str(W["score"])) + len(str(L["score"])) + 0.6) * 0.46)))
     return f"""<div class="slide" style="background:{W['main']};color:{W['ink']}">
+<div data-team="{W['side']}" style="position:absolute;inset:0;background-color:{W['main']}"></div>
 <div data-team="{L['side']}" style="position:absolute;right:0;top:22px;width:300px;bottom:{BAR}px;background:{L['main']}"></div>
 <div style="position:absolute;left:60px;right:60px;top:130px;font-family:Anton;font-size:{big}px;line-height:.9;letter-spacing:-6px;height:560px;display:flex;align-items:center;justify-content:center;
  text-shadow:0 10px 40px rgba(0,0,0,.25)">{W['score']}<span style="opacity:.4">:</span>{L['score']}</div>
@@ -466,7 +467,8 @@ def card(g):
 <div class="bg" style="background:radial-gradient(circle at 30% 30%,{W['main']}aa,transparent 55%),radial-gradient(circle at 80% 80%,{L['main']}88,transparent 55%)"></div>
 <div style="position:absolute;left:70px;right:70px;top:50px;bottom:{BAR + 40}px;border-radius:30px;padding:16px;background:{foil};box-shadow:0 40px 90px rgba(0,0,0,.6)">
  <div style="position:relative;height:100%;border-radius:18px;background:#fbfaf6;overflow:hidden">
-  <div style="height:560px;background:linear-gradient(160deg,{W['main']} 0 58%,{L['main']} 58.3%);position:relative;color:{W['ink']}">
+  <div data-team="{W['side']}" style="height:560px;background:{W['main']};position:relative;color:{W['ink']}">
+   <div data-team="{L['side']}" style="position:absolute;inset:0;background:{L['main']};clip-path:polygon(0 92.2%,100% 33.2%,100% 100%,0 100%)"></div>
    <div style="position:absolute;left:30px;top:24px;font-family:Oswald;font-size:40px;color:#fff;letter-spacing:4px;background:rgba(0,0,0,.4);padding:4px 16px">GAME CARD · 終場</div>
    <div class="sans nw" style="position:absolute;left:30px;top:120px;font-size:120px;font-weight:900">{W['short']}</div>
    <div class="sans nw" style="position:absolute;left:30px;top:270px;font-size:60px;font-weight:900;opacity:.9">勝 {L['short']}</div>

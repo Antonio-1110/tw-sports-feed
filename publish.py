@@ -232,6 +232,9 @@ def results():
             print("too old, skipping", f.name)
             done.append(f.name)
             continue
+        if (f / "CHECK_FAILED.txt").exists():           # failed the pre-publish visual check: never post it
+            print("HELD (failed visual check)", f.name, "\n  " + (f / "CHECK_FAILED.txt").read_text(encoding="utf-8").strip().replace("\n", "\n  "))
+            continue
         plan = json.loads((f / "plan.json").read_text(encoding="utf-8")) if (f / "plan.json").exists() else {}
         imgs = sorted(f.glob("*.jpg"))
         if not imgs:

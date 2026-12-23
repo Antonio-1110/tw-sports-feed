@@ -116,6 +116,59 @@ def expected(r, kind, g):
     return need
 
 
+COLOUR_JS = r"""() => {
+  // every colour a team visibly carries: text, fills, borders, glows, svg — scoped to that team's data-team elements
+  const out = {away: [], home: []};
+  const rgb = str => (str.match(/rgba?\([^)]*\)/g) || []).map(c => c.match(/[\d.]+/g).map(Number))
+                       .filter(v => v.length < 4 || v[3] > .3).map(v => v.slice(0, 3));
+  for (const el of document.querySelectorAll('body *')) {
+    const host = el.closest('[data-team]'); if (!host || el.closest('[data-league-tab]')) continue;
+    const side = host.dataset.team; if (!out[side]) continue;
+    const cs = getComputedStyle(el), r = el.getBoundingClientRect();
+    if (cs.display === 'none' || cs.visibility === 'hidden' || r.width * r.height < 40) continue;
+    const own = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+    if (own) out[side].push(...rgb(cs.color), ...rgb(cs.textShadow), ...rgb(cs.webkitTextStroke || ''), ...rgb(cs.webkitTextStrokeColor || ''));
+    if (r.width * r.height > 900) out[side].push(...rgb(cs.backgroundColor), ...rgb(cs.backgroundImage), ...rgb(cs.boxShadow));
+    if (parseFloat(cs.borderTopWidth) >= 3 || parseFloat(cs.borderLeftWidth) >= 3) out[side].push(...rgb(cs.borderTopColor), ...rgb(cs.borderLeftColor));
+    if (el instanceof SVGElement) out[side].push(...rgb(cs.fill), ...rgb(cs.stroke));
+  }
+  return out;
+}"""
+
+
+def _hsv(c):
+    import colorsys
+    return colorsys.rgb_to_hsv(*[x / 255 for x in c])
+
+
+def _chromatic(c, sat=.18):
+    h, s, v = _hsv(c)
+    return s >= sat and v >= .25
+
+
+def _hex(c):
+    c = c.lstrip("#")
+    return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def team_colour_problems(seen, g):
+    """Each team must visibly carry a real (not black/white/grey) colour from its own palette."""
+    import render as R
+    probs = []
+    for side in ("away", "home"):
+        t = g[side]
+        pal = [_hex(c) for c in R.TEAM_PALETTE.get(t.get("key"), []) + [t["main"], t["acc"]] if c and c.startswith("#")]
+        want = [c for c in pal if _chromatic(c, .25)]
+        if not want:
+            continue                                   # an all-neutral palette has nothing to show
+        hues = [_hsv(c)[0] for c in want]
+        got = [c for c in seen.get(side, []) if _chromatic(tuple(c))]
+        ok = any(min(abs(_hsv(c)[0] - h), 1 - abs(_hsv(c)[0] - h)) <= 20 / 360 for c in got for h in hues)
+        if not ok:
+            probs.append(f"colour: {t['short']} shows none of its team colours (only black/white/grey or other hues)")
+    return probs
+
+
 def page_kind(html_, n):
     if n == 1:
         return "cover"
@@ -143,6 +196,8 @@ def check_page(page, html_, n, r, g, style):
     small = sorted({(x["size"], x["t"][:16]) for x in runs if not x["exempt"] and x["size"] < floor - 0.5})
     for size, t in small[:6]:
         probs.append(f"size: '{t}' is {size:.0f}px (min {floor})")
+    if n == 1:
+        probs += team_colour_problems(page.evaluate(COLOUR_JS), g)
     for p in layout_audit.problems(page.evaluate(layout_audit.JS), 1080, 1350):
         if (name, p.split(":")[0]) not in INTENDED:
             probs.append(f"position: {p}")
