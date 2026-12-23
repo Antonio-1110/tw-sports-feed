@@ -97,7 +97,8 @@ def chip(t, size=None):
     to see), with readable text on top. Team colour goes on the surface, not into small text."""
     bg = t["main"] if R.contrast(t["main"]) >= 1.6 else t["acc"]
     fs = f"font-size:{size}px;" if size else ""
-    return (f'<span style="display:inline-block;background:{bg};color:{R._ink(bg)};padding:2px 14px;'
+    return (R.monogram(t.get("key"), t["short"], t["main"], 50) +
+            f'<span style="display:inline-block;background:{bg};color:{R._ink(bg)};padding:2px 14px;'
             f'border-radius:8px;font-weight:900;{fs}">{t["short"]}</span>')
 
 
@@ -115,7 +116,7 @@ def _teams(r, win, lose):
     def team(s):
         name, main, one = tc[s]
         return {"side": s, "short": name, "name": r[s]["name"], "main": main, "acc": one,
-                "score": r[s + "_score"], "ink": R._ink(main)}
+                "score": r[s + "_score"], "ink": R._ink(main), "key": r[s].get("key")}
     t = {"away": team("away"), "home": team("home")}
     return {"away": t["away"], "home": t["home"], "W": t[win], "L": t[lose], "win": win}
 
@@ -210,7 +211,7 @@ def led(g):
 <div style="position:absolute;left:48px;right:48px;top:870px">
  <div class="sans nw" style="font-size:{R.fit(g['head'], 88, 980)}px;font-weight:900">{g['head']}</div>
  <div class="sans nw" style="font-size:{max(38, R.fit(g['sub'], 42, 980))}px;color:#cfcfcf;margin-top:14px">{g['sub']}</div>
- {f"""<div data-team="{g['star']['side']}" class="sans nw" style="font-size:{max(32, R.fit(star_team(g)['short'] + g['star']['name'] + g['star']['line'] + '★　 ', 40, 900))}px;margin-top:26px;color:#fff">{chip(star_team(g))} ★ {g['star']['name']}　{g['star']['line']}</div>""" if g['star'] else ''}</div>
+ {f"""<div data-team="{g['star']['side']}" class="sans nw" style="font-size:{max(32, R.fit(star_team(g)['short'] + g['star']['name'] + g['star']['line'] + '★　 ', 40, 760))}px;margin-top:26px;color:#fff">{chip(star_team(g))} ★ {g['star']['name']}　{g['star']['line']}</div>""" if g['star'] else ''}</div>
 {league_bar(g)}</div>"""
 
 
@@ -346,7 +347,7 @@ def broadcast(g):
 <div class="sans" style="position:absolute;left:48px;right:48px;top:740px;font-size:44px;color:#fff">
  {line_table(g, cell="font-family:Oswald;font-size:50px;color:#8f9ab3;padding:12px 0;background:rgba(255,255,255,.06);border-bottom:3px solid #05070d;",
              head_style="font-family:Oswald;font-size:36px;color:#c9d3e6;padding-bottom:8px", hi=lambda s, w: _win_cell(g[s]) if w else "")}</div>
-{f"""<div data-team="{g['star']['side']}" class="sans nw" style="position:absolute;left:48px;right:48px;top:1080px;text-align:center;font-size:{max(32, R.fit(star_team(g)['short'] + g['star']['name'] + g['star']['line'] + '★　 ', 42, 980))}px;color:#fff">{chip(star_team(g))} ★ {g['star']['name']}　{g['star']['line']}</div>""" if g['star'] else ''}
+{f"""<div data-team="{g['star']['side']}" class="sans nw" style="position:absolute;left:48px;right:48px;top:1080px;text-align:center;font-size:{max(32, R.fit(star_team(g)['short'] + g['star']['name'] + g['star']['line'] + '★　 ', 42, 800))}px;color:#fff">{chip(star_team(g))} ★ {g['star']['name']}　{g['star']['line']}</div>""" if g['star'] else ''}
 {league_bar(g)}</div>"""
 
 
@@ -577,6 +578,27 @@ NO_SHIFT = {"swiss", "ticket"}   # their parts interlock; they keep their own pl
 STYLES = [(k, globals()[k] if k in NO_SHIFT else _shifted(globals()[k])) for k, _ in STYLES]
 import designs2  # noqa: E402  covers 15-30, laid out for the full canvas (no shift)
 STYLES += designs2.NEW_STYLES
+
+
+def _patterned(fn):
+    """Give every block filled with a team's colour that team's texture (render.TEAM_PATTERN), so teams
+    differ by more than colour. Only data-team elements whose own background is the team's field
+    colour are touched (not text, not gradients)."""
+    import functools
+
+    @functools.wraps(fn)
+    def wrap(g):
+        def add(m):
+            side, style = m.group(1), m.group(2)
+            main = g[side]["main"].lower()
+            if re.search(r"background:\s*" + re.escape(main) + r"\s*(;|$)", style.lower()) and "background-image" not in style:
+                style = style.rstrip(";") + ";" + R.team_pattern(g[side].get("key"))
+            return f'data-team="{side}" style="{style}"'
+        return re.sub(r'data-team="(away|home)" style="([^"]*)"', add, fn(g))
+    return wrap
+
+
+STYLES = [(k, _patterned(f)) for k, f in STYLES]
 DESIGNS = [("01 LED 計分板", led), ("02 瑞士國際主義", swiss), ("03 報紙頭版", newspaper), ("04 日式體育報", sportspaper),
            ("05 新野獸派", brutal), ("06 轉播比分條", broadcast), ("07 球票票根", ticket), ("08 孔版印刷 Riso", riso),
            ("09 圖表主角", chart), ("10 極簡大字", minimal), ("11 球員卡", card), ("12 構成主義", construct),

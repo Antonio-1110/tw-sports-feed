@@ -19,7 +19,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "tpbl"))
 import calendar_links as cal                     # noqa: E402
 from narrative import zh_num                     # noqa: E402
-from render import CSS, TEAM_STYLE, TEAM_PALETTE, fit, LEAGUE_THEME   # noqa: E402
+from render import CSS, TEAM_STYLE, TEAM_PALETTE, fit, LEAGUE_THEME, monogram   # noqa: E402
 
 sys.path.insert(0, str(HERE.parent))
 import story_timing                              # noqa: E402  stories go up 22 h before tip-off
@@ -158,9 +158,9 @@ def story_html(g, schedule=(), post=None, asof=None):
     lines = storylines(g, schedule, post)
     asof_txt = f"（截至 {asof.month}/{asof.day}）" if asof else ""
 
-    def side_block(st, f, role, pal):
+    def side_block(st, f, role, pal, key):
         return f"""<div style="flex:1;background:rgba(10,10,13,.62);border-radius:28px;padding:30px 30px 34px">
- <div style="font-size:30px;color:rgba(255,255,255,.75);margin-bottom:6px">{role}</div>
+ <div style="font-size:30px;color:rgba(255,255,255,.75);margin-bottom:10px">{monogram(key, st[0], st[1], 64)}{role}</div>
  <div style="font-size:{fit(st[0], 140, 360)}px;font-weight:900;line-height:1.05;white-space:nowrap;text-shadow:0 4px 18px rgba(0,0,0,.45)">{st[0]}</div>
  <div style="margin:22px 0;line-height:0"><span style="display:inline-block;border:3px solid rgba(255,255,255,.55);line-height:0">{stripe(pal)}</span></div>
  <div style="font-size:40px;font-weight:700">{f['wins']}勝{f['losses']}敗<span style="font-size:24px;font-weight:400;color:rgba(255,255,255,.6)">{asof_txt}</span></div>
@@ -179,10 +179,10 @@ def story_html(g, schedule=(), post=None, asof=None):
  <div style="font-size:36px;margin-top:18px;color:rgba(255,255,255,.85)">{g['venue']}</div>
 </div>
 <div style="position:absolute;left:56px;right:56px;top:690px;display:flex;gap:18px;align-items:stretch">
- {side_block(a, fa, '客隊', palette(g, 'away'))}
+ {side_block(a, fa, '客隊', palette(g, 'away'), g['away']['key'])}
  <div class="anton" style="font-size:64px;align-self:center;width:120px;height:120px;border-radius:60px;background:#0a0a0d;
   display:flex;align-items:center;justify-content:center;flex:0 0 120px">VS</div>
- {side_block(h, fh, '主隊', palette(g, 'home'))}
+ {side_block(h, fh, '主隊', palette(g, 'home'), g['home']['key'])}
 </div>
 <div style="position:absolute;left:72px;right:72px;top:1280px;border-top:3px solid rgba(255,255,255,.35);padding-top:28px">
  <div style="font-size:30px;font-weight:700;color:rgba(255,255,255,.6);margin-bottom:12px">看點</div>

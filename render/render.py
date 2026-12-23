@@ -63,6 +63,42 @@ TEAM_PALETTE = {
 }
 
 
+# Second way to tell teams apart besides colour: each team's texture inside its colour areas.
+PATTERNS = {   # name: (background-image, background-size); subtle overlays so text on top stays readable
+    "spots":   ("radial-gradient(ellipse 14px 10px at 30% 30%,rgba(0,0,0,.26) 60%,transparent 62%),"
+                "radial-gradient(ellipse 10px 8px at 75% 70%,rgba(0,0,0,.26) 60%,transparent 62%)", "64px 52px"),
+    "waves":   ("repeating-radial-gradient(circle at 50% 120%,transparent 0 14px,rgba(255,255,255,.16) 14px 18px)", "80px 40px"),
+    "chevron": ("repeating-linear-gradient(45deg,rgba(0,0,0,.16) 0 12px,transparent 12px 24px),"
+                "repeating-linear-gradient(-45deg,rgba(0,0,0,.16) 0 12px,transparent 12px 24px)", "34px 34px"),
+    "stripes": ("repeating-linear-gradient(-30deg,rgba(255,255,255,.14) 0 10px,transparent 10px 30px)", "auto"),
+    "dots":    ("radial-gradient(rgba(255,255,255,.22) 3px,transparent 4px)", "24px 24px"),
+    "grid":    ("linear-gradient(rgba(0,0,0,.18) 2px,transparent 2px),linear-gradient(90deg,rgba(0,0,0,.18) 2px,transparent 2px)", "30px 30px"),
+    "stars":   ("radial-gradient(rgba(255,255,255,.45) 2px,transparent 3px),radial-gradient(rgba(255,255,255,.28) 1.5px,transparent 2.5px)", "50px 50px,31px 31px"),
+}
+TEAM_PATTERN = {
+    "mars": "stripes", "dea": "chevron", "kings": "grid", "leopards": "spots", "lioneers": "grid", "dreamers": "stars",
+    "aquas": "waves", "braves": "chevron", "pilots": "dots", "ghosthawks": "stripes", "ark": "waves",
+    "eastpower": "stripes", "tyleopards": "spots", "engineers": "grid", "winstreak": "dots", "skyhawks": "chevron",
+}
+
+
+def team_pattern(key):
+    """CSS (background-image + size) of a team's texture; teams without one get a stable pick."""
+    name = TEAM_PATTERN.get(key) or sorted(PATTERNS)[sum(map(ord, str(key))) % len(PATTERNS)]
+    img, size = PATTERNS[name]
+    return f"background-image:{img};background-size:{size};"
+
+
+def monogram(key, name, field, size=56):
+    """A team's monogram: the first character of its name on its field colour, rimmed with its
+    second palette colour (or a lighter/darker field when it has none)."""
+    pal = TEAM_PALETTE.get(key, [])
+    rim = next((c for c in pal[1:] if not _close(c, field, 40)), None) or ("#ffffff" if _lum(field) < .35 else "#141414")
+    return (f'<span data-mono="{key}" style="display:inline-flex;align-items:center;justify-content:center;width:{size}px;height:{size}px;'
+            f'border-radius:{size // 5}px;background:{field};color:{_ink(field)};box-shadow:inset 0 0 0 {max(3, size // 14)}px {rim};'
+            f'font-size:{int(size * .62)}px;font-weight:900;line-height:1;vertical-align:middle;margin-right:10px">{name[0]}</span>')
+
+
 def font_face(name, path, weight):
     data = base64.b64encode(path.read_bytes()).decode()
     return f"@font-face{{font-family:'{name}';src:url(data:font/woff2;base64,{data}) format('woff2');font-weight:{weight}}}"
@@ -192,8 +228,8 @@ def team_colours(r):
 def short_dark(r, side):
     """short() for the dark inner pages: (name, colour, colour), the team's one colour on #0a0a0d,
     after the away-kit rule (team_colours)."""
-    name, _, one = team_colours(r)[side]
-    return name, one, one
+    name, field, one = team_colours(r)[side]
+    return name, one, one, r[side].get("key"), field
 
 
 # league colours for the standings slide (base, accent), sampled from each league's own site/artwork
@@ -605,9 +641,10 @@ def _slide(bg, tag, inner, top=140):
 
 
 def team_chip(t):
-    """Team name on its own colour (name, colour, ...): the colour is the surface, the text stays readable."""
-    return (f'<span style="display:inline-block;background:{t[1]};color:{_ink(t[1])};padding:2px 14px;'
-            f'border-radius:8px">{t[0]}</span>')
+    """Team name on its own colour, led by its monogram (short_dark tuple: name, colour, colour, key, field)."""
+    mono = monogram(t[3], t[0], t[4], 60) if len(t) > 4 else ""
+    return (f'<span style="white-space:nowrap">{mono}<span style="display:inline-block;background:{t[1]};color:{_ink(t[1])};padding:2px 14px;'
+            f'border-radius:8px;vertical-align:middle">{t[0]}</span></span>')
 
 
 def _title(text, A, H):

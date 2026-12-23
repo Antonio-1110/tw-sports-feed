@@ -159,3 +159,18 @@ def test_rotation_avoids_repeats():
 def test_rotation_skips_star_styles_without_box_score():
     for i in range(20):
         assert R.pick_style({"game_id": i}, [], has_star=False) not in designs.NEEDS_STAR
+
+
+def test_team_blocks_carry_their_own_pattern():
+    """Besides colour, each team's colour blocks carry its texture (render.TEAM_PATTERN)."""
+    g = designs.game_from(basketball(), COVER)
+    html = dict(designs.STYLES)["stack"](g)
+    soup = BeautifulSoup(html, "html.parser")
+    for s in ("away", "home"):
+        want = R.team_pattern(g[s]["key"]).split(";")[0]
+        assert any(want in (el.get("style") or "") for el in soup.select(f'[data-team="{s}"]')), s
+
+
+def test_monogram_is_first_character_and_readable():
+    html = R.monogram("aquas", "海神", "#0b65cd", 60)
+    assert ">海<" in html and "font-size:37px" in html
