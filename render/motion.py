@@ -1,0 +1,66 @@
+"""Animated covers: the still cover HTML plus `data-a` motion hints, filmed frame by frame.
+
+An element opts in with  data-a="kind:delay:duration"  (several joined with "|").
+Kinds: slideL slideR fadeUp slam pop wipe drop count flicker.
+Without the animator the attributes do nothing, so stills are unchanged. Every animation
+ends at the element's still state, and the clip holds the finished cover to the end, so the
+last frame is exactly the still cover.
+"""
+import pathlib
+import shutil
+import subprocess
+import tempfile
+
+ANIM_JS = r"""
+(() => {
+  const els = [...document.querySelectorAll('[data-a]')];
+  els.forEach(el => { el.dataset.o = getComputedStyle(el).opacity; el.dataset.to = el.textContent.trim(); });
+  const clamp = x => Math.max(0, Math.min(1, x));
+  const out3 = p => 1 - Math.pow(1 - p, 3);
+  const back = p => { const c = 1.9; return 1 + (c + 1) * Math.pow(p - 1, 3) + c * Math.pow(p - 1, 2); };
+  const bounce = p => { const n = 7.5625, d = 2.75;
+    if (p < 1 / d) return n * p * p; if (p < 2 / d) return n * (p -= 1.5 / d) * p + .75;
+    if (p < 2.5 / d) return n * (p -= 2.25 / d) * p + .9375; return n * (p -= 2.625 / d) * p + .984375; };
+  window.__seek = t => {
+    for (const el of els) {
+      let tx = 0, ty = 0, sc = 1, op = 1, clip = null;
+      for (const spec of el.dataset.a.split('|')) {
+        const [k, d, u] = spec.split(':'); const p = clamp((t - +d) / +u), e = out3(p);
+        if (k === 'slideL') { tx -= (1 - e) * 1200; op *= clamp(p * 3); }
+        else if (k === 'slideR') { tx += (1 - e) * 1200; op *= clamp(p * 3); }
+        else if (k === 'fadeUp') { ty += (1 - e) * 70; op *= e; }
+        else if (k === 'slam') { sc *= 1 + (1 - e) * 1.6; op *= clamp(p * 4); }
+        else if (k === 'pop') { sc *= p <= 0 ? 0 : back(p); op *= p > 0 ? 1 : 0; }
+        else if (k === 'wipe') { clip = `inset(0 ${(1 - e) * 100}% 0 0)`; }
+        else if (k === 'drop') { ty -= (1 - bounce(p)) * 1500; }
+        else if (k === 'count') { const to = +el.dataset.to;
+          if (!isNaN(to)) el.textContent = String(Math.round(to * e)); }
+        else if (k === 'flicker') {               // a neon tube catching: deterministic stutter, then on
+          const f = Math.floor(p * 14);
+          op *= p >= 1 ? 1 : p <= 0 ? 0 : ([0,1,0,0,1,1,0,1,1,1,0,1,1,1][f] ? 1 : .12); }
+      }
+      el.style.translate = `${tx}px ${ty}px`; el.style.scale = String(sc);
+      el.style.opacity = String(op * +el.dataset.o); el.style.clipPath = clip || '';
+    }
+  };
+})();
+"""
+
+
+def film(page, html, out, seconds=6.0, fps=30, size=(1080, 1350)):
+    """Render `html` (a full document) to an H.264 MP4 at `out`. Returns the path."""
+    page.set_viewport_size({"width": size[0], "height": size[1]})
+    page.set_content(html)
+    page.wait_for_timeout(300)                     # fonts
+    page.evaluate(ANIM_JS)
+    tmp = pathlib.Path(tempfile.mkdtemp())
+    try:
+        for i in range(round(seconds * fps)):
+            page.evaluate(f"__seek({i / fps})")
+            page.screenshot(path=str(tmp / f"f{i:04d}.jpg"), type="jpeg", quality=92)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps), "-i", str(tmp / "f%04d.jpg"),
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
+                        "-movflags", "+faststart", str(out)], check=True)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return out

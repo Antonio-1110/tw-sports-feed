@@ -185,12 +185,12 @@ def led(g):
 
     def digits(n, col, dim):
         return f"""<div style="position:relative;display:inline-block;font-family:VT323;font-size:220px;line-height:.78;color:{col};opacity:{.6 if dim else 1};
- text-shadow:0 0 18px {col}aa,0 0 44px {col}66">{n}<div style="position:absolute;inset:0;{dots}"></div></div>"""
+ text-shadow:0 0 18px {col}aa,0 0 44px {col}66"><span data-a="count:.7:1.3">{n}</span><div style="position:absolute;inset:0;{dots}"></div></div>"""
     rows = ""
     for s in ("away", "home"):
         t = g[s]
         won = s == g["win"]
-        rows += f"""<div data-team="{s}" style="display:flex;align-items:center;justify-content:space-between;padding:12px 36px;border-bottom:4px solid #222">
+        rows += f"""<div data-team="{s}" data-a="slideL:{.45 if s == 'away' else .6}:.55" style="display:flex;align-items:center;justify-content:space-between;padding:12px 36px;border-bottom:4px solid #222">
  <div style="display:flex;align-items:center;gap:24px"><div style="width:28px;height:120px;background:{t['main']};box-shadow:0 0 26px {t['main']}"></div>
   <div class="sans nw" style="font-size:112px;font-weight:900;color:{'#fff' if won else '#8a8a8a'}">{t['short']}</div></div>
  {digits(t['score'], glow(t['main']), not won)}</div>"""
@@ -199,10 +199,10 @@ def led(g):
                     hi=lambda s, w: f"color:{g[s]['acc']};" if w else "")
     return f"""<div class="slide" style="background:#0b0b0b">
 <div class="bg" style="background:radial-gradient(ellipse at 50% 0%,#2a2a2a,#0b0b0b 60%)"></div>
-<div style="position:absolute;left:48px;top:52px;font-family:VT323;font-size:60px;color:#ff3b2f;letter-spacing:6px;text-shadow:0 0 16px #ff3b2f">● FINAL</div>
-<div style="position:absolute;left:48px;right:48px;top:130px;background:#141414;border:6px solid #2b2b2b;border-radius:18px;box-shadow:inset 0 0 60px #000">
- {rows}<div class="sans" style="padding:14px 36px 20px;font-size:40px;color:#bbb">{ls}</div></div>
-<div style="position:absolute;left:48px;right:48px;top:870px">
+<div data-a="flicker:0:.8" style="position:absolute;left:48px;top:52px;font-family:VT323;font-size:60px;color:#ff3b2f;letter-spacing:6px;text-shadow:0 0 16px #ff3b2f">● FINAL</div>
+<div data-a="fadeUp:.15:.5" style="position:absolute;left:48px;right:48px;top:130px;background:#141414;border:6px solid #2b2b2b;border-radius:18px;box-shadow:inset 0 0 60px #000">
+ {rows}<div class="sans" data-a="fadeUp:1.4:.5" style="padding:14px 36px 20px;font-size:40px;color:#bbb">{ls}</div></div>
+<div data-a="fadeUp:1.8:.6" style="position:absolute;left:48px;right:48px;top:870px">
  <div class="sans nw" style="font-size:{R.fit(g['head'], 88, 980)}px;font-weight:900">{g['head']}</div>
  <div class="sans nw" style="font-size:{max(38, R.fit(g['sub'], 42, 980))}px;color:#cfcfcf;margin-top:14px">{g['sub']}</div>
  {f"""<div data-team="{g['star']['side']}" class="sans nw" style="font-size:{max(32, R.fit(star_team(g)['short'] + g['star']['name'] + g['star']['line'] + '★　 ', 40, 760))}px;margin-top:26px;color:#fff">{chip(star_team(g))} ★ {g['star']['name']}　{g['star']['line']}</div>""" if g['star'] else ''}</div>
@@ -351,19 +351,19 @@ def ticket(g):
     return f"""<div class="slide" style="background:{L['main']}">
 <div class="bg" style="background:linear-gradient(160deg,{W['main']} 0 45%,{L['main']} 45%)"></div>
 <div class="bg" style="background:repeating-linear-gradient(135deg,rgba(0,0,0,.08) 0 20px,transparent 20px 40px)"></div>
-<div style="position:absolute;left:56px;right:56px;top:80px;height:1060px;background:#f8f2e4;border-radius:26px;color:#1c1c22;overflow:hidden;transform:rotate(-1.5deg);box-shadow:0 40px 80px rgba(0,0,0,.45)">
+<div data-a="drop:0:1.1" style="position:absolute;left:56px;right:56px;top:80px;height:1060px;background:#f8f2e4;border-radius:26px;color:#1c1c22;overflow:hidden;transform:rotate(-1.5deg);box-shadow:0 40px 80px rgba(0,0,0,.45)">
  <div data-team="{W['side']}" style="height:130px;background:{W['main']};color:{W['ink']};display:flex;align-items:center;padding:0 46px">
   <span style="font-family:Plex;font-size:44px;letter-spacing:6px">ADMIT ONE · 終場</span></div>
  <div style="padding:34px 46px">
   <div class="sans nw" style="font-size:{R.fit(g['head'], 80, 870)}px;font-weight:900">{g['head']}</div>
   <div style="display:grid;grid-template-columns:1fr auto;margin-top:30px;align-items:center">
-   <span data-team="{W['side']}" class="sans nw" style="font-size:112px;font-weight:900;color:{on_light(W['main'])}">{W['short']}</span><span data-team="{W['side']}" style="font-family:Bebas;font-size:230px;line-height:.85;color:{on_light(W['main'])}">{W['score']}</span>
-   <span data-team="{L['side']}" class="sans nw" style="font-size:112px;font-weight:900;color:{on_light(L['main'])};opacity:.7">{L['short']}</span><span data-team="{L['side']}" style="font-family:Bebas;font-size:230px;line-height:.85;color:{on_light(L['main'])};opacity:.6">{L['score']}</span></div></div>
+   <span data-team="{W['side']}" class="sans nw" style="font-size:112px;font-weight:900;color:{on_light(W['main'])}">{W['short']}</span><span data-team="{W['side']}" style="font-family:Bebas;font-size:230px;line-height:.85;color:{on_light(W['main'])}" data-a="count:.9:1.1">{W['score']}</span>
+   <span data-team="{L['side']}" class="sans nw" style="font-size:112px;font-weight:900;color:{on_light(L['main'])};opacity:.7">{L['short']}</span><span data-team="{L['side']}" style="font-family:Bebas;font-size:230px;line-height:.85;color:{on_light(L['main'])};opacity:.6" data-a="count:.9:1.1">{L['score']}</span></div></div>
  <div style="position:absolute;left:0;right:0;top:770px;border-top:8px dashed #1c1c22;opacity:.5"></div>
  <div style="position:absolute;left:46px;right:46px;top:800px;display:grid;grid-template-columns:1fr 1.6fr;font-family:Plex;font-size:32px;color:#777;row-gap:2px">
   <span>DATE</span><span>{'MVP' if g['star'] else ''}</span>
   <span class="sans" style="font-size:50px;color:#1c1c22;font-weight:900">{g['md']}</span>
-  {f"""<span data-team="{g['star']['side']}" class="sans nw" style="font-size:50px;color:{on_light(star_team(g)['main'])};font-weight:900">{g['star']['name']} {g['star']['pts']}分</span>""" if g['star'] else '<span></span>'}</div>
+  {f"""<span data-team="{g['star']['side']}" data-a="pop:2.0:.45" class="sans nw" style="display:inline-block;transform-origin:left center;font-size:50px;color:{on_light(star_team(g)['main'])};font-weight:900">{g['star']['name']} {g['star']['pts']}分</span>""" if g['star'] else '<span></span>'}</div>
  <div style="position:absolute;left:46px;right:46px;bottom:36px;height:90px;background:repeating-linear-gradient(90deg,#1c1c22 0 5px,transparent 5px 9px,#1c1c22 9px 11px,transparent 11px 18px)"></div>
 </div>
 {league_bar(g)}</div>"""
@@ -535,15 +535,15 @@ def retro(g):
     W, L = g["W"], g["L"]
     stripes = f"background:linear-gradient(180deg,{W['acc']} 0 22%,{W['main']} 22% 50%,{L['acc']} 50% 72%,{L['main']} 72%)"
     return f"""<div class="slide" style="background:#111">
-<div style="position:absolute;left:-100px;right:-100px;top:650px;height:280px;{stripes};transform:skewY(-8deg)"></div>
+<div data-a="wipe:0:.7" style="position:absolute;left:-100px;right:-100px;top:650px;height:280px;{stripes};transform:skewY(-8deg)"></div>
 <div style="position:absolute;left:96px;right:96px;top:110px;display:flex;align-items:center;gap:110px">
- <div data-team="{W['side']}" style="flex:none;font-family:Anton;font-style:italic;font-size:{360 if len(str(W['score'])) < 3 else 280}px;line-height:.85;color:#fff;transform:skewX(-10deg);
- text-shadow:10px 10px 0 {W['main']},20px 20px 0 {W['acc']}">{W['score']}</div>
+ <div data-team="{W['side']}" data-a="slam:.45:.45" style="flex:none;font-family:Anton;font-style:italic;font-size:{360 if len(str(W['score'])) < 3 else 280}px;line-height:.85;color:#fff;transform:skewX(-10deg);
+ text-shadow:10px 10px 0 {W['main']},20px 20px 0 {W['acc']}"><span data-a="count:.45:.9">{W['score']}</span></div>
  <div style="min-width:0">
-  <div data-team="{W['side']}" class="sans nw" style="font-size:{R.fit(W['short'], 124, 520 if len(str(W['score'])) < 2 else 400 if len(str(W['score'])) < 3 else 300)}px;font-weight:900;color:#fff;transform:skewX(-10deg);text-shadow:6px 6px 0 {W['main']}">{W['short']}</div>
-  <div data-team="{L['side']}" class="sans nw" style="margin-top:18px;font-size:64px;font-weight:900;color:{L['acc']};transform:skewX(-10deg)">vs {L['short']} <span style="font-family:Anton;font-size:96px">{L['score']}</span></div>
+  <div data-team="{W['side']}" data-a="slideR:.85:.5" class="sans nw" style="font-size:{R.fit(W['short'], 124, 520 if len(str(W['score'])) < 2 else 400 if len(str(W['score'])) < 3 else 300)}px;font-weight:900;color:#fff;transform:skewX(-10deg);text-shadow:6px 6px 0 {W['main']}">{W['short']}</div>
+  <div data-team="{L['side']}" data-a="fadeUp:1.2:.5" class="sans nw" style="margin-top:18px;font-size:64px;font-weight:900;color:{L['acc']};transform:skewX(-10deg)">vs {L['short']} <span data-a="count:1.2:.8" style="font-family:Anton;font-size:96px">{L['score']}</span></div>
  </div></div>
-<div style="position:absolute;left:52px;right:52px;top:990px;transform:skewX(-6deg)">
+<div data-a="fadeUp:1.6:.6" style="position:absolute;left:52px;right:52px;top:990px;transform:skewX(-6deg)">
  <div class="sans nw" style="font-size:{R.fit(g['head'], 84, 960)}px;font-weight:900;color:#fff">{g['head']}</div>
  <div class="sans nw" style="font-size:{max(38, R.fit(g['sub'], 42, 960))}px;margin-top:10px;color:#ddd">{g['sub']}</div></div>
 {league_bar(g)}</div>"""
