@@ -1,7 +1,7 @@
 """Animated covers: the still cover HTML plus `data-a` motion hints, filmed frame by frame.
 
 An element opts in with  data-a="kind:delay:duration"  (several joined with "|").
-Kinds: slideL slideR fadeUp slam pop wipe drop count flicker, plus glow (the winner's pulse).
+Kinds: slideL slideR fadeUp slam pop wipe drop count flicker, plus glow (the winner's pulse) and dim (the loser, in step).
 Without the animator the attributes do nothing, so stills are unchanged.
 
 Timeline (one seamless loop, since Instagram always repeats videos):
@@ -33,8 +33,11 @@ ANIM_JS = r"""
       let tx = 0, ty = 0, sc = 1, op = 1, clip = null;
       for (const spec of el.dataset.a.split('|')) {
         const [k, d, u] = spec.split(':'); const p = clamp((te - +d) / +u), e = out3(p);
-        if (k === 'glow') { el.style.filter = s ? `brightness(${1 + .35 * s}) drop-shadow(0 0 ${22 * s}px currentColor)` : '';
-          sc *= 1 + .035 * s; continue; }
+        if (k === 'dim') { op *= 1 - .65 * s; continue; }   // the loser fades while the winner pulses
+        if (k === 'glow') { const c = el.dataset.gc || 'currentColor', g = s * +(el.dataset.gs || 1);  // team colour halo; gs = strength
+          const br = +(el.dataset.gb ?? .5);          // gb = brightness boost (0 for already-glowing text)
+          el.style.filter = g ? `brightness(${1 + br * g}) drop-shadow(0 0 ${28 * g}px ${c}) drop-shadow(0 0 ${70 * g}px ${c})` : '';
+          sc *= 1 + .09 * s; continue; }
         if (k === 'slideL') { tx -= (1 - e) * 1200; op *= clamp(p * 3); }
         else if (k === 'slideR') { tx += (1 - e) * 1200; op *= clamp(p * 3); }
         else if (k === 'fadeUp') { ty += (1 - e) * 70; op *= e; }
