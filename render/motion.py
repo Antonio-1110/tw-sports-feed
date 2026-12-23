@@ -1,12 +1,12 @@
 """Animated covers: the still cover HTML plus `data-a` motion hints, filmed frame by frame.
 
 An element opts in with  data-a="kind:delay:duration"  (several joined with "|").
-Kinds: slideL slideR fadeUp slam pop wipe drop count flicker, plus glow (the winner's pulse) and dim (the loser, in step).
+Kinds: slideL slideR fadeUp slam pop wipe drop count flicker (glow and dim are optional emphasis, unused for now).
 Without the animator the attributes do nothing, so stills are unchanged.
 
 Timeline (one seamless loop, since Instagram always repeats videos):
   0 – ENTER   entrance; every element ends at its still state
-  ENTER – HOLD  the finished cover, the winner pulsing (whole pulses, starting and ending at rest)
+  ENTER – HOLD  the finished cover, the whole slide gently breathing (whole pulses, rest to rest)
   HOLD – END  outro: the entrance played back fast in reverse, ending on the empty first frame
 """
 import pathlib
@@ -29,6 +29,11 @@ ANIM_JS = r"""
     let te = t, s = 0;
     if (t >= HOLD) { const q = clamp((t - HOLD) / OUT); te = ENTER * (1 - q * q * (3 - 2 * q)); }
     else if (t > ENTER) { s = .5 - .5 * Math.cos(2 * Math.PI * (t - ENTER) / PULSE); }
+    const slide = document.querySelector('.slide');   // the whole cover breathes, gently
+    if (slide) {                                    // slow zoom in/out with a slight drift; no colour change
+      const ph = 2 * Math.PI * Math.max(0, t - ENTER) / PULSE;
+      slide.style.scale = String(1 + .022 * s);
+      slide.style.translate = s ? `${4 * Math.sin(ph / 2) * s}px ${-6 * s}px` : ''; slide.style.filter = ''; }
     for (const el of els) {
       let tx = 0, ty = 0, sc = 1, op = 1, clip = null;
       for (const spec of el.dataset.a.split('|')) {
