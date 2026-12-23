@@ -42,7 +42,7 @@ ANIM_JS = r"""
         if (k === 'glow') { const c = el.dataset.gc || 'currentColor', g = s * +(el.dataset.gs || 1);  // team colour halo; gs = strength
           const br = +(el.dataset.gb ?? .5);          // gb = brightness boost (0 for already-glowing text)
           el.style.filter = g ? `brightness(${1 + br * g}) drop-shadow(0 0 ${28 * g}px ${c}) drop-shadow(0 0 ${70 * g}px ${c})` : '';
-          sc *= 1 + .09 * s; continue; }
+          sc *= 1 + .04 * s; continue; }
         if (k === 'slideL') { tx -= (1 - e) * 1200; op *= clamp(p * 3); }
         else if (k === 'slideR') { tx += (1 - e) * 1200; op *= clamp(p * 3); }
         else if (k === 'fadeUp') { ty += (1 - e) * 70; op *= e; }
