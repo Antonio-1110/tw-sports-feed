@@ -238,8 +238,8 @@ def neon(g):
         c = D.glow(_surface(t))
         win = t["side"] == g["win"]
         return f"""<div data-team="{t['side']}" style="position:absolute;left:64px;right:64px;top:{top}px;display:flex;align-items:center;justify-content:space-between">
- <span data-a="flicker:{.5 if t['side'] == 'away' else 1.0}:.8" class="sans nw" style="font-size:{_fit(t['short'], 140, 560)}px;font-weight:900;color:#fff;text-shadow:0 0 8px {c},0 0 24px {c},0 0 60px {c};opacity:{1 if win else .7}">{t['short']}</span>
- <span data-a="flicker:{.8 if t['side'] == 'away' else 1.3}:.8" style="font-family:Bebas;font-size:240px;line-height:1;color:#fff;text-shadow:0 0 10px {c},0 0 30px {c},0 0 70px {c};opacity:{1 if win else .7}">{t['score']}</span></div>"""
+ <span data-a="flicker:{.5 if t['side'] == 'away' else 1.0}:.8{'|glow:0:0' if win else '|dim:0:0'}" data-gs="0" class="sans nw" style="font-size:{_fit(t['short'], 140, 560)}px;font-weight:900;color:#fff;text-shadow:0 0 8px {c},0 0 24px {c},0 0 60px {c};opacity:{1 if win else .7}">{t['short']}</span>
+ <span data-a="flicker:{.8 if t['side'] == 'away' else 1.3}:.8{'|glow:0:0' if win else '|dim:0:0'}" data-gs="0" style="font-family:Bebas;font-size:240px;line-height:1;color:#fff;text-shadow:0 0 10px {c},0 0 30px {c},0 0 70px {c};opacity:{1 if win else .7}">{t['score']}</span></div>"""
     return f"""<div class="slide" style="background:radial-gradient(ellipse at 50% 40%,#1a1426 0,#060509 70%)">
 <div data-a="flicker:0:.9" style="position:absolute;left:64px;top:140px;font-family:Bebas;font-size:80px;letter-spacing:12px;color:#fff;text-shadow:0 0 12px #fff">FINAL</div>
 {sign(a, 290)}{sign(h, 580)}
