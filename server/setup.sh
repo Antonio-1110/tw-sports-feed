@@ -66,7 +66,7 @@ echo "The two prompts below hide what you type or paste: nothing appears. Paste,
 echo "Instagram: the never-expiring Page token (the same one saved as the IG_TOKEN secret on GitHub)."
 read -rsp "  IG_TOKEN (input hidden${old_ig:+; Enter keeps the saved one}): " ig; echo
 echo "GitHub: a fine-grained token for Antonio-1110/tw-sports-feed only, with"
-echo "  Contents: Read and write, Issues: Read and write (github.com/settings/personal-access-tokens/new)."
+echo "  Actions, Contents and Issues: Read and write (github.com/settings/personal-access-tokens/new)."
 read -rsp "  GITHUB_TOKEN (input hidden${old_gh:+; Enter keeps the saved one}): " gh; echo
 ig="$(printf '%s' "${ig:-$old_ig}" | tr -d '[:space:]')"; gh="$(printf '%s' "${gh:-$old_gh}" | tr -d '[:space:]')"
 [ -n "$ig" ] && [ -n "$gh" ] || { echo "Both tokens are needed. Run this script again."; exit 1; }
@@ -100,6 +100,8 @@ echo "$out" | grep -E "^(account|delete permission)" || { echo "$out" | tail -15
 if GIT_TERMINAL_PROMPT=0 git push --dry-run -q origin HEAD; then echo "GitHub push: OK"; else
   echo "GitHub push failed. Git is using these logins, in order:"; git config --show-origin --get-all credential.helper
   echo "Check the token has Contents: Read and write on Antonio-1110/tw-sports-feed."; exit 1; fi
+
+python3 server/dispatch.py --check || exit 1
 
 step "6/7 Keep the laptop awake with the lid closed"
 sudo mkdir -p /etc/systemd/logind.conf.d

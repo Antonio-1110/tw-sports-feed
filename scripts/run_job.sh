@@ -1,11 +1,10 @@
 #!/usr/bin/env bash
-# Runs one pipeline job. Shared by GitHub Actions (.github/workflows/pipeline.yml) and the home
-# server (server/tick.sh), so both do exactly the same steps.
+# Runs one pipeline job, on GitHub Actions (.github/workflows/pipeline.yml). The home server only
+# starts those runs (server/tick.sh).
 #
 #   JOB      results | stories | storypub | radar | remind | igcheck | listposts | delete | probe | <pipeline.py job>
 #   CATCHUP  1 = morning/noon catch-up pass (results only)
-#   SINGLE   1 = one results pass and stop (manual runs, and the home server, whose timer comes back
-#            every 10 minutes); otherwise stay up and re-check every 10 minutes while a game is in its window
+#   SINGLE   1 = one results pass and stop (manual runs and the daily catch-up); otherwise stay up and re-check every 10 minutes while a game is in its window
 # Needs IG_TOKEN, IG_USER_ID, IG_PUBLISH, GITHUB_TOKEN, SITE_URL, CHROME_PATH, TZ in the environment.
 set -u
 JOB="${JOB:-results}"; CATCHUP="${CATCHUP:-0}"; SINGLE="${SINGLE:-0}"

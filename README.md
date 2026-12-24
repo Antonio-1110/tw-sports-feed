@@ -4,7 +4,7 @@ Automated Taiwan sports posts for Instagram / Facebook. TPBL first.
 
 ## What runs where
 
-The home server (a laptop, set up with `server/setup.sh`) runs everything. All times are Taiwan time.
+The home server (a laptop, set up with `server/setup.sh`) keeps the time, because GitHub's own schedule is late or skips runs. At each time below it starts the **pipeline** workflow on GitHub Actions, which does the work and commits the results. The laptop's folder only follows `main`: don't edit files there. All times are Taiwan time.
 
 | Run | When | What it does |
 |---|---|---|
@@ -16,10 +16,14 @@ See the plan: `python3 plan.py`. Next runs: `systemctl --user list-timers 'tw-sp
 
 The event radar (`radar.py`) is paused: nothing schedules it. Run it by hand if needed: **Actions → pipeline → Run workflow** with `radar` or `remind`. GitHub Actions has no schedule of its own, so the same page also runs any other job by hand.
 
-## Your part
+## Publishing
 
-1. **Results:** open the newest folder in `outputs/results/` and post the PNGs as a carousel.
-2. **Stories (Mon/Thu):** open `outputs/stories/<date>/checklist.html`. In Meta Business Suite, upload each story, add a link sticker with the link shown, and schedule it for the time shown. Games listed under 下次批次 get built in the next run, once the teams' in-between games are done.
+With setup complete and `IG_PUBLISH=on`, publishing is automated:
+
+1. **Results:** GitHub Actions renders and publishes final-game carousels to Instagram. `outputs/results/` is the archive.
+2. **Upcoming stories:** individual stories are rendered and published 22 hours before tip-off. The Monday/Thursday `outputs/stories/<date>/checklist.html` is a preview and optional manual fallback.
+
+Only use the checklist manually if you have paused Instagram publishing or want to schedule the preview batch separately in Meta Business Suite. Upload each story, add the shown link sticker, and schedule it for the shown time. Games listed under 下次批次 are built in the next run, once the teams' in-between games are done.
 
 ## One-time setup
 
