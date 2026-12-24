@@ -5,3 +5,4 @@ __pycache__/
 .venv/
 .tick.lock
 outputs/checks/
+outputs/stories/live/**/*.mp4

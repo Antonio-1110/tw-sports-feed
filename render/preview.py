@@ -22,6 +22,7 @@ from narrative import zh_num                     # noqa: E402
 from render import CSS, TEAM_STYLE, TEAM_PALETTE, fit, LEAGUE_THEME, monogram   # noqa: E402
 
 sys.path.insert(0, str(HERE.parent))
+import motion                                    # noqa: E402
 import story_timing                              # noqa: E402  stories go up 22 h before tip-off
 GAME_LENGTH = dt.timedelta(hours=2, minutes=30)
 # What the story's link sticker opens:
@@ -143,10 +144,10 @@ def stripe(colors, width=240, height=16):
 
 def form_pills(f, light):
     cells = []
-    for c in f["last5"]:
+    for i, c in enumerate(f["last5"]):
         bg = light if c == "W" else "rgba(255,255,255,.14)"
         fg = "#0a0a0d" if c == "W" else "rgba(255,255,255,.7)"
-        cells.append(f'<span style="display:inline-block;width:58px;height:58px;line-height:58px;text-align:center;'
+        cells.append(f'<span data-a="pop:{1.1 + .1 * i:.1f}:.4" style="display:inline-block;width:58px;height:58px;line-height:58px;text-align:center;'
                      f'background:{bg};color:{fg};font-family:Chakra;font-weight:700;font-size:30px;margin-right:8px">{c}</span>')
     return "".join(cells)
 
@@ -159,17 +160,19 @@ def story_html(g, schedule=(), post=None, asof=None):
     asof_txt = f"（截至 {asof.month}/{asof.day}）" if asof else ""
 
     def side_block(st, f, role, pal, key):
-        return f"""<div style="flex:1;background:rgba(10,10,13,.62);border-radius:28px;padding:30px 30px 34px">
+        enter = "slideL" if role == "客隊" else "slideR"
+        return f"""<div data-a="{enter}:.2:.7" style="flex:1;background:rgba(10,10,13,.62);border-radius:28px;padding:30px 30px 34px">
  <div style="font-size:30px;color:rgba(255,255,255,.75);margin-bottom:6px">{role}</div>
  <div style="font-size:{fit(st[0], 140, 360)}px;font-weight:900;line-height:1.05;white-space:nowrap;text-shadow:0 4px 18px rgba(0,0,0,.45)">{st[0]}</div>
  <div style="margin:22px 0;line-height:0"><span style="display:inline-block;border:3px solid rgba(255,255,255,.55);line-height:0">{stripe(pal)}</span></div>
- <div style="font-size:40px;font-weight:700">{f['wins']}勝{f['losses']}敗<span style="font-size:24px;font-weight:400;color:rgba(255,255,255,.6)">{asof_txt}</span></div>
+ <div style="font-size:40px;font-weight:700"><span data-a="count:.6:.8">{f['wins']}</span>勝<span data-a="count:.6:.8">{f['losses']}</span>敗<span style="font-size:24px;font-weight:400;color:rgba(255,255,255,.6)">{asof_txt}</span></div>
  <div style="font-size:24px;color:rgba(255,255,255,.55);margin:18px 0 10px">近況</div>
  <div>{form_pills(f, st[2])}</div></div>"""
 
-    return f"""<div class="slide" style="width:1080px;height:1920px;background:{split_background(g)}">
+    return f"""<div class="slide" style="width:1080px;height:1920px">
+<div class="bg" data-a="split:.1:1.6" data-from="{50 - split_point(g)}" style="background:{split_background(g)}"></div>
 <div class="bg" style="background:linear-gradient(180deg,rgba(10,10,13,.05) 0,rgba(10,10,13,.18) 45%,rgba(10,10,13,.82) 72%,rgba(10,10,13,.92) 100%)"></div>
-<div class="streaks" style="opacity:.10"></div>
+<div class="streaks" data-a="drift:23" style="opacity:.10"></div>
 <div style="position:absolute;left:56px;right:56px;top:250px;background:rgba(10,10,13,.66);border-radius:28px;padding:30px 34px 32px">
  <div style="display:inline-block;background:{LEAGUE_THEME.get(g.get("league", "tpbl"), ("", "#fff"))[1]};color:#0a0a0d;font-family:Chakra;font-weight:700;font-size:30px;letter-spacing:4px;padding:8px 20px">{LEAGUE_LABEL.get(g.get("league", "tpbl"), "例行賽")}</div>
  <div style="margin-top:26px;display:flex;align-items:baseline;gap:24px">
@@ -180,15 +183,15 @@ def story_html(g, schedule=(), post=None, asof=None):
 </div>
 <div style="position:absolute;left:56px;right:56px;top:690px;display:flex;gap:18px;align-items:stretch">
  {side_block(a, fa, '客隊', palette(g, 'away'), g['away']['key'])}
- <div class="anton" style="font-size:64px;align-self:center;width:120px;height:120px;border-radius:60px;background:#0a0a0d;
+ <div class="anton" data-a="slam:.75:.45" style="font-size:64px;align-self:center;width:120px;height:120px;border-radius:60px;background:#0a0a0d;
   display:flex;align-items:center;justify-content:center;flex:0 0 120px">VS</div>
  {side_block(h, fh, '主隊', palette(g, 'home'), g['home']['key'])}
 </div>
-<div style="position:absolute;left:72px;right:72px;top:1280px;border-top:3px solid rgba(255,255,255,.35);padding-top:28px">
+<div data-a="fadeUp:1.4:.5" style="position:absolute;left:72px;right:72px;top:1280px;border-top:3px solid rgba(255,255,255,.35);padding-top:28px">
  <div style="font-size:30px;font-weight:700;color:rgba(255,255,255,.6);margin-bottom:12px">看點</div>
- {''.join(f'<div style="font-size:{fit(t, 50, 936)}px;font-weight:900;line-height:1.45;white-space:nowrap">{html.escape(t)}</div>' for t in lines)}
+ {''.join(f'<div data-a="wipe:{1.5 + .3 * i:.1f}:.6" style="font-size:{fit(t, 50, 936)}px;font-weight:900;line-height:1.45;white-space:nowrap">{html.escape(t)}</div>' for i, t in enumerate(lines))}
 </div>
-<div style="position:absolute;left:72px;right:72px;top:1545px;background:rgba(10,10,13,.66);border-radius:28px;padding:22px 30px;text-align:center;white-space:nowrap">
+<div data-a="fadeUp:2.0:.5" style="position:absolute;left:72px;right:72px;top:1545px;background:rgba(10,10,13,.66);border-radius:28px;padding:22px 30px;text-align:center;white-space:nowrap">
  <span style="font-size:44px;font-weight:900">賽後第一時間看戰報</span>
  <span style="font-size:38px;font-weight:700;margin-left:18px;color:rgba(255,255,255,.85)">追蹤 @pro_sport.taiwan</span>
 </div>
@@ -316,7 +319,8 @@ def build(games_path, out, base, data_time=None):
 
 
 def render_live(items, now, out_dir, published=()):
-    """Render the stories that are due now (story_timing.plan) from fresh data, as JPEGs.
+    """Render the stories that are due now (story_timing.plan) from fresh data: a JPEG and, unless
+    STORY_VIDEO=off, the moving version next to it (.mp4). The JPEG is the fallback if the video fails.
     Returns (rendered [(game, path)], held [(game, note)])."""
     from PIL import Image
     due, held = story_timing.plan(items, now, {str(x) for x in published})
@@ -329,18 +333,28 @@ def _render(due, items, now, out_dir, Image):
     done = []
     if not due:
         return done
+    video = os.environ.get("STORY_VIDEO", "").strip().lower() not in ("off", "false", "0", "no")
     with sync_playwright() as pw:
         b = pw.chromium.launch(executable_path=os.environ.get("CHROME_PATH", "/usr/bin/google-chrome"), args=["--no-sandbox"])
         pg = b.new_page(viewport={"width": 1080, "height": 1920})
         for g, _ in due:
             body = story_html(g, items, now, asof=now)
-            pg.set_content(f"<html><head><meta charset=utf-8><style>{CSS}body{{height:1920px}}</style></head><body>{body}</body></html>")
+            doc = f"<html><head><meta charset=utf-8><style>{CSS}body{{height:1920px}}</style></head><body>{body}</body></html>"
+            pg.set_content(doc)
             pg.wait_for_timeout(150)
             png = out_dir / f"{cal.ics_name(g)[:-4]}.png"
             pg.screenshot(path=str(png))
             jpg = png.with_suffix(".jpg")
             Image.open(png).convert("RGB").save(jpg, quality=92)
             png.unlink()
+            mp4 = png.with_suffix(".mp4")
+            mp4.unlink(missing_ok=True)
+            if video:
+                try:
+                    motion.film(pg, doc, mp4, size=(1080, 1920), loop=False)
+                except Exception as e:  # noqa: BLE001  the still story must go out even if filming fails
+                    mp4.unlink(missing_ok=True)
+                    print("story video failed, the still will be posted:", jpg.stem, str(e)[:200])
             done.append((g, jpg))
         b.close()
     return done
