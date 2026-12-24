@@ -25,6 +25,7 @@ ROOT = pathlib.Path(__file__).resolve().parent
 STATE = ROOT / "state"
 OUT = ROOT / "outputs" / "results"
 API = "https://graph.facebook.com/v23.0"
+UPLOAD = "https://rupload.facebook.com/ig-api-upload/v23.0"
 MAX_AGE_DAYS = 2          # never post a result older than this
 HASHTAG_MAX = 5
 
@@ -258,6 +259,28 @@ def results():
     pub_path.write_text(json.dumps(done, indent=1))
 
 
+def story_container(jpg, url):
+    """A ready-to-publish story container: the moving version if it was filmed (.mp4 next to the JPEG, sent
+    straight to Instagram, so it is never committed), else, or if Instagram refuses it, the still at `url`."""
+    mp4 = jpg.with_suffix(".mp4")
+    if mp4.exists():
+        try:
+            cid = call("POST", f"{ig_user()}/media", media_type="STORIES", upload_type="resumable")["id"]
+            r = requests.post(f"{UPLOAD}/{cid}", data=mp4.read_bytes(), timeout=180, headers={
+                "Authorization": f"OAuth {token()}", "offset": "0", "file_size": str(mp4.stat().st_size)})
+            if r.status_code >= 400 or not r.json().get("success"):
+                raise RuntimeError(f"upload: HTTP {r.status_code} {r.text[:200]}")
+            wait_ready(cid, tries=75)                     # Instagram re-encodes the video: allow 5 min
+            return cid, "video"
+        except RuntimeError as e:
+            print("story video refused, posting the still:", e)
+        except (requests.RequestException, ValueError) as e:
+            print("story video upload failed, posting the still:", type(e).__name__)
+    cid = call("POST", f"{ig_user()}/media", image_url=url, media_type="STORIES")["id"]
+    wait_ready(cid)
+    return cid, "still"
+
+
 def stories():
     """Publish the stories pipeline.py storypub rendered (state/stories_due.json), after they are committed.
     A story whose game has already started is dropped instead of posted."""
@@ -283,10 +306,9 @@ def stories():
             keep.append(d)
             continue
         try:
-            cid = call("POST", f"{ig_user()}/media", image_url=url, media_type="STORIES")["id"]
-            wait_ready(cid)
+            cid, kind = story_container(ROOT / d["path"], url)
             mid = call("POST", f"{ig_user()}/media_publish", creation_id=cid)["id"]
-            print("story published:", d["key"], mid)
+            print("story published:", d["key"], mid, kind)
             published.append(d["key"])
         except RuntimeError as e:
             print("story publish failed (retried next run):", d["key"], e)

@@ -10,7 +10,7 @@ The home server (a laptop, set up with `server/setup.sh`) keeps the time, becaus
 |---|---|---|
 | daily | 09:10 every day (at boot if the laptop was off) | Refreshes the schedule, posts any game that was missed, and on Mon + Thu renders the story batch and Business Suite checklist into `outputs/stories/<date>/` and publishes the calendar files and bio page to `docs/`. Then `plan.py` sets the game timer for the next 36 h. |
 | game | tip-off + 2 h | Waits until the box score adds up, then renders the result carousel into `outputs/results/<date>_<id>/` and posts it. Re-checks every 10 min until the game is posted or its window closes. |
-| story | tip-off − 22 h (TPBL, PLG), retried hourly for 5 h | Renders and posts the upcoming-game story. |
+| story | tip-off − 22 h (TPBL, PLG), retried hourly for 5 h | Renders and posts the upcoming-game story as a 10 s video (`render/motion.py`). If filming or the upload fails, the still image goes out instead. Repo variable `STORY_VIDEO=off` goes back to stills. |
 
 See the plan: `python3 plan.py`. Next runs: `systemctl --user list-timers 'tw-sports-*'`.
 

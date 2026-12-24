@@ -1,13 +1,14 @@
 """Animated covers: the still cover HTML plus `data-a` motion hints, filmed frame by frame.
 
 An element opts in with  data-a="kind:delay:duration"  (several joined with "|").
-Kinds: slideL slideR fadeUp slam pop wipe drop count flicker (glow and dim are optional emphasis, unused for now).
+Kinds: slideL slideR fadeUp slam pop wipe drop count flicker split drift (glow and dim are optional emphasis, unused for now).
 Without the animator the attributes do nothing, so stills are unchanged.
 
 Timeline (one seamless loop, since Instagram always repeats videos):
   0 – ENTER   entrance; every element ends at its still state
   ENTER – HOLD  the finished cover, the whole slide gently breathing (whole pulses, rest to rest)
   HOLD – END  outro: the entrance played back fast in reverse, ending on the empty first frame
+Stories play once and move on, so film(..., loop=False) leaves the outro out and ends on the finished cover.
 """
 import pathlib
 import shutil
@@ -36,6 +37,12 @@ ANIM_JS = r"""
       slide.style.scale = String(1 + .022 * s);
       slide.style.translate = s ? `${4 * Math.sin(ph / 2) * s}px ${-6 * s}px` : ''; slide.style.filter = ''; }
     for (const el of els) {
+      const own = el.dataset.a.split(':');
+      if (own[0] === 'split') {                    // background: the colour split travels data-from percent to its place
+        const off = +el.dataset.from * (1 - out3(clamp((te - +own[1]) / +own[2])));
+        el.dataset.bg = el.dataset.bg || el.style.background;
+        el.style.background = el.dataset.bg.replace(/([\d.]+)%%/g, (m, v) => +v === 0 || +v === 100 ? m : `${+v + off}%%`); continue; }
+      if (own[0] === 'drift') { el.style.backgroundPosition = `${+own[1] * t}px 0`; continue; }   // px per second, never stops
       let tx = 0, ty = 0, sc = 1, op = 1, clip = null;
       for (const spec of el.dataset.a.split('|')) {
         const [k, d, u] = spec.split(':'); const p = clamp((te - +d) / +u), e = out3(p);
@@ -103,22 +110,29 @@ ENTER, PULSE, PULSES, OUT = 2.6, 3.6, 2, 0.9   # entrance as before; two slow br
 SECONDS = ENTER + PULSE * PULSES + OUT          # 10.7 s
 
 
-def film(page, html, out, seconds=SECONDS, fps=30, size=(1080, 1350), style=None):
-    """Render `html` (a full document) to a seamlessly looping H.264 MP4 at `out`. Returns the path."""
+def film(page, html, out, seconds=None, fps=30, size=(1080, 1350), style=None, loop=True):
+    """Render `html` (a full document) to an H.264 MP4 at `out`, within Instagram's video rules. Returns the path.
+    loop=True ends on the first frame (feed videos repeat); loop=False ends on the finished cover (stories)."""
+    seconds = seconds or (SECONDS if loop else SECONDS - OUT)
     page.set_viewport_size({"width": size[0], "height": size[1]})
     page.set_content(html)
     page.wait_for_timeout(300)                     # fonts
     page.evaluate(AUTO_JS, STYLE_MOTION.get(style, "fadeUp"))   # no-op where the template has its own hints
     hold = ENTER + PULSE * PULSES
-    page.evaluate(ANIM_JS % {"enter": ENTER, "hold": hold, "out": seconds - hold, "pulse": PULSE})
+    page.evaluate(ANIM_JS % {"enter": ENTER, "hold": hold if loop else seconds + 1, "out": (seconds - hold) or 1, "pulse": PULSE})
     tmp = pathlib.Path(tempfile.mkdtemp())
     try:
         for i in range(round(seconds * fps)):
             page.evaluate(f"__seek({i / fps})")
             page.screenshot(path=str(tmp / f"f{i:04d}.jpg"), type="jpeg", quality=92)
+        # bt709 so team colours match the still; silent AAC track, no edit list and index first: Instagram's specs
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(fps), "-i", str(tmp / "f%04d.jpg"),
-                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-pix_fmt", "yuv420p",
-                        "-movflags", "+faststart", str(out)], check=True)
+                        "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-shortest",
+                        "-vf", "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
+                        "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv",
+                        "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-maxrate", "20M", "-bufsize", "20M",
+                        "-bf", "0", "-flags", "+cgop", "-c:a", "aac", "-b:a", "128k",
+                        "-use_editlist", "0", "-movflags", "+faststart", str(out)], check=True)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     return out

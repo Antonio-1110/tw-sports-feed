@@ -78,7 +78,7 @@ jobs:
         if: steps.gate.outputs.go == '1'
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-cjk-extra > /dev/null
+          sudo apt-get install -y -qq fonts-noto-cjk fonts-noto-cjk-extra ffmpeg > /dev/null
           pip install -q requests playwright beautifulsoup4 pillow pytest
           cd render && npm install --silent && cd ..
           python -m pytest tests -q          # cover colour/size/rotation checks must pass before anything is posted
@@ -93,6 +93,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           IG_USER_ID: "17841456820490649"
           IG_PUBLISH: ${{ vars.IG_POST || vars.IG_PUBLISH || 'on' }}   # repo variable IG_POST=off pauses posting
+          STORY_VIDEO: ${{ vars.STORY_VIDEO || 'on' }}   # repo variable STORY_VIDEO=off goes back to still stories
           LOOKBACK_DAYS: ${{ github.event.inputs.lookback }}
           MEDIA_ID: ${{ github.event.inputs.media_id }}   # job=delete only; passed as env, never pasted into the script
           IG_DELETE: ${{ vars.IG_DELETE || 'off' }}   # repo variable IG_DELETE=on lets cleanup delete result posts older than 4 weeks

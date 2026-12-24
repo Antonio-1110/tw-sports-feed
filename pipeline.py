@@ -425,12 +425,11 @@ def run_storypub():
         print("story held:", g["game_id"], note)
     due_p = STATE / "stories_due.json"
     due = json.loads(due_p.read_text()) if due_p.exists() else []
-    known = {d["key"] for d in due}
+    due = [d for d in due if d["key"] not in {str(g["game_id"]) for g, _ in done}]   # a retry posts the fresh render
     for g, path in done:
         print("story ready:", g["game_id"], path.relative_to(ROOT))
-        if str(g["game_id"]) not in known:
-            due.append({"key": str(g["game_id"]), "path": path.relative_to(ROOT).as_posix(),
-                        "tipoff": f"{g['date']}T{g['time']}"})
+        due.append({"key": str(g["game_id"]), "path": path.relative_to(ROOT).as_posix(),
+                    "tipoff": f"{g['date']}T{g['time']}"})
     save("stories_due.json", due)
 
 
