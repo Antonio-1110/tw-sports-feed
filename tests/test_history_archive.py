@@ -4,6 +4,8 @@ import pathlib
 import sqlite3
 import sys
 
+import pytest
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "server"), str(ROOT / "sources")]
 import archive  # noqa: E402
@@ -115,3 +117,27 @@ def test_unnamed_scorers_count_for_the_ranking_but_are_never_offered():
     assert hf.records(games) == []
     assert all(i["kind"] != "performance" for i in hf.game_ideas(games[0], best))
     assert hf.game_ideas(games[1], best)[0]["facts"]["rank"] == 2
+
+
+@pytest.mark.parametrize("day,pick", [((2027, 1, 4), 0), ((2026, 12, 25), 0)])      # a record night; a plain result
+def test_history_story_stays_clear_of_the_story_buttons(day, pick):
+    from playwright.sync_api import sync_playwright
+    sys.path[:0] = [str(ROOT / "render"), str(ROOT / "tools")]
+    import history_post
+    import layout_audit
+    import motion
+    import os
+    idea = hf.on_this_day(hf.load(), dt.date(*day))[pick]
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(executable_path=os.environ.get("CHROME_PATH", "/usr/bin/google-chrome"), args=["--no-sandbox"])
+        pg = b.new_page(viewport={"width": 1080, "height": 1920})
+        pg.set_content(history_post._document(history_post.story(idea), (1080, 1920)))
+        assert not layout_audit.problems(pg.evaluate(layout_audit.JS), 1080, 1920, story=True)
+        still = pg.inner_text(".slide")
+        pg.evaluate(motion.ANIM_JS % {"enter": motion.ENTER, "hold": 99, "out": 1, "pulse": motion.PULSE})
+        pg.evaluate("__seek(0.8)")
+        moving = pg.inner_text(".slide")
+        pg.evaluate(f"__seek({motion.ENTER})")
+        assert pg.inner_text(".slide") == still            # every number lands on its real value
+        assert pick or day[0] != 2027 or moving != still   # and the hero number really counts
+        b.close()
