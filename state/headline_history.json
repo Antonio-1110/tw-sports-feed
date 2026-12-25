@@ -1,15 +1,5 @@
 [
  {
-  "game_id": 27563,
-  "phrases": [
-   "一路領先到底",
-   "互有來回",
-   "守住領先",
-   "擊退",
-   "逆轉超前"
-  ]
- },
- {
   "game_id": "tvl-men-347",
   "phrases": [
    "可利先馳得點",
@@ -682,5 +672,17 @@
   ],
   "style": "broadcast",
   "league": "tvl-women"
+ },
+ {
+  "game_id": 27576,
+  "phrases": [
+   "主場大勝",
+   "互有來回",
+   "拉開差距",
+   "輕鬆收尾",
+   "追分"
+  ],
+  "style": "split",
+  "league": "tpbl"
  }
 ]
