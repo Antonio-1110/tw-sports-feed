@@ -2,7 +2,7 @@
 Cloud entry point (run by GitHub Actions; works locally too).
 
   python pipeline.py results   # every ~30 min on game nights: new final games -> result carousels
-  python pipeline.py stories   # Mon + Thu mornings: upcoming-game stories, calendar files, checklist
+  python pipeline.py stories   # by hand: preview batch (story PNGs + checklist); the daily run uses "site" (calendar files only)
 
 Outputs are committed back to the repo:
   outputs/results/<date>_<game_id>/   carousel PNGs + data.json
