@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       job:
-        description: "tick (external timer), results, stories, radar, remind, history, leagues, igcheck, cache or probe"
+        description: "tick (external timer), results, stories, radar, remind, history, archive, leagues, igcheck, cache or probe"
         default: "results"
       media_id:
         description: "only for job=delete: the one Instagram post ID to delete"

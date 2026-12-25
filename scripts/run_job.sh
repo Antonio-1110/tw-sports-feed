@@ -31,6 +31,8 @@ case "$JOB" in
   delete)    python publish.py delete ;;
   storypub)  python pipeline.py storypub; commit stories; python publish.py stories; commit "stories published" ;;
   results)
+    # once a day: every league's history databases (server/archive.py then copies them to the laptop's HDD)
+    [ "$CATCHUP" = "1" ] && { python pipeline.py archive || true; commit archive; }
     for i in $(seq 1 27); do
       # upcoming-game stories: rendered fresh and published 22 h before tip-off
       python pipeline.py storypub || true

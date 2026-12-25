@@ -25,6 +25,18 @@ With setup complete and `IG_PUBLISH=on`, publishing is automated:
 
 Only use the checklist manually if you have paused Instagram publishing or want to schedule the preview batch separately in Meta Business Suite. Upload each story, add the shown link sticker, and schedule it for the shown time. Games listed under 下次批次 are built in the next run, once the teams' in-between games are done.
 
+## History archive
+
+Every official game is kept with its date, score and player lines, for posts about past games:
+
+| File | Leagues | Since |
+|---|---|---|
+| `data/history.sqlite` | TPBL | Oct 2024 |
+| `data/plg.sqlite` | PLG | Dec 2020 |
+| `data/volley.sqlite` | TPVL, 企業排球 (men + women) | Sep 2025, Oct 2021 |
+
+The morning run updates them, then `server/archive.py` copies them to the laptop's HDD (`/mnt/data/tw-sports-archive`). `python3 history_finder.py` lists post ideas from them (on this day, `--records`, `--versus`), and `render/history_post.py` draws one idea as a slide. Neither posts anything.
+
 ## One-time setup
 
 - **Settings → Pages:** source "Deploy from a branch", branch `main`, folder `/docs`.
