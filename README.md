@@ -35,7 +35,7 @@ Every official game is kept with its date, score and player lines, for posts abo
 | `data/plg.sqlite` | PLG | Dec 2020 |
 | `data/volley.sqlite` | TPVL, 企業排球 (men + women) | Sep 2025, Oct 2021 |
 
-The morning run updates them, then `server/archive.py` copies them to the laptop's HDD (`/mnt/data/tw-sports-archive`). `python3 history_finder.py` lists post ideas from them (on this day, `--records`, `--versus`), and `render/history_post.py` draws one idea as a slide. Neither posts anything.
+The morning run updates them, then `server/archive.py` copies them to the laptop's HDD (`/mnt/data/tw-sports-archive`).
 
 ## One-time setup
 
