@@ -1,15 +1,5 @@
 [
  {
-  "game_id": "tvl-men-348",
-  "phrases": [
-   "三福鏖戰拿下第三局",
-   "美津濃先馳得點",
-   "美津濃擊敗三福",
-   "美津濃收下勝利",
-   "美津濃聽牌"
-  ]
- },
- {
   "game_id": "tvl-men-349",
   "phrases": [
    "可利五局大戰勝出",
@@ -707,5 +697,17 @@
   ],
   "style": "magazine",
   "league": "tvl-women"
+ },
+ {
+  "game_id": 27579,
+  "phrases": [
+   "九比零猛攻",
+   "守住領先",
+   "客場拿下",
+   "發威",
+   "穩住勝局"
+  ],
+  "style": "gradient",
+  "league": "tpbl"
  }
 ]
