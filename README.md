@@ -37,6 +37,10 @@ Every official game is kept with its date, score and player lines, for posts abo
 
 The morning run updates them, then `server/archive.py` copies them to the laptop's HDD (`/mnt/data/tw-sports-archive`).
 
+## History posts
+
+Not in use yet; kept on the `history-posts` branch. `python3 history_finder.py` lists post ideas from the archive (on this day, `--records`, `--versus`), and `render/history_post.py` draws one idea as a slide and a moving story. Neither posts anything.
+
 ## One-time setup
 
 - **Settings → Pages:** source "Deploy from a branch", branch `main`, folder `/docs`.
