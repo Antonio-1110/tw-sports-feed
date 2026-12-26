@@ -41,6 +41,7 @@ def analyze(broadcasts: dict) -> dict | None:
     largest_at = {"home": None, "away": None}
     run = {"side": None, "pts": 0, "start": None}
     best_run = {"side": None, "pts": 0, "start": None, "end": None}
+    best_run_side = {}            # per team: its best unanswered run of the game
     best_run_q = {}               # per quarter: best unanswered run that started and ended in it
     timeline = []                 # (quarter, ms_left, home, away) after each basket
     last_change = None            # last time the lead changed hands
@@ -78,6 +79,8 @@ def analyze(broadcasts: dict) -> dict | None:
             run = {"side": side, "pts": p, "start": (q, t)}
         if run["pts"] > best_run["pts"]:
             best_run = {"side": side, "pts": run["pts"], "start": run["start"], "end": (q, t)}
+        if run["pts"] > best_run_side.get(side, {"pts": 0})["pts"]:
+            best_run_side[side] = {"side": side, "pts": run["pts"], "start": run["start"], "end": (q, t)}
         if run["start"][0] == q and run["pts"] > best_run_q.get(q, {"pts": 0})["pts"]:
             best_run_q[q] = {"side": side, "pts": run["pts"], "start": run["start"], "end": (q, t)}
 
@@ -93,6 +96,7 @@ def analyze(broadcasts: dict) -> dict | None:
         "largest_lead_at": largest_at,
         "winner_max_deficit": largest[loser],          # biggest in-game deficit the winner overcame
         "best_run": best_run,
+        "best_run_by_side": best_run_side,
         "best_run_by_quarter": {str(k): v for k, v in best_run_q.items()},
         "swings_by_quarter": {str(k): v for k, v in swings_q.items()},
         "last_lead_change": last_change,

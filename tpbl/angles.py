@@ -115,11 +115,12 @@ def game_angles(db, game_id):
         if flow["lead_changes"] >= 10:
             facts.append(dict(kind="seesaw", score=6, side=win, player=None,
                               head=f"{flow['lead_changes']}次領先易手", sub=f"全場 {flow['lead_changes']} 次領先易手"))
-        br = flow["best_run"]
-        if br["pts"] >= 12:
-            T = TEAM_SHORT.get(sides[br["side"]][1], "")
-            facts.append(dict(kind="run", score=6, side=br["side"], player=None,
-                              head=f"{T}打出{br['pts']}比0攻勢", sub=f"{T}一波 {br['pts']}–0 攻勢"))
+        # the winner's own best run, even when the loser had a longer one
+        # (flows stored before best_run_by_side existed only know the longest run of the game)
+        br = flow["best_run_by_side"].get(win) if "best_run_by_side" in flow else flow["best_run"]
+        if br and br["side"] == win and br["pts"] >= 12:
+            facts.append(dict(kind="run", score=6, side=win, player=None,
+                              head=f"{W}打出{br['pts']}比0攻勢", sub=f"{W}一波 {br['pts']}–0 攻勢"))
     return sorted(facts, key=lambda f: (-f["score"], -f.get("val", 0)))
 
 
