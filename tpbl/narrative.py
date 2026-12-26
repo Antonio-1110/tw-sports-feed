@@ -283,6 +283,13 @@ def _period_candidates(r, i):
     return c
 
 
+def cover_angles(r):
+    """History facts that may go on the cover. The cover tells how the winner won, so the loser's
+    runs, highs and records stay off it; a losing streak that goes on is part of the result."""
+    g_win = "away" if r["away_score"] > r["home_score"] else "home"
+    return [a for a in r.get("angles", []) if a["side"] == g_win or a["kind"] == "losing_streak"]
+
+
 def cover_candidates(r):
     g_win = "away" if r["away_score"] > r["home_score"] else "home"
     g_lose = other(g_win)
@@ -295,7 +302,7 @@ def cover_candidates(r):
     max_lead = max((p[f"{g_win}_total"] - p[f"{g_lose}_total"]) for p in periods)
     road = "客場" if g_win == "away" else "主場"
     c = []
-    big = [a for a in r.get("angles", []) if a["score"] >= 9]
+    big = [a for a in cover_angles(r) if a["score"] >= 9]
     if big:
         c.append(("c_hist_" + big[0]["kind"], big[0]["head"]))
     n_ot = len(periods) - 4
@@ -322,7 +329,7 @@ def cover_sub(r, headline=""):
     """Game context first (what the score alone doesn't say), then streaks and records.
     With the history database: facts from angles.game_angles (records, TPBL career highs,
     streaks, real comeback margin from play-by-play)."""
-    angles = [a for a in r.get("angles", []) if a["head"] != headline]
+    angles = [a for a in cover_angles(r) if a["head"] != headline]
     if angles:
         sub, kinds = [], set()
         for a in angles:
