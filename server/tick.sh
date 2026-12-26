@@ -43,6 +43,7 @@ if [ "$MODE" = "daily" ]; then
   python3 server/dispatch.py site --wait || rc=1            # calendar files + bio page, no story PNGs
   python3 server/dispatch.py results --catchup --wait || rc=1
   sync
+  python3 server/archive.py || rc=1          # history databases -> the HDD
 else
   python3 server/dispatch.py results --loop || rc=1
 fi

@@ -25,6 +25,18 @@ With setup complete and `IG_PUBLISH=on`, publishing is automated:
 
 To see the coming week's stories ahead of time (and the links for a sticker you add by hand), run the `stories` job: **Actions → pipeline → Run workflow** with `stories`, then open `outputs/stories/<date>/checklist.html`. Upload each story in Meta Business Suite only if you have paused Instagram publishing.
 
+## History archive
+
+Every official game is kept with its date, score and player lines, for posts about past games:
+
+| File | Leagues | Since |
+|---|---|---|
+| `data/history.sqlite` | TPBL | Oct 2024 |
+| `data/plg.sqlite` | PLG | Dec 2020 |
+| `data/volley.sqlite` | TPVL, 企業排球 (men + women) | Sep 2025, Oct 2021 |
+
+The morning run updates them, then `server/archive.py` copies them to the laptop's HDD (`/mnt/data/tw-sports-archive`).
+
 ## One-time setup
 
 - **Settings → Pages:** source "Deploy from a branch", branch `main`, folder `/docs`.
