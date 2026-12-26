@@ -2,7 +2,7 @@
 # Runs one pipeline job, on GitHub Actions (.github/workflows/pipeline.yml). The home server only
 # starts those runs (server/tick.sh).
 #
-#   JOB      results | stories | storypub | radar | remind | igcheck | listposts | delete | probe | <pipeline.py job>
+#   JOB      results | site | stories | storypub | radar | remind | igcheck | listposts | delete | probe | <pipeline.py job>
 #   CATCHUP  1 = morning/noon catch-up pass (results only)
 #   SINGLE   1 = one results pass and stop (manual runs and the daily catch-up); otherwise stay up and re-check every 10 minutes while a game is in its window
 # Needs IG_TOKEN, IG_USER_ID, IG_PUBLISH, GITHUB_TOKEN, SITE_URL, CHROME_PATH, TZ in the environment.
@@ -34,7 +34,7 @@ case "$JOB" in
     # once a day: every league's history databases (server/archive.py then copies them to the laptop's HDD)
     [ "$CATCHUP" = "1" ] && { python pipeline.py archive || true; commit archive; }
     for i in $(seq 1 27); do
-      # upcoming-game stories: rendered fresh and published 22 h before tip-off
+      # upcoming-game stories: rendered fresh and published 23 h before tip-off
       python pipeline.py storypub || true
       commit stories
       python publish.py stories || true

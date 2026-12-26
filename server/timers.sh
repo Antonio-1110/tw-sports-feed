@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Installs the home server's systemd timers (no sudo needed; server/setup.sh calls it too):
-#   tw-sports-daily.timer  09:10 every day -> server/tick.sh daily (runs at boot if the laptop was off)
-#   tw-sports-games.timer  written by plan.py: tip-off + 2 h for results, tip-off - 22 h for stories
+#   tw-sports-daily.timer  09:10 every day -> server/tick.sh daily (site, catch-up, plan) (runs at boot if the laptop was off)
+#   tw-sports-games.timer  written by plan.py: tip-off + 2 h for results, tip-off - 23 h for stories
 # Replaces the old every-10-minutes tw-sports-tick.timer. Safe to run again.
 set -euo pipefail
 REPO="$HOME/tw-sports-feed"

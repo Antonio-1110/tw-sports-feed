@@ -24,18 +24,30 @@ def test_posted_game_and_past_or_far_games_are_skipped():
     assert plan.triggers(cache, T("2026-12-19T09:10"), posted={"1"}) == []
 
 
-def test_story_first_at_22h_then_hourly_retries():
+def test_story_first_at_23h_then_hourly_retries():
     p = plan.triggers([e("27573", "tpbl", "2026-12-20T17:00")], T("2026-12-19T09:10"))
     times = [t for t, why in p if why.startswith("story")]
-    assert times[0] == T("2026-12-19T19:00")
+    assert times[0] == T("2026-12-19T18:00")
     assert len(times) == plan.STORY_RETRIES + 1
     assert all(t <= T("2026-12-20T16:00") for t in times)
 
 
-def test_no_story_for_published_or_volleyball():
-    cache = [e("27573", "tpbl", "2026-12-20T17:00"), e("tpvl-x", "tpvl", "2026-12-20T17:00")]
+def test_no_story_for_published_or_tvl():
+    cache = [e("27573", "tpbl", "2026-12-20T17:00"), e("tvl-men-1", "tvl", "2026-12-20T17:00")]
     p = plan.triggers(cache, T("2026-12-19T09:10"), published={"27573"})
     assert all(not why.startswith("story") for _, why in p)
+
+
+def test_tpvl_gets_a_story_timer():
+    p = plan.triggers([e("tpvl-2026-27-g33", "tpvl", "2026-12-26T13:30")], T("2026-12-25T09:10"))
+    assert (T("2026-12-25T14:30"), "story tpvl-2026-27-g33") in p
+
+
+def test_daily_run_after_the_23h_mark_still_gets_the_story_out():
+    # laptop was off at 18:00 (tip-off 17:00 next day): the next run's plan still has the hourly retries
+    p = plan.triggers([e("27573", "tpbl", "2026-12-20T17:00")], T("2026-12-19T20:30"))
+    times = [t for t, why in p if why.startswith("story")]
+    assert times[0] == T("2026-12-19T21:00") and times[-1] == T("2026-12-19T23:00")
 
 
 def test_games_at_the_same_time_share_one_trigger():

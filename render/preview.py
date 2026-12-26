@@ -5,7 +5,7 @@ Upcoming-game kit for the weekly Meta Business Suite session.
 
 Writes into week_out/:
   stories/tpbl-YYYYMMDD-<away>-vs-<home>.png      1080x1920 story preview (the live story is re-rendered with fresh
-                             data and published automatically 22 h before tip-off: pipeline.py storypub)
+                             data and published automatically 23 h before tip-off: pipeline.py storypub)
   site/g/<game_id>.html      per-game "add to calendar" page (linked from the bio page)
   site/games/<id>.ics, site/teams/<team>.ics, site/league.ics   calendar files (calendar_links.py)
   site/index.html            bio page: subscribe to a team's whole season + this week's games
@@ -23,7 +23,7 @@ from render import CSS, TEAM_STYLE, TEAM_PALETTE, fit, LEAGUE_THEME, monogram   
 
 sys.path.insert(0, str(HERE.parent))
 import motion                                    # noqa: E402
-import story_timing                              # noqa: E402  stories go up 22 h before tip-off
+import story_timing                              # noqa: E402  stories go up 23 h before tip-off
 GAME_LENGTH = dt.timedelta(hours=2, minutes=30)
 # What the story's link sticker opens:
 #   "ics"  -> the game's .ics file directly (one tap, no extra page)   [default]
@@ -31,7 +31,7 @@ GAME_LENGTH = dt.timedelta(hours=2, minutes=30)
 STICKER_LINK = "page"  # Instagram's in-app browser hangs on .ics files, so stickers open a small game page  # stories go up at 10:00 on game day (earlier if the game starts before 13:00)
 
 
-LEAGUE_LABEL = {"tpbl": "TPBL 例行賽", "plg": "PLG 例行賽"}
+LEAGUE_LABEL = {"tpbl": "TPBL 例行賽", "plg": "PLG 例行賽", "tpvl": "TPVL 例行賽"}
 
 
 def team(g, side):
@@ -283,15 +283,17 @@ def checklist(plan, base, story_dir):
 <style>body{{font-family:-apple-system,'Noto Sans TC',sans-serif;margin:24px}}td,th{{border-bottom:1px solid #ddd;padding:10px;vertical-align:top;text-align:left}}
 code{{font-size:12px}}</style></head><body>
 <h2>本週限動（自動發布）</h2>
-<p>每則限動在開賽前 22 小時自動發布，圖片當下用最新戰績重新產生；下方為預覽。若想加連結貼圖，可自行在 Instagram 補發。</p>
+<p>每則限動在開賽前 {int(story_timing.LEAD.total_seconds() // 3600)} 小時自動發布，圖片當下用最新戰績重新產生；下方為預覽。若想加連結貼圖，可自行在 Instagram 補發。</p>
 <table><tr><th>圖片</th><th>比賽</th><th>發布時間</th><th>連結</th><th>貼圖文字</th><th>完成</th></tr>{''.join(rows)}</table>
 {("<h3>下次批次</h3><table>" + "".join(later) + "</table>") if later else ""}
 </body></html>"""
 
 
-def build(games_path, out, base, data_time=None):
+def build(games_path, out, base, data_time=None, stories=True):
     """`data_time`: when the records/form in the input were fetched (run this right after fetching).
-    Every story only states things that stay true from its post time until tip-off."""
+    Every story only states things that stay true from its post time until tip-off.
+    stories=False writes only the site files (calendar, game pages, bio page): no preview PNGs or
+    checklist, no browser needed. The daily run uses that; the live stories are rendered by storypub."""
     games = json.loads(pathlib.Path(games_path).read_text(encoding="utf-8"))
     data_time = data_time or dt.datetime.now()
     os.makedirs(f"{out}/stories", exist_ok=True)
@@ -303,6 +305,8 @@ def build(games_path, out, base, data_time=None):
     pathlib.Path(f"{out}/site/index.html").write_text(bio_page(games, base), encoding="utf-8")
     games_up = [g for g in games if start_of(g) > data_time]          # games not yet started
     plan = [(g, *post_time(g, games, data_time)) for g in games_up]
+    if not stories:
+        return plan
     pathlib.Path(f"{out}/checklist.html").write_text(checklist(plan, base, "stories"), encoding="utf-8")
     with sync_playwright() as pw:
         b = pw.chromium.launch(executable_path=os.environ.get("CHROME_PATH", "/usr/bin/google-chrome"), args=["--no-sandbox"])

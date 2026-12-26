@@ -131,7 +131,8 @@ def test_watchlist_window():
 
 # ---------------------------------------------------------------- tick
 @pytest.mark.parametrize("when,job,catchup", [
-    ("2026-12-14 09:15", "stories", False),     # Monday
+    ("2026-12-14 09:15", "site", False),        # Monday
+    ("2026-12-16 09:15", "site", False),        # every day now, not only Mon/Thu
     ("2026-12-14 10:05", "radar", False),
     ("2026-12-13 08:45", "results", True),
     ("2026-12-13 21:03", "remind", False),
