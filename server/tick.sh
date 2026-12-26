@@ -43,6 +43,7 @@ if [ "$MODE" = "daily" ]; then
   case "$(date +%u)" in 1|4) python3 server/dispatch.py stories --wait || rc=1 ;; esac
   python3 server/dispatch.py results --catchup --wait || rc=1
   sync
+  python3 server/archive.py || rc=1          # history databases -> the HDD
 else
   python3 server/dispatch.py results --loop || rc=1
 fi

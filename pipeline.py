@@ -303,6 +303,17 @@ def run_history(full=False):
     return db
 
 
+def run_archive():
+    """Bring the PLG and volleyball (TPVL + TVL) history databases up to date (daily). TPBL's is updated by
+    every results run (run_history). One league's site being down must not stop the others."""
+    import plg_history, volley_history  # noqa: E401,E402
+    for name, job in (("plg", plg_history.sync), ("volley", volley_history.sync)):
+        try:
+            job()
+        except Exception as e:  # noqa: BLE001
+            print(f"archive: {name} failed: {e!r}")
+
+
 KEEP_DAYS = 7   # result folders and story batches older than this are deleted (they stay in git history)
 
 
@@ -477,4 +488,4 @@ if __name__ == "__main__":
         shutil.copy(STATE / "headline_history.json", ROOT / "render" / "headline_history.json")
     cmd = sys.argv[1] if len(sys.argv) > 1 else "results"
     {"results": run_results, "stories": run_stories, "storypub": run_storypub,
-     "history": lambda: run_history(full=True), "leagues": run_leagues, "igcheck": lambda: None, "cache": write_schedule_cache, "prune": prune_outputs, "plghistory": lambda: __import__("plg_history").sync(full=True)}[cmd]()
+     "history": lambda: run_history(full=True), "leagues": run_leagues, "igcheck": lambda: None, "cache": write_schedule_cache, "archive": run_archive, "prune": prune_outputs, "plghistory": lambda: __import__("plg_history").sync(full=True)}[cmd]()

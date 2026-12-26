@@ -83,7 +83,26 @@ def _secs(p):
         return 0
 
 
+def fingerprint(db, game_id):
+    """Everything stored about a game except when it was stored."""
+    g = db.execute("SELECT * FROM games WHERE game_id=?", (game_id,)).fetchone()
+    return g and (tuple(g)[:-1], [tuple(r) for r in db.execute("SELECT * FROM player_games WHERE game_id=? ORDER BY side, player_id", (game_id,))])
+
+
 def store(db, g, box):
+    """Store a game; True if anything changed. An unchanged game is rolled back, so the daily run doesn't
+    commit a new copy of the database for a new timestamp only."""
+    db.commit()
+    old = fingerprint(db, g["id"])
+    _write(db, g, box)
+    if fingerprint(db, g["id"]) == old:
+        db.rollback()
+        return False
+    db.commit()
+    return True
+
+
+def _write(db, g, box):
     q = {k: box.get(k) for k in box if k[:1] in ("q", "o") and k.endswith(("_home", "_away"))}
     db.execute("REPLACE INTO games VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                (g["id"], g["season"], g["phase"], g.get("code"), g["date"], g["time"], g["home"], g["away"],
@@ -135,13 +154,12 @@ def sync(full=False, recent_days=10, pause=0.4, log=print):
                 if box.get("match_status") not in (None, "complete") or not check(g, box):
                     bad.append((g["id"], "box incomplete or does not add up"))
                     continue
-                store(db, g, box)
-                added += 1
+                added += store(db, g, box)
                 time.sleep(pause)
             db.commit()
             log(f"{season} {phase}: {len(games)} listed")
     n = db.execute("SELECT COUNT(*) FROM games").fetchone()[0]
-    log(f"PLG history: +{added} games, {n} total; skipped {len(bad)}: {bad[:10]}")
+    log(f"PLG history: {added} games new or changed, {n} total; skipped {len(bad)}: {bad[:10]}")
     return n
 
 
