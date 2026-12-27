@@ -1,10 +1,11 @@
 """
 When each upcoming-game story goes up (standard library only, so gate.py can use it too).
 
-A story is published LEAD (22 h) before tip-off, rendered from data fetched at that moment, so the
-records on it are current. It stays up 24 h, i.e. until 2 h after tip-off.
+A story is published LEAD (23 h) before tip-off, rendered from data fetched at that moment, so the
+records on it are current. It stays up 24 h, i.e. until 1 h after tip-off. Same lead for every league
+in STORY_LEAGUES.
 
-  due window   tip-off - 22 h  ...  tip-off - LATEST (1 h)   (a late timer still gets it out)
+  due window   tip-off - 23 h  ...  tip-off - LATEST (1 h)   (a late timer still gets it out)
   hold         while either team is in a game that started less than WAIT (4 h) ago and is not
                final yet: its record would change minutes after posting. After WAIT, post anyway.
 """
@@ -12,7 +13,7 @@ from __future__ import annotations
 
 import datetime as dt
 
-LEAD = dt.timedelta(hours=22)
+LEAD = dt.timedelta(hours=23)
 LATEST = dt.timedelta(hours=1)
 WAIT = dt.timedelta(hours=4)
 STORY_LEAGUES = ("tpbl", "plg", "tpvl", "tvl")

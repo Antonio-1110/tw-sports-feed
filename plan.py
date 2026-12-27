@@ -8,7 +8,7 @@ The laptop no longer wakes up every 10 minutes. Instead:
     moment something is due in the next HORIZON hours:
       results  tip-off + 2 h (when gate.py's window opens). That run keeps checking every 10 minutes
                until the game is posted or its window closes (scripts/run_job.sh results loop).
-      stories  tip-off - 22 h, then hourly for STORY_RETRIES more hours: a story is held while either
+      stories  tip-off - 23 h, then hourly for STORY_RETRIES more hours: a story is held while either
                team is still playing (story_timing.py).
 Every run re-plans at the end, so a game moved during the day is picked up by the next run.
 

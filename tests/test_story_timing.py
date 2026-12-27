@@ -17,10 +17,11 @@ def game(gid, date, time, away, home):
 T = dt.datetime.fromisoformat
 
 
-def test_window_opens_22h_before_and_closes_1h_before():
+def test_window_opens_23h_before_and_closes_1h_before():
     g = game(1, "2026-12-20", "17:00", "mars", "dea")
-    assert st.plan([g], T("2026-12-19T18:59"), set())[0] == []
-    assert [x[0]["game_id"] for x in st.plan([g], T("2026-12-19T19:00"), set())[0]] == [1]
+    assert st.LEAD == dt.timedelta(hours=23)
+    assert st.plan([g], T("2026-12-19T17:59"), set())[0] == []
+    assert [x[0]["game_id"] for x in st.plan([g], T("2026-12-19T18:00"), set())[0]] == [1]
     assert [x[0]["game_id"] for x in st.plan([g], T("2026-12-20T16:00"), set())[0]] == [1]   # late timer still posts
     assert st.plan([g], T("2026-12-20T16:01"), set())[0] == []
 
@@ -33,7 +34,7 @@ def test_published_story_is_not_posted_again():
 def test_held_while_a_team_is_mid_game_then_posted_after_wait():
     earlier = game(1, "2026-12-19", "17:00", "mars", "kings")      # still in progress (not completed)
     g = game(2, "2026-12-20", "17:00", "dea", "mars")
-    due, held = st.plan([earlier, g], T("2026-12-19T19:30"), set())
+    due, held = st.plan([earlier, g], T("2026-12-19T18:30"), set())
     assert due == [] and [h[0]["game_id"] for h in held] == [2]
     due, held = st.plan([earlier, g], T("2026-12-19T21:01"), set())  # 4 h after that tip-off: post anyway
     assert [d[0]["game_id"] for d in due] == [2] and held == []

@@ -2,7 +2,7 @@
 Cloud entry point (run by GitHub Actions; works locally too).
 
   python pipeline.py results   # every ~30 min on game nights: new final games -> result carousels
-  python pipeline.py stories   # Mon + Thu mornings: upcoming-game stories, calendar files, checklist
+  python pipeline.py stories   # by hand: preview batch (story PNGs + checklist); the daily run uses "site" (calendar files only)
 
 Outputs are committed back to the repo:
   outputs/results/<date>_<game_id>/   carousel PNGs + data.json
@@ -384,7 +384,10 @@ def write_schedule_cache():
         print("schedule cache:", len(cache), "games")
 
 
-def run_stories(days=8):
+def run_stories(days=8, render=True):
+    """Calendar files, game pages and bio page for the next `days` days, published to docs/.
+    render=True also writes the preview batch (story PNGs + checklist.html) into outputs/stories/<date>/;
+    the daily run uses render=False ("site" job): the live stories are rendered and posted by storypub."""
     import preview  # noqa: E402
     now = dt.datetime.now(tpbl.TZ).replace(tzinfo=None)
     write_schedule_cache()
@@ -393,7 +396,7 @@ def run_stories(days=8):
     batch = OUT / "stories" / now.strftime("%Y-%m-%d")
     batch.mkdir(parents=True, exist_ok=True)
     (batch / "upcoming.json").write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
-    plan = preview.build(str(batch / "upcoming.json"), str(batch), SITE_URL, data_time=now)
+    plan = preview.build(str(batch / "upcoming.json"), str(batch), SITE_URL, data_time=now, stories=render)
     # publish calendar files + bio page to GitHub Pages (docs/)
     site = ROOT / "docs"
     import calendar_links as cal  # noqa: E402
@@ -408,12 +411,14 @@ def run_stories(days=8):
             shutil.copy(batch / "site" / f, site / f)
     (site / ".nojekyll").touch()
     shutil.rmtree(batch / "site", ignore_errors=True)
+    if not render:
+        shutil.rmtree(batch, ignore_errors=True)   # only the site files were wanted
     for g, post, note in plan:
         print(g["game_id"], g["date"], g["time"], note or f"post {post:%m/%d %H:%M}")
 
 
 def run_storypub():
-    """Render the upcoming-game stories that are due now (22 h before tip-off) from fresh data.
+    """Render the upcoming-game stories that are due now (story_timing.LEAD, 23 h, before tip-off) from fresh data.
     They are listed in state/stories_due.json; publish.py stories posts them after the commit."""
     import preview  # noqa: E402
     now = dt.datetime.now(tpbl.TZ).replace(tzinfo=None)
@@ -497,5 +502,5 @@ if __name__ == "__main__":
     if (STATE / "headline_history.json").exists():
         shutil.copy(STATE / "headline_history.json", ROOT / "render" / "headline_history.json")
     cmd = sys.argv[1] if len(sys.argv) > 1 else "results"
-    {"results": run_results, "stories": run_stories, "storypub": run_storypub,
+    {"results": run_results, "stories": run_stories, "site": lambda: run_stories(render=False), "storypub": run_storypub,
      "history": lambda: run_history(full=True), "leagues": run_leagues, "igcheck": lambda: None, "cache": write_schedule_cache, "archive": run_archive, "prune": prune_outputs, "plghistory": lambda: __import__("plg_history").sync(full=True)}[cmd]()

@@ -15,8 +15,8 @@ TZ = dt.timezone(dt.timedelta(hours=8))
 def decide(now):
     """Return (job, catchup) for a tick at Taiwan time `now`."""
     hm = now.hour * 60 + now.minute
-    if now.weekday() in (0, 3) and 9 * 60 + 10 <= hm < 9 * 60 + 20:
-        return "stories", False                      # Mon + Thu 09:10–09:19
+    if 9 * 60 + 10 <= hm < 9 * 60 + 20:
+        return "site", False                         # daily 09:10–09:19: calendar files + bio page
     if now.weekday() == 0 and 10 * 60 <= hm < 10 * 60 + 10:
         return "radar", False                        # Mon 10:00–10:09: weekly event radar
     if 21 * 60 <= hm < 21 * 60 + 10:
