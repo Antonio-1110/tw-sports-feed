@@ -46,7 +46,7 @@ def test_other_teams_games_do_not_hold():
 
 
 def test_gate_cache_check_story_leagues_and_unpublished():
-    cache = [{"key": "tpvl-x", "league": "tpvl", "start": "2026-12-20T17:00"},
+    cache = [{"key": "other-x", "league": "other", "start": "2026-12-20T17:00"},
              {"key": "77", "league": "tpbl", "start": "2026-12-20T17:00"},
              {"key": "plg-9", "league": "plg", "start": "2026-12-20T17:00"}]
     assert st.any_due_from_cache(cache, T("2026-12-19T20:00"), set())["key"] == "77"
