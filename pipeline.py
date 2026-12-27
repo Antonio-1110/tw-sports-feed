@@ -430,6 +430,16 @@ def run_storypub():
         items += plg_adapter.preview_items(plg.schedule(), now, 2)
     except Exception as e:  # noqa: BLE001
         print("plg story data failed:", e)
+    try:
+        import tpvl, volley_preview  # noqa: E401,E402
+        items += volley_preview.tpvl_items(tpvl.schedule(), now, 2)
+    except Exception as e:  # noqa: BLE001
+        print("tpvl story data failed:", e)
+    try:
+        import tvl, volley_preview  # noqa: E401,E402
+        items += volley_preview.tvl_items(tvl.schedule("all"), now, 2)
+    except Exception as e:  # noqa: BLE001
+        print("tvl story data failed:", e)
     out = OUT / "stories" / "live" / now.strftime("%Y-%m-%d")
     done, held = preview.render_live(items, now, out, published)
     for g, note in held:

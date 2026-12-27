@@ -29,6 +29,12 @@ def _team(name, colour):
     return {"id": key, "key": key, "name": name, "short": short, "color": colour, "logo": None}
 
 
+def colours(g):
+    """(home, away) colours for a scheduled match: its jersey colours, the away side silver if both are too alike."""
+    hc, ac = g.get("home_color") or "#1f4e8c", g.get("away_color") or "#c9ced3"
+    return hc, "#9aa3ad" if _dist(hc, ac) < 90 else ac
+
+
 def form(schedule, name, before):
     w = l = 0
     seq = []
@@ -49,9 +55,7 @@ def form(schedule, name, before):
 
 def to_result(m, g, schedule=()):
     d = dt.date.fromisoformat(g["date"])
-    hc, ac = g.get("home_color") or "#1f4e8c", g.get("away_color") or "#c9ced3"
-    if _dist(hc, ac) < 90:
-        ac = "#9aa3ad"
+    hc, ac = colours(g)
     periods, aw, hw = [], 0, 0
     for s in m["sets"]:
         hw += s["home"] > s["away"]

@@ -15,7 +15,7 @@ import datetime as dt
 LEAD = dt.timedelta(hours=22)
 LATEST = dt.timedelta(hours=1)
 WAIT = dt.timedelta(hours=4)
-STORY_LEAGUES = ("tpbl", "plg")
+STORY_LEAGUES = ("tpbl", "plg", "tpvl", "tvl")
 
 
 def start_of(g):
@@ -50,7 +50,7 @@ def plan(items, now, published):
 
 
 def any_due_from_cache(cache, now, published):
-    """For gate.py: is any TPBL or PLG game's story window open and the story not published yet?
+    """For gate.py: is any game's story window open and the story not published yet?
     cache: state/schedule_cache.json entries {key, league, start}."""
     for e in cache:
         if e.get("league") not in STORY_LEAGUES or str(e["key"]) in published:

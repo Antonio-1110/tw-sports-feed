@@ -19,7 +19,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "tpbl"))
 import calendar_links as cal                     # noqa: E402
 from narrative import zh_num                     # noqa: E402
-from render import CSS, TEAM_STYLE, TEAM_PALETTE, fit, LEAGUE_THEME, monogram   # noqa: E402
+from render import CSS, TEAM_STYLE, TEAM_PALETTE, fit, LEAGUE_THEME, monogram, short   # noqa: E402
 
 sys.path.insert(0, str(HERE.parent))
 import motion                                    # noqa: E402
@@ -31,12 +31,19 @@ GAME_LENGTH = dt.timedelta(hours=2, minutes=30)
 STICKER_LINK = "page"  # Instagram's in-app browser hangs on .ics files, so stickers open a small game page  # stories go up at 10:00 on game day (earlier if the game starts before 13:00)
 
 
-LEAGUE_LABEL = {"tpbl": "TPBL 例行賽", "plg": "PLG 例行賽"}
+LEAGUE_LABEL = {"tpbl": "TPBL 例行賽", "plg": "PLG 例行賽", "tpvl": "TPVL 例行賽",
+                "tvl-men": "企業排球聯賽 男子組", "tvl-women": "企業排球聯賽 女子組"}
+
+
+def league_label(g):
+    league = g.get("league", "tpbl")
+    if g.get("phase") not in (None, "regular"):      # TPVL playoffs: no "例行賽"
+        return league.upper()
+    return LEAGUE_LABEL.get(league, "例行賽")
 
 
 def team(g, side):
-    k = g[side]["key"]
-    return TEAM_STYLE.get(k, (g[side]["name"], "#444", "#ccc"))
+    return short(g, side)                       # (name, field colour, ink); jersey colours for 企業聯賽 teams
 
 
 def start_of(g):
@@ -88,18 +95,19 @@ def storylines(g, schedule=(), post=None):
         if post is not None and not is_next_game(g, side, schedule, post):
             prev = team_games_between(schedule, g[side]["key"], post, start_of(g), g["game_id"])[-1]
             opp_side = "home" if prev["away"]["key"] == g[side]["key"] else "away"
-            opp = TEAM_STYLE.get(prev[opp_side]["key"], (prev[opp_side]["name"],))[0]
+            opp = team(prev, opp_side)[0]
             if (start_of(g).date() - start_of(prev).date()).days == 1:
                 out.append(f"{nm}背靠背作戰，前一天先對{opp}")
             else:
                 out.append(f"{nm}連戰第二場，{start_of(prev):%-m/%-d} 先對{opp}")
             continue
         if f["streak_type"] == "L" and f["streak"] >= 3:
-            out.append(f"{nm}力拚止住{zh_num(f['streak'])}連敗")
+            verb = "拚" if nm.endswith("力") else "力拚"          # 義力拚止住…, not 義力力拚止住…
+            out.append(f"{nm}{verb}止住{zh_num(f['streak'])}連敗")
         elif f["streak_type"] == "W" and f["streak"] >= 2:
             out.append(f"{nm}挑戰{zh_num(f['streak'] + 1)}連勝")
     if len(out) < 2:
-        out.append(f"{H}主場迎戰{A}")
+        out.append(f"{A}對上{H}" if g.get("neutral") else f"{H}主場迎戰{A}")
     return out[:2]
 
 
@@ -159,8 +167,10 @@ def story_html(g, schedule=(), post=None, asof=None):
     lines = storylines(g, schedule, post)
     asof_txt = f"（截至 {asof.month}/{asof.day}）" if asof else ""
 
-    def side_block(st, f, role, pal, key):
-        enter = "slideL" if role == "客隊" else "slideR"
+    def side_block(st, f, side, pal):
+        enter = "slideL" if side == "away" else "slideR"
+        # nobody is at home in 企業聯賽: show the full team name there instead (two clubs are "台電")
+        role = g[side]["name"] if g.get("neutral") else "客隊" if side == "away" else "主隊"
         return f"""<div data-a="{enter}:.2:.7" style="flex:1;background:rgba(10,10,13,.62);border-radius:28px;padding:30px 30px 34px">
  <div style="font-size:30px;color:rgba(255,255,255,.75);margin-bottom:6px">{role}</div>
  <div style="font-size:{fit(st[0], 140, 360)}px;font-weight:900;line-height:1.05;white-space:nowrap;text-shadow:0 4px 18px rgba(0,0,0,.45)">{st[0]}</div>
@@ -174,7 +184,7 @@ def story_html(g, schedule=(), post=None, asof=None):
 <div class="bg" style="background:linear-gradient(180deg,rgba(10,10,13,.05) 0,rgba(10,10,13,.18) 45%,rgba(10,10,13,.82) 72%,rgba(10,10,13,.92) 100%)"></div>
 <div class="streaks" data-a="drift:23" style="opacity:.10"></div>
 <div style="position:absolute;left:56px;right:56px;top:250px;background:rgba(10,10,13,.66);border-radius:28px;padding:30px 34px 32px">
- <div style="display:inline-block;background:{LEAGUE_THEME.get(g.get("league", "tpbl"), ("", "#fff"))[1]};color:#0a0a0d;font-family:Chakra;font-weight:700;font-size:30px;letter-spacing:4px;padding:8px 20px">{LEAGUE_LABEL.get(g.get("league", "tpbl"), "例行賽")}</div>
+ <div style="display:inline-block;background:{LEAGUE_THEME.get(g.get("league", "tpbl"), ("", "#fff"))[1]};color:#0a0a0d;font-family:Chakra;font-weight:700;font-size:30px;letter-spacing:4px;padding:8px 20px">{league_label(g)}</div>
  <div style="margin-top:26px;display:flex;align-items:baseline;gap:24px">
   <span class="anton" style="font-size:160px;line-height:.9">{mo}/{d}</span>
   <span style="font-size:50px;font-weight:900">{g['weekday']}</span>
@@ -182,10 +192,10 @@ def story_html(g, schedule=(), post=None, asof=None):
  <div style="font-size:36px;margin-top:18px;color:rgba(255,255,255,.85)">{g['venue']}</div>
 </div>
 <div style="position:absolute;left:56px;right:56px;top:690px;display:flex;gap:18px;align-items:stretch">
- {side_block(a, fa, '客隊', palette(g, 'away'), g['away']['key'])}
+ {side_block(a, fa, 'away', palette(g, 'away'))}
  <div class="anton" data-a="slam:.75:.45" style="font-size:64px;align-self:center;width:120px;height:120px;border-radius:60px;background:#0a0a0d;
   display:flex;align-items:center;justify-content:center;flex:0 0 120px">VS</div>
- {side_block(h, fh, '主隊', palette(g, 'home'), g['home']['key'])}
+ {side_block(h, fh, 'home', palette(g, 'home'))}
 </div>
 <div data-a="fadeUp:1.4:.5" style="position:absolute;left:72px;right:72px;top:1280px;border-top:3px solid rgba(255,255,255,.35);padding-top:28px">
  <div style="font-size:30px;font-weight:700;color:rgba(255,255,255,.6);margin-bottom:12px">看點</div>
