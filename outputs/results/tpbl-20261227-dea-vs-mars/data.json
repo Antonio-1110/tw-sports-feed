@@ -1,0 +1,1842 @@
+{
+ "game_id": 27581,
+ "date": "2026-12-27",
+ "time": "17:00",
+ "weekday": "(日)",
+ "venue": "和平籃球館",
+ "status": "COMPLETED",
+ "is_live": false,
+ "home": {
+  "id": 8,
+  "name": "臺北台新戰神",
+  "key": "mars",
+  "name_en": "Taipei Taishin Mars",
+  "logo": "https://assets.tpbl.basketball/logos/mars.webp"
+ },
+ "away": {
+  "id": 6,
+  "name": "新北中信特攻",
+  "key": "dea",
+  "name_en": "New Taipei CTBC DEA",
+  "logo": "https://assets.tpbl.basketball/logos/dea.webp"
+ },
+ "home_score": 83,
+ "away_score": 103,
+ "live_stream_url": "https://www.youtube.com/watch?v=wbTmScRnGxM",
+ "ticket_url": "https://reurl.cc/NOolYe",
+ "form": {
+  "home": {
+   "wins": 4,
+   "losses": 7,
+   "streak_type": "L",
+   "streak": 3
+  },
+  "away": {
+   "wins": 6,
+   "losses": 6,
+   "streak_type": "W",
+   "streak": 2
+  }
+ },
+ "attendance": 4512,
+ "recap_url": null,
+ "periods": [
+  {
+   "period": 1,
+   "label": "Q1",
+   "home_pts": 26,
+   "away_pts": 30,
+   "home_total": 26,
+   "away_total": 30,
+   "top_scorers": {
+    "home": [
+     {
+      "name": "葛瑞菲",
+      "number": "10",
+      "pts": 6
+     },
+     {
+      "name": "麥基",
+      "number": "25",
+      "pts": 6
+     }
+    ],
+    "away": [
+     {
+      "name": "強斯",
+      "number": "17",
+      "pts": 9
+     }
+    ]
+   },
+   "stats": {
+    "home": {
+     "field_goals": "9/17",
+     "field_goals_percentage": "52.9",
+     "three_pointers": "2/6",
+     "free_throws": "6/6",
+     "rebounds": 10,
+     "steals": 2,
+     "turnovers": 6,
+     "points_in_paint": 14,
+     "fast_break_points": 0,
+     "second_chance_points": 2
+    },
+    "away": {
+     "field_goals": "12/19",
+     "field_goals_percentage": "63.2",
+     "three_pointers": "2/5",
+     "free_throws": "4/6",
+     "rebounds": 5,
+     "steals": 3,
+     "turnovers": 2,
+     "points_in_paint": 18,
+     "fast_break_points": 2,
+     "second_chance_points": 2
+    }
+   },
+   "players": {
+    "home": [
+     {
+      "name": "丁聖儒",
+      "number": "2",
+      "pts": 3,
+      "reb": 1,
+      "ast": 0,
+      "stl": 2,
+      "blk": 0,
+      "fg": "1/3",
+      "three": "1/3"
+     },
+     {
+      "name": "劉彥廷",
+      "number": "7",
+      "pts": 0,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     },
+     {
+      "name": "陳文宏",
+      "number": "8",
+      "pts": 3,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "1/1",
+      "three": "1/1"
+     },
+     {
+      "name": "葛瑞菲",
+      "number": "10",
+      "pts": 6,
+      "reb": 4,
+      "ast": 3,
+      "stl": 0,
+      "blk": 0,
+      "fg": "2/4",
+      "three": "0/0"
+     },
+     {
+      "name": "謝銘駿",
+      "number": "15",
+      "pts": 2,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "1/1",
+      "three": "0/0"
+     },
+     {
+      "name": "麥基",
+      "number": "25",
+      "pts": 6,
+      "reb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "1/1",
+      "three": "0/0"
+     },
+     {
+      "name": "雷蒙恩",
+      "number": "33",
+      "pts": 2,
+      "reb": 1,
+      "ast": 2,
+      "stl": 0,
+      "blk": 0,
+      "fg": "1/3",
+      "three": "0/1"
+     },
+     {
+      "name": "馬利",
+      "number": "34",
+      "pts": 4,
+      "reb": 3,
+      "ast": 2,
+      "stl": 0,
+      "blk": 0,
+      "fg": "2/3",
+      "three": "0/1"
+     },
+     {
+      "name": "陳冠全",
+      "number": "62",
+      "pts": 0,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/1",
+      "three": "0/0"
+     }
+    ],
+    "away": [
+     {
+      "name": "阿巴西",
+      "number": "0",
+      "pts": 4,
+      "reb": 1,
+      "ast": 2,
+      "stl": 0,
+      "blk": 0,
+      "fg": "2/4",
+      "three": "0/1"
+     },
+     {
+      "name": "魏嘉豪",
+      "number": "7",
+      "pts": 0,
+      "reb": 0,
+      "ast": 3,
+      "stl": 1,
+      "blk": 0,
+      "fg": "0/1",
+      "three": "0/0"
+     },
+     {
+      "name": "謝亞軒",
+      "number": "10",
+      "pts": 5,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "2/3",
+      "three": "1/2"
+     },
+     {
+      "name": "林任鴻",
+      "number": "12",
+      "pts": 0,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     },
+     {
+      "name": "強斯",
+      "number": "17",
+      "pts": 9,
+      "reb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "3/4",
+      "three": "0/0"
+     },
+     {
+      "name": "法拉帝",
+      "number": "20",
+      "pts": 5,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "2/2",
+      "three": "0/0"
+     },
+     {
+      "name": "簡廷兆",
+      "number": "24",
+      "pts": 2,
+      "reb": 0,
+      "ast": 0,
+      "stl": 1,
+      "blk": 0,
+      "fg": "1/1",
+      "three": "0/0"
+     },
+     {
+      "name": "猛士",
+      "number": "61",
+      "pts": 5,
+      "reb": 2,
+      "ast": 1,
+      "stl": 1,
+      "blk": 0,
+      "fg": "2/3",
+      "three": "1/1"
+     },
+     {
+      "name": "李沛澄",
+      "number": "77",
+      "pts": 0,
+      "reb": 0,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/1",
+      "three": "0/1"
+     }
+    ]
+   }
+  },
+  {
+   "period": 2,
+   "label": "Q2",
+   "home_pts": 20,
+   "away_pts": 34,
+   "home_total": 46,
+   "away_total": 64,
+   "top_scorers": {
+    "home": [
+     {
+      "name": "馬利",
+      "number": "34",
+      "pts": 8
+     }
+    ],
+    "away": [
+     {
+      "name": "阿巴西",
+      "number": "0",
+      "pts": 10
+     }
+    ]
+   },
+   "stats": {
+    "home": {
+     "field_goals": "7/17",
+     "field_goals_percentage": "41.2",
+     "three_pointers": "3/8",
+     "free_throws": "3/3",
+     "rebounds": 10,
+     "steals": 1,
+     "turnovers": 7,
+     "points_in_paint": 8,
+     "fast_break_points": 0,
+     "second_chance_points": 0
+    },
+    "away": {
+     "field_goals": "13/24",
+     "field_goals_percentage": "54.2",
+     "three_pointers": "4/8",
+     "free_throws": "4/6",
+     "rebounds": 12,
+     "steals": 5,
+     "turnovers": 1,
+     "points_in_paint": 18,
+     "fast_break_points": 8,
+     "second_chance_points": 2
+    }
+   },
+   "players": {
+    "home": [
+     {
+      "name": "丁聖儒",
+      "number": "2",
+      "pts": 0,
+      "reb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/2",
+      "three": "0/0"
+     },
+     {
+      "name": "劉彥廷",
+      "number": "7",
+      "pts": 0,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/1",
+      "three": "0/1"
+     },
+     {
+      "name": "陳文宏",
+      "number": "8",
+      "pts": 0,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     },
+     {
+      "name": "葛瑞菲",
+      "number": "10",
+      "pts": 0,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     },
+     {
+      "name": "吳永盛",
+      "number": "14",
+      "pts": 0,
+      "reb": 1,
+      "ast": 2,
+      "stl": 1,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     },
+     {
+      "name": "謝銘駿",
+      "number": "15",
+      "pts": 6,
+      "reb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "2/3",
+      "three": "1/1"
+     },
+     {
+      "name": "麥基",
+      "number": "25",
+      "pts": 0,
+      "reb": 2,
+      "ast": 1,
+      "stl": 0,
+      "blk": 1,
+      "fg": "0/3",
+      "three": "0/2"
+     },
+     {
+      "name": "雷蒙恩",
+      "number": "33",
+      "pts": 6,
+      "reb": 0,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "fg": "2/3",
+      "three": "2/3"
+     },
+     {
+      "name": "馬利",
+      "number": "34",
+      "pts": 8,
+      "reb": 3,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "3/5",
+      "three": "0/1"
+     }
+    ],
+    "away": [
+     {
+      "name": "阿巴西",
+      "number": "0",
+      "pts": 10,
+      "reb": 1,
+      "ast": 5,
+      "stl": 0,
+      "blk": 0,
+      "fg": "4/8",
+      "three": "1/2"
+     },
+     {
+      "name": "魏嘉豪",
+      "number": "7",
+      "pts": 5,
+      "reb": 2,
+      "ast": 2,
+      "stl": 1,
+      "blk": 0,
+      "fg": "2/2",
+      "three": "1/1"
+     },
+     {
+      "name": "謝亞軒",
+      "number": "10",
+      "pts": 2,
+      "reb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "1/1",
+      "three": "0/0"
+     },
+     {
+      "name": "林任鴻",
+      "number": "12",
+      "pts": 0,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     },
+     {
+      "name": "強斯",
+      "number": "17",
+      "pts": 2,
+      "reb": 2,
+      "ast": 1,
+      "stl": 1,
+      "blk": 0,
+      "fg": "1/4",
+      "three": "0/2"
+     },
+     {
+      "name": "法拉帝",
+      "number": "20",
+      "pts": 5,
+      "reb": 1,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "fg": "1/1",
+      "three": "0/0"
+     },
+     {
+      "name": "簡廷兆",
+      "number": "24",
+      "pts": 0,
+      "reb": 0,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/1",
+      "three": "0/0"
+     },
+     {
+      "name": "猛士",
+      "number": "61",
+      "pts": 7,
+      "reb": 2,
+      "ast": 1,
+      "stl": 2,
+      "blk": 0,
+      "fg": "3/5",
+      "three": "1/2"
+     },
+     {
+      "name": "李沛澄",
+      "number": "77",
+      "pts": 3,
+      "reb": 2,
+      "ast": 0,
+      "stl": 1,
+      "blk": 0,
+      "fg": "1/2",
+      "three": "1/1"
+     }
+    ]
+   }
+  },
+  {
+   "period": 3,
+   "label": "Q3",
+   "home_pts": 17,
+   "away_pts": 21,
+   "home_total": 63,
+   "away_total": 85,
+   "top_scorers": {
+    "home": [
+     {
+      "name": "葛瑞菲",
+      "number": "10",
+      "pts": 7
+     }
+    ],
+    "away": [
+     {
+      "name": "猛士",
+      "number": "61",
+      "pts": 8
+     }
+    ]
+   },
+   "stats": {
+    "home": {
+     "field_goals": "6/16",
+     "field_goals_percentage": "37.5",
+     "three_pointers": "2/6",
+     "free_throws": "3/6",
+     "rebounds": 10,
+     "steals": 2,
+     "turnovers": 10,
+     "points_in_paint": 8,
+     "fast_break_points": 1,
+     "second_chance_points": 0
+    },
+    "away": {
+     "field_goals": "7/14",
+     "field_goals_percentage": "50.0",
+     "three_pointers": "3/9",
+     "free_throws": "4/4",
+     "rebounds": 8,
+     "steals": 5,
+     "turnovers": 9,
+     "points_in_paint": 8,
+     "fast_break_points": 9,
+     "second_chance_points": 0
+    }
+   },
+   "players": {
+    "home": [
+     {
+      "name": "丁聖儒",
+      "number": "2",
+      "pts": 2,
+      "reb": 1,
+      "ast": 2,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/2",
+      "three": "0/2"
+     },
+     {
+      "name": "江均",
+      "number": "6",
+      "pts": 0,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     },
+     {
+      "name": "陳文宏",
+      "number": "8",
+      "pts": 3,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "1/2",
+      "three": "1/2"
+     },
+     {
+      "name": "葛瑞菲",
+      "number": "10",
+      "pts": 7,
+      "reb": 4,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "3/5",
+      "three": "0/0"
+     },
+     {
+      "name": "謝銘駿",
+      "number": "15",
+      "pts": 2,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "1/3",
+      "three": "0/0"
+     },
+     {
+      "name": "吳志鍇",
+      "number": "23",
+      "pts": 0,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     },
+     {
+      "name": "麥基",
+      "number": "25",
+      "pts": 0,
+      "reb": 0,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/1",
+      "three": "0/1"
+     },
+     {
+      "name": "雷蒙恩",
+      "number": "33",
+      "pts": 0,
+      "reb": 1,
+      "ast": 1,
+      "stl": 1,
+      "blk": 0,
+      "fg": "0/1",
+      "three": "0/0"
+     },
+     {
+      "name": "馬利",
+      "number": "34",
+      "pts": 3,
+      "reb": 4,
+      "ast": 1,
+      "stl": 1,
+      "blk": 0,
+      "fg": "1/2",
+      "three": "1/1"
+     }
+    ],
+    "away": [
+     {
+      "name": "阿巴西",
+      "number": "0",
+      "pts": 3,
+      "reb": 0,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "fg": "1/1",
+      "three": "1/1"
+     },
+     {
+      "name": "魏嘉豪",
+      "number": "7",
+      "pts": 7,
+      "reb": 1,
+      "ast": 2,
+      "stl": 2,
+      "blk": 0,
+      "fg": "3/5",
+      "three": "1/2"
+     },
+     {
+      "name": "謝亞軒",
+      "number": "10",
+      "pts": 3,
+      "reb": 0,
+      "ast": 2,
+      "stl": 2,
+      "blk": 0,
+      "fg": "1/2",
+      "three": "1/2"
+     },
+     {
+      "name": "林任鴻",
+      "number": "12",
+      "pts": 0,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     },
+     {
+      "name": "強斯",
+      "number": "17",
+      "pts": 0,
+      "reb": 2,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/1",
+      "three": "0/1"
+     },
+     {
+      "name": "法拉帝",
+      "number": "20",
+      "pts": 0,
+      "reb": 2,
+      "ast": 0,
+      "stl": 0,
+      "blk": 1,
+      "fg": "0/0",
+      "three": "0/0"
+     },
+     {
+      "name": "簡廷兆",
+      "number": "24",
+      "pts": 0,
+      "reb": 0,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     },
+     {
+      "name": "猛士",
+      "number": "61",
+      "pts": 8,
+      "reb": 1,
+      "ast": 0,
+      "stl": 1,
+      "blk": 0,
+      "fg": "2/4",
+      "three": "0/2"
+     },
+     {
+      "name": "李沛澄",
+      "number": "77",
+      "pts": 0,
+      "reb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/1",
+      "three": "0/1"
+     }
+    ]
+   }
+  },
+  {
+   "period": 4,
+   "label": "Q4",
+   "home_pts": 20,
+   "away_pts": 18,
+   "home_total": 83,
+   "away_total": 103,
+   "top_scorers": {
+    "home": [
+     {
+      "name": "馬利",
+      "number": "34",
+      "pts": 7
+     }
+    ],
+    "away": [
+     {
+      "name": "法拉帝",
+      "number": "20",
+      "pts": 5
+     }
+    ]
+   },
+   "stats": {
+    "home": {
+     "field_goals": "7/26",
+     "field_goals_percentage": "26.9",
+     "three_pointers": "2/12",
+     "free_throws": "4/6",
+     "rebounds": 21,
+     "steals": 1,
+     "turnovers": 2,
+     "points_in_paint": 10,
+     "fast_break_points": 0,
+     "second_chance_points": 8
+    },
+    "away": {
+     "field_goals": "6/14",
+     "field_goals_percentage": "42.9",
+     "three_pointers": "2/8",
+     "free_throws": "4/6",
+     "rebounds": 6,
+     "steals": 0,
+     "turnovers": 1,
+     "points_in_paint": 8,
+     "fast_break_points": 0,
+     "second_chance_points": 0
+    }
+   },
+   "players": {
+    "home": [
+     {
+      "name": "丁聖儒",
+      "number": "2",
+      "pts": 4,
+      "reb": 3,
+      "ast": 2,
+      "stl": 0,
+      "blk": 0,
+      "fg": "2/8",
+      "three": "0/5"
+     },
+     {
+      "name": "魏芃禾",
+      "number": "5",
+      "pts": 0,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     },
+     {
+      "name": "謝銘駿",
+      "number": "15",
+      "pts": 2,
+      "reb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/1",
+      "three": "0/1"
+     },
+     {
+      "name": "吳志鍇",
+      "number": "23",
+      "pts": 1,
+      "reb": 2,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     },
+     {
+      "name": "麥基",
+      "number": "25",
+      "pts": 6,
+      "reb": 3,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "fg": "2/5",
+      "three": "2/3"
+     },
+     {
+      "name": "雷蒙恩",
+      "number": "33",
+      "pts": 0,
+      "reb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/4",
+      "three": "0/2"
+     },
+     {
+      "name": "馬利",
+      "number": "34",
+      "pts": 7,
+      "reb": 8,
+      "ast": 0,
+      "stl": 1,
+      "blk": 0,
+      "fg": "3/7",
+      "three": "0/0"
+     },
+     {
+      "name": "陳冠全",
+      "number": "62",
+      "pts": 0,
+      "reb": 2,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/1",
+      "three": "0/1"
+     }
+    ],
+    "away": [
+     {
+      "name": "阿巴西",
+      "number": "0",
+      "pts": 2,
+      "reb": 1,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "fg": "1/3",
+      "three": "0/1"
+     },
+     {
+      "name": "李睿麒",
+      "number": "1",
+      "pts": 0,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/1",
+      "three": "0/0"
+     },
+     {
+      "name": "余維豪",
+      "number": "5",
+      "pts": 0,
+      "reb": 1,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     },
+     {
+      "name": "魏嘉豪",
+      "number": "7",
+      "pts": 1,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/1",
+      "three": "0/1"
+     },
+     {
+      "name": "謝亞軒",
+      "number": "10",
+      "pts": 0,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/1",
+      "three": "0/1"
+     },
+     {
+      "name": "林任鴻",
+      "number": "12",
+      "pts": 2,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "1/1",
+      "three": "0/0"
+     },
+     {
+      "name": "曾信武",
+      "number": "14",
+      "pts": 0,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     },
+     {
+      "name": "強斯",
+      "number": "17",
+      "pts": 1,
+      "reb": 1,
+      "ast": 1,
+      "stl": 0,
+      "blk": 2,
+      "fg": "0/0",
+      "three": "0/0"
+     },
+     {
+      "name": "法拉帝",
+      "number": "20",
+      "pts": 5,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 1,
+      "fg": "2/2",
+      "three": "1/1"
+     },
+     {
+      "name": "黃泓瀚",
+      "number": "22",
+      "pts": 0,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/0",
+      "three": "0/0"
+     },
+     {
+      "name": "簡廷兆",
+      "number": "24",
+      "pts": 3,
+      "reb": 1,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "fg": "1/1",
+      "three": "1/1"
+     },
+     {
+      "name": "猛士",
+      "number": "61",
+      "pts": 4,
+      "reb": 1,
+      "ast": 1,
+      "stl": 0,
+      "blk": 0,
+      "fg": "1/3",
+      "three": "0/2"
+     },
+     {
+      "name": "曾文鼎",
+      "number": "76",
+      "pts": 0,
+      "reb": 0,
+      "ast": 0,
+      "stl": 0,
+      "blk": 0,
+      "fg": "0/1",
+      "three": "0/1"
+     }
+    ]
+   }
+  }
+ ],
+ "team_stats": {
+  "home": {
+   "field_goals": "29/76",
+   "field_goals_percentage": "38.2",
+   "three_pointers": "9/32",
+   "three_pointers_percentage": "28.1",
+   "free_throws": "16/21",
+   "rebounds": 51,
+   "assists": 19,
+   "steals": 6,
+   "blocks": 1,
+   "turnovers": 25,
+   "points_in_paint": 40,
+   "fast_break_points": 1,
+   "second_chance_points": 10
+  },
+  "away": {
+   "field_goals": "38/71",
+   "field_goals_percentage": "53.5",
+   "three_pointers": "11/30",
+   "three_pointers_percentage": "36.7",
+   "free_throws": "16/22",
+   "rebounds": 31,
+   "assists": 29,
+   "steals": 13,
+   "blocks": 4,
+   "turnovers": 13,
+   "points_in_paint": 52,
+   "fast_break_points": 19,
+   "second_chance_points": 4
+  }
+ },
+ "box": {
+  "home": [
+   {
+    "name": "馬利",
+    "number": "34",
+    "starter": true,
+    "minutes": 37.5,
+    "pts": 22,
+    "reb": 18,
+    "ast": 3,
+    "stl": 2,
+    "blk": 0,
+    "tov": 3,
+    "fg": "9/17",
+    "three": "1/3",
+    "ft": "3/4",
+    "plus_minus": -13,
+    "pir": 29
+   },
+   {
+    "name": "葛瑞菲",
+    "number": "10",
+    "starter": true,
+    "minutes": 27.0,
+    "pts": 13,
+    "reb": 8,
+    "ast": 3,
+    "stl": 0,
+    "blk": 0,
+    "tov": 3,
+    "fg": "5/9",
+    "three": "0/0",
+    "ft": "3/4",
+    "plus_minus": -9,
+    "pir": 13
+   },
+   {
+    "name": "謝銘駿",
+    "number": "15",
+    "starter": false,
+    "minutes": 26.9,
+    "pts": 12,
+    "reb": 2,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "tov": 1,
+    "fg": "4/8",
+    "three": "1/2",
+    "ft": "3/3",
+    "plus_minus": -9,
+    "pir": 7
+   },
+   {
+    "name": "麥基",
+    "number": "25",
+    "starter": false,
+    "minutes": 28.3,
+    "pts": 12,
+    "reb": 6,
+    "ast": 3,
+    "stl": 0,
+    "blk": 1,
+    "tov": 6,
+    "fg": "3/10",
+    "three": "2/6",
+    "ft": "4/4",
+    "plus_minus": -20,
+    "pir": 6
+   },
+   {
+    "name": "丁聖儒",
+    "number": "2",
+    "starter": true,
+    "minutes": 42.9,
+    "pts": 9,
+    "reb": 6,
+    "ast": 4,
+    "stl": 2,
+    "blk": 0,
+    "tov": 3,
+    "fg": "3/15",
+    "three": "1/10",
+    "ft": "2/4",
+    "plus_minus": -14,
+    "pir": 2
+   },
+   {
+    "name": "雷蒙恩",
+    "number": "33",
+    "starter": true,
+    "minutes": 33.4,
+    "pts": 8,
+    "reb": 3,
+    "ast": 4,
+    "stl": 1,
+    "blk": 0,
+    "tov": 4,
+    "fg": "3/11",
+    "three": "2/6",
+    "ft": "0/0",
+    "plus_minus": -15,
+    "pir": 3
+   },
+   {
+    "name": "陳文宏",
+    "number": "8",
+    "starter": true,
+    "minutes": 11.8,
+    "pts": 6,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "tov": 2,
+    "fg": "2/3",
+    "three": "2/3",
+    "ft": "0/0",
+    "plus_minus": -2,
+    "pir": 3
+   },
+   {
+    "name": "吳志鍇",
+    "number": "23",
+    "starter": false,
+    "minutes": 10.8,
+    "pts": 1,
+    "reb": 2,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "tov": 1,
+    "fg": "0/0",
+    "three": "0/0",
+    "ft": "1/2",
+    "plus_minus": -3,
+    "pir": 0
+   },
+   {
+    "name": "魏芃禾",
+    "number": "5",
+    "starter": false,
+    "minutes": 1.1,
+    "pts": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "tov": 0,
+    "fg": "0/0",
+    "three": "0/0",
+    "ft": "0/0",
+    "plus_minus": 0,
+    "pir": 0
+   },
+   {
+    "name": "江均",
+    "number": "6",
+    "starter": false,
+    "minutes": 0.9,
+    "pts": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "tov": 0,
+    "fg": "0/0",
+    "three": "0/0",
+    "ft": "0/0",
+    "plus_minus": -6,
+    "pir": 0
+   },
+   {
+    "name": "吳永盛",
+    "number": "14",
+    "starter": false,
+    "minutes": 5.3,
+    "pts": 0,
+    "reb": 1,
+    "ast": 2,
+    "stl": 1,
+    "blk": 0,
+    "tov": 1,
+    "fg": "0/0",
+    "three": "0/0",
+    "ft": "0/0",
+    "plus_minus": -13,
+    "pir": 0
+   },
+   {
+    "name": "劉彥廷",
+    "number": "7",
+    "starter": false,
+    "minutes": 5.3,
+    "pts": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "tov": 0,
+    "fg": "0/1",
+    "three": "0/1",
+    "ft": "0/0",
+    "plus_minus": -1,
+    "pir": -2
+   },
+   {
+    "name": "陳冠全",
+    "number": "62",
+    "starter": false,
+    "minutes": 8.8,
+    "pts": 0,
+    "reb": 2,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "tov": 0,
+    "fg": "0/2",
+    "three": "0/1",
+    "ft": "0/0",
+    "plus_minus": 5,
+    "pir": -4
+   }
+  ],
+  "away": [
+   {
+    "name": "猛士",
+    "number": "61",
+    "starter": true,
+    "minutes": 38.0,
+    "pts": 24,
+    "reb": 6,
+    "ast": 3,
+    "stl": 4,
+    "blk": 0,
+    "tov": 3,
+    "fg": "8/15",
+    "three": "2/7",
+    "ft": "6/6",
+    "plus_minus": 22,
+    "pir": 24
+   },
+   {
+    "name": "阿巴西",
+    "number": "0",
+    "starter": true,
+    "minutes": 32.0,
+    "pts": 19,
+    "reb": 3,
+    "ast": 9,
+    "stl": 0,
+    "blk": 0,
+    "tov": 2,
+    "fg": "8/16",
+    "three": "2/5",
+    "ft": "1/2",
+    "plus_minus": 23,
+    "pir": 19
+   },
+   {
+    "name": "法拉帝",
+    "number": "20",
+    "starter": true,
+    "minutes": 26.1,
+    "pts": 15,
+    "reb": 3,
+    "ast": 1,
+    "stl": 0,
+    "blk": 2,
+    "tov": 2,
+    "fg": "5/5",
+    "three": "1/1",
+    "ft": "4/6",
+    "plus_minus": 9,
+    "pir": 12
+   },
+   {
+    "name": "魏嘉豪",
+    "number": "7",
+    "starter": true,
+    "minutes": 27.4,
+    "pts": 13,
+    "reb": 3,
+    "ast": 7,
+    "stl": 4,
+    "blk": 0,
+    "tov": 2,
+    "fg": "5/9",
+    "three": "2/4",
+    "ft": "1/2",
+    "plus_minus": 12,
+    "pir": 16
+   },
+   {
+    "name": "強斯",
+    "number": "17",
+    "starter": false,
+    "minutes": 28.6,
+    "pts": 12,
+    "reb": 6,
+    "ast": 3,
+    "stl": 1,
+    "blk": 2,
+    "tov": 1,
+    "fg": "4/9",
+    "three": "0/3",
+    "ft": "4/5",
+    "plus_minus": 10,
+    "pir": 13
+   },
+   {
+    "name": "謝亞軒",
+    "number": "10",
+    "starter": true,
+    "minutes": 25.3,
+    "pts": 10,
+    "reb": 1,
+    "ast": 2,
+    "stl": 2,
+    "blk": 0,
+    "tov": 2,
+    "fg": "4/7",
+    "three": "2/5",
+    "ft": "0/0",
+    "plus_minus": 26,
+    "pir": 8
+   },
+   {
+    "name": "簡廷兆",
+    "number": "24",
+    "starter": false,
+    "minutes": 20.8,
+    "pts": 5,
+    "reb": 1,
+    "ast": 3,
+    "stl": 1,
+    "blk": 0,
+    "tov": 1,
+    "fg": "2/3",
+    "three": "1/1",
+    "ft": "0/1",
+    "plus_minus": 7,
+    "pir": 6
+   },
+   {
+    "name": "李沛澄",
+    "number": "77",
+    "starter": false,
+    "minutes": 13.3,
+    "pts": 3,
+    "reb": 3,
+    "ast": 1,
+    "stl": 1,
+    "blk": 0,
+    "tov": 0,
+    "fg": "1/4",
+    "three": "1/3",
+    "ft": "0/0",
+    "plus_minus": 1,
+    "pir": 3
+   },
+   {
+    "name": "林任鴻",
+    "number": "12",
+    "starter": false,
+    "minutes": 14.8,
+    "pts": 2,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "tov": 0,
+    "fg": "1/1",
+    "three": "0/0",
+    "ft": "0/0",
+    "plus_minus": 3,
+    "pir": -1
+   },
+   {
+    "name": "余維豪",
+    "number": "5",
+    "starter": false,
+    "minutes": 2.3,
+    "pts": 0,
+    "reb": 1,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "tov": 0,
+    "fg": "0/0",
+    "three": "0/0",
+    "ft": "0/0",
+    "plus_minus": -1,
+    "pir": 1
+   },
+   {
+    "name": "李睿麒",
+    "number": "1",
+    "starter": false,
+    "minutes": 2.3,
+    "pts": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "tov": 0,
+    "fg": "0/1",
+    "three": "0/0",
+    "ft": "0/0",
+    "plus_minus": -1,
+    "pir": -1
+   },
+   {
+    "name": "曾信武",
+    "number": "14",
+    "starter": false,
+    "minutes": 2.3,
+    "pts": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "tov": 0,
+    "fg": "0/0",
+    "three": "0/0",
+    "ft": "0/0",
+    "plus_minus": -1,
+    "pir": -1
+   },
+   {
+    "name": "曾文鼎",
+    "number": "76",
+    "starter": false,
+    "minutes": 5.0,
+    "pts": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "tov": 0,
+    "fg": "0/1",
+    "three": "0/1",
+    "ft": "0/0",
+    "plus_minus": -9,
+    "pir": -1
+   },
+   {
+    "name": "黃泓瀚",
+    "number": "22",
+    "starter": false,
+    "minutes": 2.1,
+    "pts": 0,
+    "reb": 0,
+    "ast": 0,
+    "stl": 0,
+    "blk": 0,
+    "tov": 0,
+    "fg": "0/0",
+    "three": "0/0",
+    "ft": "0/0",
+    "plus_minus": -1,
+    "pir": -2
+   }
+  ]
+ },
+ "leaders": {
+  "home": {
+   "pts": [
+    {
+     "name": "馬利",
+     "number": "34",
+     "pts": 22
+    }
+   ],
+   "reb": [
+    {
+     "name": "馬利",
+     "number": "34",
+     "reb": 18
+    }
+   ],
+   "ast": [
+    {
+     "name": "丁聖儒",
+     "number": "2",
+     "ast": 4
+    },
+    {
+     "name": "雷蒙恩",
+     "number": "33",
+     "ast": 4
+    }
+   ]
+  },
+  "away": {
+   "pts": [
+    {
+     "name": "猛士",
+     "number": "61",
+     "pts": 24
+    }
+   ],
+   "reb": [
+    {
+     "name": "猛士",
+     "number": "61",
+     "reb": 6
+    },
+    {
+     "name": "強斯",
+     "number": "17",
+     "reb": 6
+    }
+   ],
+   "ast": [
+    {
+     "name": "阿巴西",
+     "number": "0",
+     "ast": 9
+    }
+   ]
+  }
+ },
+ "storylines": [
+  "新北中信特攻 won Q2 34-20",
+  "馬利 (臺北台新戰神) double-double: 22 pts 18 reb",
+  "猛士 (新北中信特攻) scored 24",
+  "阿巴西 (新北中信特攻) scored 10 in Q2",
+  "臺北台新戰神 shot 9/32 from three (28.1%)"
+ ],
+ "checks": {
+  "has_periods": true,
+  "final_score_known": true,
+  "periods_sum_home": true,
+  "periods_sum_away": true,
+  "box_sum_home": true,
+  "box_sum_away": true
+ },
+ "is_final": true,
+ "angles": [
+  {
+   "kind": "run",
+   "score": 6,
+   "side": "away",
+   "player": null,
+   "head": "特攻打出13比0攻勢",
+   "sub": "特攻一波 13–0 攻勢"
+  },
+  {
+   "kind": "season_reb",
+   "score": 5,
+   "side": "home",
+   "player": "馬利",
+   "head": "馬利本季新高",
+   "sub": "馬利 18 籃板，本季新高",
+   "val": 18
+  }
+ ],
+ "quarter_runs": {
+  "3": [
+   "away",
+   11
+  ],
+  "4": [
+   "home",
+   8
+  ]
+ },
+ "quarter_swings": {
+  "1": 10
+ },
+ "standings": {
+  "title": "TPBL 戰績",
+  "asof": "12/27",
+  "rows": [
+   {
+    "key": "kings",
+    "name": "國王",
+    "color": null,
+    "w": 9,
+    "l": 3,
+    "pts": 0,
+    "pct": 0.75,
+    "streak": "1連勝",
+    "last5": [
+     "W",
+     "W",
+     "W",
+     "L",
+     "W"
+    ],
+    "gb": 0.0,
+    "rank": 1
+   },
+   {
+    "key": "aquas",
+    "name": "海神",
+    "color": null,
+    "w": 8,
+    "l": 4,
+    "pts": 0,
+    "pct": 0.6666666666666666,
+    "streak": "1連敗",
+    "last5": [
+     "W",
+     "W",
+     "L",
+     "W",
+     "L"
+    ],
+    "gb": 1.0,
+    "rank": 2
+   },
+   {
+    "key": "dea",
+    "name": "特攻",
+    "color": null,
+    "w": 6,
+    "l": 6,
+    "pts": 0,
+    "pct": 0.5,
+    "streak": "2連勝",
+    "last5": [
+     "W",
+     "L",
+     "L",
+     "W",
+     "W"
+    ],
+    "gb": 3.0,
+    "rank": 3
+   },
+   {
+    "key": "lioneers",
+    "name": "攻城獅",
+    "color": null,
+    "w": 4,
+    "l": 4,
+    "pts": 0,
+    "pct": 0.5,
+    "streak": "2連敗",
+    "last5": [
+     "W",
+     "W",
+     "W",
+     "L",
+     "L"
+    ],
+    "gb": 3.0,
+    "rank": 4
+   },
+   {
+    "key": "mars",
+    "name": "戰神",
+    "color": null,
+    "w": 4,
+    "l": 7,
+    "pts": 0,
+    "pct": 0.36363636363636365,
+    "streak": "3連敗",
+    "last5": [
+     "W",
+     "W",
+     "L",
+     "L",
+     "L"
+    ],
+    "gb": 4.5,
+    "rank": 5
+   },
+   {
+    "key": "leopards",
+    "name": "雲豹",
+    "color": null,
+    "w": 4,
+    "l": 7,
+    "pts": 0,
+    "pct": 0.36363636363636365,
+    "streak": "1連敗",
+    "last5": [
+     "L",
+     "L",
+     "W",
+     "W",
+     "L"
+    ],
+    "gb": 4.5,
+    "rank": 6
+   },
+   {
+    "key": "dreamers",
+    "name": "夢想家",
+    "color": null,
+    "w": 4,
+    "l": 8,
+    "pts": 0,
+    "pct": 0.3333333333333333,
+    "streak": "2連勝",
+    "last5": [
+     "L",
+     "L",
+     "L",
+     "W",
+     "W"
+    ],
+    "gb": 5.0,
+    "rank": 7
+   }
+  ],
+  "note": "依勝率排序（勝率相同以勝場數排列）；官方名次以聯盟公布為準"
+ }
+}
