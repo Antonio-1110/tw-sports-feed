@@ -55,6 +55,11 @@ def call(method, path, **params):
     return j
 
 
+def _why(e):
+    """Error text for the public log. Network errors quote the request URL, which holds the token: name only."""
+    return type(e).__name__ if isinstance(e, requests.RequestException) else e
+
+
 def whoami():
     """Which Facebook user/Page the token belongs to and what it can reach (names only, never the token)."""
     for path, kw in (("me", {"fields": "id,name"}), ("me/accounts", {"fields": "name,instagram_business_account{username}"}),
@@ -218,7 +223,7 @@ def results():
     live = os.environ.get("IG_PUBLISH", "").strip().lower() in ("on", "true", "1", "yes")
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
     today = dt.date.today()
-    ready = []
+    ready, failed = [], []
     for f in OUT.glob("*"):
         if f.is_dir() and f.name not in done and (f / "data.json").exists():
             r_ = json.loads((f / "data.json").read_text(encoding="utf-8"))
@@ -236,27 +241,31 @@ def results():
         if (f / "CHECK_FAILED.txt").exists():           # failed the pre-publish visual check: never post it
             print("HELD (failed visual check)", f.name, "\n  " + (f / "CHECK_FAILED.txt").read_text(encoding="utf-8").strip().replace("\n", "\n  "))
             continue
-        plan = json.loads((f / "plan.json").read_text(encoding="utf-8")) if (f / "plan.json").exists() else {}
         imgs = sorted(f.glob("*.jpg"))
         if not imgs:
             print("no jpgs yet (run prepare before commit)", f.name)
             continue
         urls = [raw_url(p, sha) for p in imgs]
-        text = caption(r, plan)
-        print(f"--- {f.name} ({len(urls)} slides)\n{text}\n{urls[0]}")
-        if not live:
-            continue
         try:
+            plan = json.loads((f / "plan.json").read_text(encoding="utf-8")) if (f / "plan.json").exists() else {}
+            text = caption(r, plan)
+            print(f"--- {f.name} ({len(urls)} slides)\n{text}\n{urls[0]}")
+            if not live:
+                continue
             mid = publish_carousel(urls, text)
             print("published", f.name, mid)
             done.append(f.name)
+            pub_path.write_text(json.dumps(done, indent=1))   # at once: a later failure must not repost this one
             ids_path = STATE / "ig_media_ids.json"     # folder -> Instagram media id (for later cleanup)
             ids = json.loads(ids_path.read_text()) if ids_path.exists() else {}
             ids[f.name] = {"id": mid, "game_date": r["date"], "published": dt.datetime.now().isoformat(timespec="minutes")}
             ids_path.write_text(json.dumps(ids, ensure_ascii=False, indent=1))
-        except RuntimeError as e:
-            print("publish failed", f.name, e)   # retried next run
+        except Exception as e:  # noqa: BLE001  (one post failing must not stop the others)
+            print("publish failed", f.name, _why(e))   # retried next run
+            failed.append(f.name)
     pub_path.write_text(json.dumps(done, indent=1))
+    if failed:
+        sys.exit(f"not published: {', '.join(failed)}")
 
 
 def story_container(jpg, url):
@@ -293,7 +302,7 @@ def stories():
     live = os.environ.get("IG_PUBLISH", "").strip().lower() in ("on", "true", "1", "yes")
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, cwd=ROOT).stdout.strip()
     now = dt.datetime.now(dt.timezone(dt.timedelta(hours=8))).replace(tzinfo=None)
-    keep = []
+    keep, failed = [], []
     for d in due:
         if d["key"] in published:
             continue
@@ -310,11 +319,15 @@ def stories():
             mid = call("POST", f"{ig_user()}/media_publish", creation_id=cid)["id"]
             print("story published:", d["key"], mid, kind)
             published.append(d["key"])
-        except RuntimeError as e:
-            print("story publish failed (retried next run):", d["key"], e)
+            pub_p.write_text(json.dumps(published[-500:], indent=1))   # at once: never repost this one
+        except Exception as e:  # noqa: BLE001  (one story failing must not stop the others)
+            print("story publish failed (retried next run):", d["key"], _why(e))
             keep.append(d)
+            failed.append(d["key"])
     due_p.write_text(json.dumps(keep, ensure_ascii=False, indent=1))
     pub_p.write_text(json.dumps(published[-500:], indent=1))
+    if failed:
+        sys.exit(f"stories not published: {', '.join(failed)}")
 
 
 CLEANUP_DAYS = 28   # result posts older than this are removed from Instagram

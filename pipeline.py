@@ -10,12 +10,14 @@ Outputs are committed back to the repo:
   docs/                               GitHub Pages site: calendar files (.ics), team feeds, bio page
   state/                              what has been posted, headline history, layout rotation
 """
+import contextlib
 import datetime as dt
 import json
 import os
 import pathlib
 import shutil
 import sys
+import traceback
 
 ROOT = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "tpbl"))
@@ -40,47 +42,62 @@ def save(name, obj):
     (STATE / name).write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
+FAILED = []   # what broke in this results pass; the pass still finishes, then exits 1 so the run shows red
+
+
+@contextlib.contextmanager
+def contained(what):
+    """One game (or league site) that breaks is reported and left for the next pass; the rest still post."""
+    try:
+        yield
+    except Exception:  # noqa: BLE001
+        print("FAILED", what)
+        traceback.print_exc()
+        FAILED.append(what)
+
+
+def render_result(r, key, posted):
+    """Render one result into outputs/results/<slug>/ and record it at once, so a later failure can't undo it.
+    If rendering breaks, the folder is removed: publish.py must never see half a carousel."""
+    import render  # noqa: E402  (imports playwright)
+    folder = OUT / "results" / naming.result_slug(r)
+    folder.mkdir(parents=True, exist_ok=True)
+    try:
+        (folder / "data.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
+        os.chdir(ROOT / "render")  # headline history lives next to the renderer
+        paths = render.render(str(folder / "data.json"), str(folder), layout="auto")   # cover style rotates (render.pick_style)
+    except BaseException:
+        shutil.rmtree(folder, ignore_errors=True)
+        raise
+    finally:
+        os.chdir(ROOT)
+    posted.append(key)
+    save("posted_results.json", posted)
+    return len(paths)
+
+
+def add_standings(r, table):
+    """The league table is an extra slide: without it the result still posts."""
+    try:
+        r["standings"] = table()
+    except Exception as e:  # noqa: BLE001
+        print("standings failed, posting without the table:", r.get("game_id"), repr(e))
+
+
 def run_results(lookback_days=None):
     # LOOKBACK_DAYS widens the window for a manual backfill of missed games (default 2 days)
     lookback_days = lookback_days if lookback_days is not None else int(os.environ.get("LOOKBACK_DAYS") or 2)
-    import render  # noqa: E402  (imports playwright)
-    run_history()  # keep the history database current before writing headlines
+    FAILED.clear()
+    with contained("tpbl history"):
+        run_history()  # keep the history database current before writing headlines
     posted = load("posted_results.json", [])
     rotation = load("layout_rotation.json", {"n": 0})
-    games = tpbl.season_games()
     today = dt.datetime.now(tpbl.TZ).date()
     new = []
-    for g in games:
-        d = dt.date.fromisoformat(g["game_date"])
-        if g["status"] != "COMPLETED" or g["id"] in posted or (today - d).days > lookback_days:
-            continue
-        try:
-            r = tpbl.fetch_result(g["id"])
-        except tpbl.FetchError as e:
-            print("skip", g["id"], e)
-            continue
-        if not r["is_final"]:
-            # box score not complete yet (the site updates late) -> try again next run
-            print("not final yet", g["id"], [k for k, v in r["checks"].items() if not v])
-            continue
-        add_history(r, g["id"])
-        try:
-            r["standings"] = tpbl_standings(g["id"])
-        except Exception as e:  # noqa: BLE001
-            print("standings failed", e)
-        folder = OUT / "results" / naming.result_slug(r)
-        folder.mkdir(parents=True, exist_ok=True)
-        (folder / "data.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
-        layout = "auto"            # cover style rotates (render.pick_style)
-        os.chdir(ROOT / "render")  # headline history lives next to the renderer
-        paths = render.render(str(folder / "data.json"), str(folder), layout=layout)
-        os.chdir(ROOT)
-        rotation["n"] += 1
-        posted.append(g["id"])
-        new.append((g["id"], layout, len(paths)))
-    new += run_plg_results(posted, rotation, today, lookback_days)
-    new += run_tpvl_results(posted, today, lookback_days)
-    new += run_tvl_results(posted, today, lookback_days)
+    for name, league in (("tpbl", run_tpbl_results), ("plg", run_plg_results),
+                         ("tpvl", run_tpvl_results), ("tvl", run_tvl_results)):
+        with contained(f"{name} schedule"):
+            league(new, posted, rotation, today, lookback_days)
     prune_outputs()
     write_schedule_cache()
     save("posted_results.json", posted)
@@ -89,120 +106,90 @@ def run_results(lookback_days=None):
     if hist.exists():
         shutil.copy(hist, STATE / "headline_history.json")
     print("new result posts:", new or "none")
+    if FAILED:
+        sys.exit(f"results: {len(FAILED)} problem(s), everything else went through: {', '.join(FAILED)}")
 
 
-def run_plg_results(posted, rotation, today, lookback_days):
+def run_tpbl_results(new, posted, rotation, today, lookback_days):
+    for g in tpbl.season_games():
+        d = dt.date.fromisoformat(g["game_date"])
+        if g["status"] != "COMPLETED" or g["id"] in posted or (today - d).days > lookback_days:
+            continue
+        with contained(f"tpbl-{g['id']}"):
+            try:
+                r = tpbl.fetch_result(g["id"])
+            except tpbl.FetchError as e:
+                print("skip", g["id"], e)
+                continue
+            if not r["is_final"]:
+                # box score not complete yet (the site updates late) -> try again next run
+                print("not final yet", g["id"], [k for k, v in r["checks"].items() if not v])
+                continue
+            add_history(r, g["id"])
+            add_standings(r, lambda: tpbl_standings(g["id"]))
+            n = render_result(r, g["id"], posted)
+            rotation["n"] += 1
+            new.append((g["id"], n))
+
+
+def run_plg_results(new, posted, rotation, today, lookback_days):
     """PLG result carousels, same renderer (PLG ids are stored as "plg-<id>" in posted_results)."""
-    import render  # noqa: E402
-    sys.path.insert(0, str(ROOT / "sources"))
     import plg, plg_adapter  # noqa: E401,E402
-    new = []
-    try:
-        sched = plg.schedule()
-    except Exception as e:  # noqa: BLE001
-        print("plg schedule failed", e)
-        return new
+    sched = plg.schedule()
     for g in sched:
         key = f"plg-{g['id']}"
         if g["status"] != "COMPLETED" or key in posted or (today - dt.date.fromisoformat(g["date"])).days > lookback_days:
             continue
-        try:
+        with contained(key):
             res = plg.result(g["id"])
-        except Exception as e:  # noqa: BLE001
-            print("skip", key, e)
-            continue
-        if not res["is_final"]:
-            print("not final yet", key, res["checks"])
-            continue
-        r = plg_adapter.to_result(res, g, sched)
-        r["standings"] = plg_standings(sched, g)
-        folder = OUT / "results" / naming.result_slug(r)
-        folder.mkdir(parents=True, exist_ok=True)
-        (folder / "data.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
-        layout = "auto"            # cover style rotates (render.pick_style)
-        os.chdir(ROOT / "render")
-        paths = render.render(str(folder / "data.json"), str(folder), layout=layout)
-        os.chdir(ROOT)
-        rotation["n"] += 1
-        posted.append(key)
-        new.append((key, layout, len(paths)))
-    return new
+            if not res["is_final"]:
+                print("not final yet", key, res["checks"])
+                continue
+            r = plg_adapter.to_result(res, g, sched)
+            add_standings(r, lambda: plg_standings(sched, g))
+            n = render_result(r, key, posted)
+            rotation["n"] += 1
+            new.append((key, n))
 
 
-def run_tpvl_results(posted, today, lookback_days):
+def run_tpvl_results(new, posted, rotation, today, lookback_days):
     """TPVL volleyball result carousels (ids stored as "tpvl-<slug>" in posted_results)."""
-    import render  # noqa: E402
-    sys.path.insert(0, str(ROOT / "sources"))
     import tpvl, tpvl_adapter  # noqa: E401,E402
-    new = []
-    try:
-        sched = tpvl.schedule()
-    except Exception as e:  # noqa: BLE001
-        print("tpvl schedule failed", e)
-        return new
+    sched = tpvl.schedule()
     for m in sched:
         key = f"tpvl-{m['slug']}"
         if m["status"] != "final" or key in posted:
             continue
-        if (today - dt.date.fromisoformat(m["start_time"][:10])).days > lookback_days:
-            continue
-        try:
+        with contained(key):
+            if (today - dt.date.fromisoformat(m["start_time"][:10])).days > lookback_days:
+                continue
             res = tpvl.match(m["slug"])
-        except Exception as e:  # noqa: BLE001
-            print("skip", key, e)
-            continue
-        r = tpvl_adapter.to_result(res, m, sched)
-        r["standings"] = tpvl_standings(sched, m)
-        if not r["is_final"]:
-            print("not final yet", key, r["checks"])
-            continue
-        folder = OUT / "results" / naming.result_slug(r)
-        folder.mkdir(parents=True, exist_ok=True)
-        (folder / "data.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
-        os.chdir(ROOT / "render")
-        paths = render.render(str(folder / "data.json"), str(folder))
-        os.chdir(ROOT)
-        posted.append(key)
-        new.append((key, "split", len(paths)))
-    return new
+            r = tpvl_adapter.to_result(res, m, sched)
+            if not r["is_final"]:   # also when the schedule says final but has no set score yet
+                print("not final yet", key, r["checks"])
+                continue
+            add_standings(r, lambda: tpvl_standings(sched, m))
+            new.append((key, render_result(r, key, posted)))
 
 
-def run_tvl_results(posted, today, lookback_days):
+def run_tvl_results(new, posted, rotation, today, lookback_days):
     """TVL 企業排球聯賽 (men + women) result carousels; ids stored as "tvl-<gender>-<id>"."""
-    import render  # noqa: E402
-    sys.path.insert(0, str(ROOT / "sources"))
     import tvl, tvl_adapter  # noqa: E401,E402
-    new = []
-    try:
-        everything = tvl.schedule("all")          # /schedule-mix: men + women in one request
-    except Exception as e:  # noqa: BLE001
-        print("tvl schedule failed", e)
-        return new
+    everything = tvl.schedule("all")          # /schedule-mix: men + women in one request
     for gender in ("men", "women"):
         sched = [g for g in everything if g["gender"] == gender]
         for g in sched:
             key = f"tvl-{gender}-{g['id']}"
             if g["status"] != "final" or key in posted or (today - dt.date.fromisoformat(g["date"])).days > lookback_days:
                 continue
-            try:
+            with contained(key):
                 res = tvl.match(g["id"], gender)
-            except Exception as e:  # noqa: BLE001
-                print("skip", key, e)
-                continue
-            r = tvl_adapter.to_result(res, g, sched)
-            r["standings"] = tvl_standings(sched, g, gender)
-            if not r["is_final"]:
-                print("not final yet", key, r["checks"])
-                continue
-            folder = OUT / "results" / naming.result_slug(r)
-            folder.mkdir(parents=True, exist_ok=True)
-            (folder / "data.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
-            os.chdir(ROOT / "render")
-            paths = render.render(str(folder / "data.json"), str(folder))
-            os.chdir(ROOT)
-            posted.append(key)
-            new.append((key, "split", len(paths)))
-    return new
+                r = tvl_adapter.to_result(res, g, sched)
+                if not r["is_final"]:
+                    print("not final yet", key, r["checks"])
+                    continue
+                add_standings(r, lambda: tvl_standings(sched, g, gender))
+                new.append((key, render_result(r, key, posted)))
 
 
 BASKET_NOTE = "依勝率排序（勝率相同以勝場數排列）；官方名次以聯盟公布為準"
