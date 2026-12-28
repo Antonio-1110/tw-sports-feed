@@ -1,0 +1,321 @@
+[
+ {
+  "game_id": 27582,
+  "date": "2026-12-30",
+  "time": "19:00",
+  "weekday": "(三)",
+  "venue": "和平籃球館",
+  "status": "NOT_STARTED",
+  "is_live": false,
+  "home": {
+   "id": 8,
+   "name": "臺北台新戰神",
+   "key": "mars",
+   "name_en": "Taipei Taishin Mars",
+   "logo": "https://assets.tpbl.basketball/logos/mars.webp"
+  },
+  "away": {
+   "id": 4,
+   "name": "新竹御嵿攻城獅",
+   "key": "lioneers",
+   "name_en": "Hsinchu Lioneers",
+   "logo": "https://assets.tpbl.basketball/logos/lioneers.webp"
+  },
+  "home_score": null,
+  "away_score": null,
+  "live_stream_url": null,
+  "ticket_url": "https://reurl.cc/NOolYe",
+  "form": {
+   "home": {
+    "wins": 4,
+    "losses": 7,
+    "streak_type": "L",
+    "streak": 3,
+    "last5": "WWLLL"
+   },
+   "away": {
+    "wins": 4,
+    "losses": 4,
+    "streak_type": "L",
+    "streak": 2,
+    "last5": "WWWLL"
+   }
+  },
+  "h2h": [
+   {
+    "date": "2026-12-05",
+    "winner": "lioneers",
+    "winner_pts": 96,
+    "loser": "mars",
+    "loser_pts": 92
+   }
+  ]
+ },
+ {
+  "game_id": 27583,
+  "date": "2027-01-02",
+  "time": "14:30",
+  "weekday": "(六)",
+  "venue": "高雄巨蛋",
+  "status": "NOT_STARTED",
+  "is_live": false,
+  "home": {
+   "id": 2,
+   "name": "高雄全家海神",
+   "key": "aquas",
+   "name_en": "Kaohsiung Aquas",
+   "logo": "https://assets.tpbl.basketball/logos/aquas.webp"
+  },
+  "away": {
+   "id": 7,
+   "name": "新北國王",
+   "key": "kings",
+   "name_en": "New Taipei Kings",
+   "logo": "https://assets.tpbl.basketball/logos/kings.webp"
+  },
+  "home_score": null,
+  "away_score": null,
+  "live_stream_url": null,
+  "ticket_url": "https://www.famiticket.com.tw/Home/Activity/Info/MABvAE4ALwBxAEkAcQB3ADkAawB0AHUASgBlAGwAZwA3AGkAOQBsAEwAQQBmAFQAVgBrAHQAegBpAEQARQBFAFUAawBFADgAbgBUAGEAcwA1AE8AOAA9AA2",
+  "form": {
+   "home": {
+    "wins": 8,
+    "losses": 4,
+    "streak_type": "L",
+    "streak": 1,
+    "last5": "WWLWL"
+   },
+   "away": {
+    "wins": 9,
+    "losses": 3,
+    "streak_type": "W",
+    "streak": 1,
+    "last5": "WWWLW"
+   }
+  },
+  "h2h": [
+   {
+    "date": "2026-12-19",
+    "winner": "kings",
+    "winner_pts": 118,
+    "loser": "aquas",
+    "loser_pts": 113
+   }
+  ]
+ },
+ {
+  "game_id": 27584,
+  "date": "2027-01-02",
+  "time": "17:00",
+  "weekday": "(六)",
+  "venue": "新莊體育館",
+  "status": "NOT_STARTED",
+  "is_live": false,
+  "home": {
+   "id": 6,
+   "name": "新北中信特攻",
+   "key": "dea",
+   "name_en": "New Taipei CTBC DEA",
+   "logo": "https://assets.tpbl.basketball/logos/dea.webp"
+  },
+  "away": {
+   "id": 3,
+   "name": "福爾摩沙夢想家",
+   "key": "dreamers",
+   "name_en": "Formosa Dreamers",
+   "logo": "https://assets.tpbl.basketball/logos/dreamers.webp"
+  },
+  "home_score": null,
+  "away_score": null,
+  "live_stream_url": null,
+  "ticket_url": "https://tix.ctbcsports.com/DEA/UTK0101_",
+  "form": {
+   "home": {
+    "wins": 6,
+    "losses": 6,
+    "streak_type": "W",
+    "streak": 2,
+    "last5": "WLLWW"
+   },
+   "away": {
+    "wins": 4,
+    "losses": 8,
+    "streak_type": "W",
+    "streak": 2,
+    "last5": "LLLWW"
+   }
+  },
+  "h2h": [
+   {
+    "date": "2026-11-22",
+    "winner": "dea",
+    "winner_pts": 115,
+    "loser": "dreamers",
+    "loser_pts": 98
+   }
+  ]
+ },
+ {
+  "game_id": 27585,
+  "date": "2027-01-03",
+  "time": "14:30",
+  "weekday": "(日)",
+  "venue": "高雄巨蛋",
+  "status": "NOT_STARTED",
+  "is_live": false,
+  "home": {
+   "id": 2,
+   "name": "高雄全家海神",
+   "key": "aquas",
+   "name_en": "Kaohsiung Aquas",
+   "logo": "https://assets.tpbl.basketball/logos/aquas.webp"
+  },
+  "away": {
+   "id": 8,
+   "name": "臺北台新戰神",
+   "key": "mars",
+   "name_en": "Taipei Taishin Mars",
+   "logo": "https://assets.tpbl.basketball/logos/mars.webp"
+  },
+  "home_score": null,
+  "away_score": null,
+  "live_stream_url": null,
+  "ticket_url": "https://www.famiticket.com.tw/Home/Activity/Info/MABvAE4ALwBxAEkAcQB3ADkAawB0AHUASgBlAGwAZwA3AGkAOQBsAEwAQQBmAFQAVgBrAHQAegBpAEQARQBFAFUAawBFADgAbgBUAGEAcwA1AE8AOAA9AA2",
+  "form": {
+   "home": {
+    "wins": 8,
+    "losses": 4,
+    "streak_type": "L",
+    "streak": 1,
+    "last5": "WWLWL"
+   },
+   "away": {
+    "wins": 4,
+    "losses": 7,
+    "streak_type": "L",
+    "streak": 3,
+    "last5": "WWLLL"
+   }
+  },
+  "h2h": [
+   {
+    "date": "2026-10-31",
+    "winner": "aquas",
+    "winner_pts": 132,
+    "loser": "mars",
+    "loser_pts": 121
+   }
+  ]
+ },
+ {
+  "game_id": 27586,
+  "date": "2027-01-03",
+  "time": "17:00",
+  "weekday": "(日)",
+  "venue": "新莊體育館",
+  "status": "NOT_STARTED",
+  "is_live": false,
+  "home": {
+   "id": 6,
+   "name": "新北中信特攻",
+   "key": "dea",
+   "name_en": "New Taipei CTBC DEA",
+   "logo": "https://assets.tpbl.basketball/logos/dea.webp"
+  },
+  "away": {
+   "id": 4,
+   "name": "新竹御嵿攻城獅",
+   "key": "lioneers",
+   "name_en": "Hsinchu Lioneers",
+   "logo": "https://assets.tpbl.basketball/logos/lioneers.webp"
+  },
+  "home_score": null,
+  "away_score": null,
+  "live_stream_url": null,
+  "ticket_url": "https://tix.ctbcsports.com/DEA/UTK0101_",
+  "form": {
+   "home": {
+    "wins": 6,
+    "losses": 6,
+    "streak_type": "W",
+    "streak": 2,
+    "last5": "WLLWW"
+   },
+   "away": {
+    "wins": 4,
+    "losses": 4,
+    "streak_type": "L",
+    "streak": 2,
+    "last5": "WWWLL"
+   }
+  },
+  "h2h": [
+   {
+    "date": "2026-12-06",
+    "winner": "lioneers",
+    "winner_pts": 87,
+    "loser": "dea",
+    "loser_pts": 78
+   }
+  ]
+ },
+ {
+  "game_id": 27587,
+  "date": "2027-01-06",
+  "time": "19:00",
+  "weekday": "(三)",
+  "venue": "新竹縣體育館",
+  "status": "NOT_STARTED",
+  "is_live": false,
+  "home": {
+   "id": 4,
+   "name": "新竹御嵿攻城獅",
+   "key": "lioneers",
+   "name_en": "Hsinchu Lioneers",
+   "logo": "https://assets.tpbl.basketball/logos/lioneers.webp"
+  },
+  "away": {
+   "id": 7,
+   "name": "新北國王",
+   "key": "kings",
+   "name_en": "New Taipei Kings",
+   "logo": "https://assets.tpbl.basketball/logos/kings.webp"
+  },
+  "home_score": null,
+  "away_score": null,
+  "live_stream_url": null,
+  "ticket_url": "https://tixcraft.com/activity/detail/26_lioneers",
+  "form": {
+   "home": {
+    "wins": 4,
+    "losses": 4,
+    "streak_type": "L",
+    "streak": 2,
+    "last5": "WWWLL"
+   },
+   "away": {
+    "wins": 9,
+    "losses": 3,
+    "streak_type": "W",
+    "streak": 1,
+    "last5": "WWWLW"
+   }
+  },
+  "h2h": [
+   {
+    "date": "2026-11-01",
+    "winner": "lioneers",
+    "winner_pts": 95,
+    "loser": "kings",
+    "loser_pts": 93
+   },
+   {
+    "date": "2026-12-20",
+    "winner": "kings",
+    "winner_pts": 92,
+    "loser": "lioneers",
+    "loser_pts": 81
+   }
+  ]
+ }
+]
