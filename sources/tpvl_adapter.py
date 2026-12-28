@@ -27,6 +27,8 @@ def form(schedule, slug, before):
     for m in schedule:
         if m["status"] != "final" or m["start_time"] >= before or slug not in (m["home"], m["away"]):
             continue
+        if None in (m["home_sets"], m["away_sets"]):
+            continue   # marked final before the site filled in the score: not a loss for both teams
         side = "home" if m["home"] == slug else "away"
         won = (m[f"{side}_sets"] or 0) > (m[f"{'away' if side == 'home' else 'home'}_sets"] or 0)
         w, l = w + won, l + (not won)

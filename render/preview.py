@@ -348,23 +348,27 @@ def _render(due, items, now, out_dir, Image):
         b = pw.chromium.launch(executable_path=os.environ.get("CHROME_PATH", "/usr/bin/google-chrome"), args=["--no-sandbox"])
         pg = b.new_page(viewport={"width": 1080, "height": 1920})
         for g, _ in due:
-            body = story_html(g, items, now, asof=now)
-            doc = f"<html><head><meta charset=utf-8><style>{CSS}body{{height:1920px}}</style></head><body>{body}</body></html>"
-            pg.set_content(doc)
-            pg.wait_for_timeout(150)
-            png = out_dir / f"{cal.ics_name(g)[:-4]}.png"
-            pg.screenshot(path=str(png))
-            jpg = png.with_suffix(".jpg")
-            Image.open(png).convert("RGB").save(jpg, quality=92)
-            png.unlink()
-            mp4 = png.with_suffix(".mp4")
-            mp4.unlink(missing_ok=True)
-            if video:
-                try:
-                    motion.film(pg, doc, mp4, size=(1080, 1920), loop=False)
-                except Exception as e:  # noqa: BLE001  the still story must go out even if filming fails
-                    mp4.unlink(missing_ok=True)
-                    print("story video failed, the still will be posted:", jpg.stem, str(e)[:200])
+            try:
+                body = story_html(g, items, now, asof=now)
+                doc = f"<html><head><meta charset=utf-8><style>{CSS}body{{height:1920px}}</style></head><body>{body}</body></html>"
+                pg.set_content(doc)
+                pg.wait_for_timeout(150)
+                png = out_dir / f"{cal.ics_name(g)[:-4]}.png"
+                pg.screenshot(path=str(png))
+                jpg = png.with_suffix(".jpg")
+                Image.open(png).convert("RGB").save(jpg, quality=92)
+                png.unlink()
+                mp4 = png.with_suffix(".mp4")
+                mp4.unlink(missing_ok=True)
+                if video:
+                    try:
+                        motion.film(pg, doc, mp4, size=(1080, 1920), loop=False)
+                    except Exception as e:  # noqa: BLE001  the still story must go out even if filming fails
+                        mp4.unlink(missing_ok=True)
+                        print("story video failed, the still will be posted:", jpg.stem, str(e)[:200])
+            except Exception as e:  # noqa: BLE001  one bad story must not stop the others
+                print("story failed (retried next run):", g["game_id"], repr(e)[:300])
+                continue
             done.append((g, jpg))
         b.close()
     return done
