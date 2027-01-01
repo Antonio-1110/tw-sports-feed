@@ -1,17 +1,5 @@
 [
  {
-  "game_id": 27568,
-  "phrases": [
-   "主場逆轉勝",
-   "互有來回",
-   "扛起",
-   "莫騰出手精準",
-   "逆轉超前"
-  ],
-  "style": "led",
-  "league": "tpbl"
- },
- {
   "game_id": 27569,
   "phrases": [
    "互有攻守",
@@ -736,5 +724,17 @@
   ],
   "style": "typo",
   "league": "tvl-women"
+ },
+ {
+  "game_id": 27582,
+  "phrases": [
+   "反超",
+   "完成大逆轉",
+   "小幅領先",
+   "終止三連敗",
+   "馬利出手精準"
+  ],
+  "style": "ticket",
+  "league": "tpbl"
  }
 ]
