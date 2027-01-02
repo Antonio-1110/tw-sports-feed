@@ -33,10 +33,13 @@ STICKER_LINK = "page"  # Instagram's in-app browser hangs on .ics files, so stic
 
 LEAGUE_LABEL = {"tpbl": "TPBL 例行賽", "plg": "PLG 例行賽", "tpvl": "TPVL 例行賽",
                 "tvl-men": "企業排球聯賽 男子組", "tvl-women": "企業排球聯賽 女子組"}
+PLG_PHASE_LABEL = {"playin": "PLG 季後挑戰賽", "playoffs": "PLG 季後賽", "finals": "PLG 總冠軍賽"}
 
 
 def league_label(g):
     league = g.get("league", "tpbl")
+    if league == "plg" and g.get("phase") in PLG_PHASE_LABEL:
+        return PLG_PHASE_LABEL[g["phase"]]
     if g.get("phase") not in (None, "regular"):      # TPVL playoffs: no "例行賽"
         return league.upper()
     return LEAGUE_LABEL.get(league, "例行賽")

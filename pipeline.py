@@ -328,44 +328,47 @@ def prune_outputs(keep_days=KEEP_DAYS):
 
 
 def write_schedule_cache():
-    """Tip-off times of recent and upcoming games for gate.py (decides when results runs are needed)."""
+    """Tip-off times of recent and upcoming games for gate.py (decides when results runs are needed).
+    A league whose site can't be read keeps the games already cached, and the run is marked failed:
+    the home server plans its runs from this file."""
     now = dt.datetime.now(tpbl.TZ).replace(tzinfo=None)
     keep = lambda start: start >= now - dt.timedelta(days=3)  # noqa: E731
-    cache = []
-    try:
+    sys.path.insert(0, str(ROOT / "sources"))
+    previous = load("schedule_cache.json", [])
+
+    def tpbl_games():
         for g in tpbl.season_games():
-            start = dt.datetime.fromisoformat(g["gamed_at"])
-            if keep(start):
-                cache.append({"key": str(g["id"]), "id": g["id"], "league": "tpbl", "start": start.isoformat(timespec="minutes")})
-    except Exception as e:  # noqa: BLE001
-        print("tpbl schedule for cache failed", e)
-    try:
-        sys.path.insert(0, str(ROOT / "sources"))
+            yield str(g["id"]), g["id"], g["gamed_at"]
+
+    def plg_games():
         import plg  # noqa: E402
         for g in plg.schedule():
-            start = dt.datetime.fromisoformat(f"{g['date']}T{g['time']}")
-            if keep(start):
-                cache.append({"key": f"plg-{g['id']}", "id": g["id"], "league": "plg", "start": start.isoformat(timespec="minutes")})
-    except Exception as e:  # noqa: BLE001
-        print("plg schedule for cache failed", e)
-    try:
+            yield f"plg-{g['id']}", g["id"], f"{g['date']}T{g['time']}"
+
+    def tpvl_games():
         import tpvl  # noqa: E402
         for m in tpvl.schedule():
-            start = dt.datetime.fromisoformat(m["start_time"])
-            if keep(start):
-                cache.append({"key": f"tpvl-{m['slug']}", "id": m["slug"], "league": "tpvl", "start": start.isoformat(timespec="minutes")})
-    except Exception as e:  # noqa: BLE001
-        print("tpvl schedule for cache failed", e)
-    try:
+            yield f"tpvl-{m['slug']}", m["slug"], m["start_time"]
+
+    def tvl_games():
         import tvl  # noqa: E402
         for g in tvl.schedule("all"):
-            if not g["time"]:
-                continue
-            start = dt.datetime.fromisoformat(f"{g['date']}T{g['time']}")
-            if keep(start):
-                cache.append({"key": f"tvl-{g['gender']}-{g['id']}", "id": g["id"], "league": "tvl", "start": start.isoformat(timespec="minutes")})
-    except Exception as e:  # noqa: BLE001
-        print("tvl schedule for cache failed", e)
+            yield f"tvl-{g['gender']}-{g['id']}", g["id"], g["time"] and f"{g['date']}T{g['time']}"
+
+    cache = []
+    for league, games in (("tpbl", tpbl_games), ("plg", plg_games), ("tpvl", tpvl_games), ("tvl", tvl_games)):
+        old = [e for e in previous if e["league"] == league and keep(dt.datetime.fromisoformat(e["start"]))]
+        found = old
+        with contained(f"{league} schedule cache"):
+            listed = list(games())
+            # an error page served as 200 parses to nothing
+            if not listed and any(dt.datetime.fromisoformat(e["start"]) > now for e in old):
+                raise RuntimeError(f"{league} lists no games at all, but upcoming ones were cached")
+            found = []
+            for key, gid, when in listed:
+                if when and keep(start := dt.datetime.fromisoformat(when)):
+                    found.append({"key": key, "id": gid, "league": league, "start": start.isoformat(timespec="minutes")})
+        cache += found
     if cache:
         save("schedule_cache.json", sorted(cache, key=lambda x: x["start"]))
         print("schedule cache:", len(cache), "games")
@@ -417,6 +420,7 @@ def run_storypub():
         items += plg_adapter.preview_items(plg.schedule(), now, 2)
     except Exception as e:  # noqa: BLE001
         print("plg story data failed:", e)
+        FAILED.append("plg story data")   # the other leagues' stories still go out
     try:
         import tpvl, volley_preview  # noqa: E401,E402
         items += volley_preview.tpvl_items(tpvl.schedule(), now, 2)
@@ -486,3 +490,5 @@ if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "results"
     {"results": run_results, "stories": run_stories, "storypub": run_storypub,
      "history": lambda: run_history(full=True), "leagues": run_leagues, "igcheck": lambda: None, "cache": write_schedule_cache, "archive": run_archive, "prune": prune_outputs, "plghistory": lambda: __import__("plg_history").sync(full=True)}[cmd]()
+    if FAILED:   # "results" has already exited this way; this covers the other jobs
+        sys.exit(f"{cmd}: {len(FAILED)} problem(s): {', '.join(FAILED)}")

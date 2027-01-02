@@ -1,7 +1,8 @@
 """
 P. LEAGUE+ (PLG) scraper.  Site: pleagueofficial.com (server-rendered HTML + two JSON/HTML APIs)
 
-  schedule()          -> list of games from /schedule-regular-season (id, date, time, teams, scores, venue, attendance)
+  schedule()          -> list of games from the regular-season, play-in, playoffs and finals pages
+                         (id, phase, date, time, teams, scores, venue, attendance). Raises if the site is down.
   box(game_id, tab)   -> /api/boxscore.preciser.php  tab = total | q1 | q2 | q3 | q4 | ot1 | ot2
   result(game_id)     -> normalized result: quarter scores, team totals, players (total + per quarter)
   pbp_uuid(game_id)   -> uuid for /api/playbyplay.php (returns an HTML table)
@@ -19,7 +20,7 @@ BASE = "https://pleagueofficial.com"
 S = requests.Session()
 S.headers.update({"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36",
                   "Accept-Language": "zh-TW,zh;q=0.9"})
-PAGES = {"regular": "/schedule-regular-season", "playoffs": "/schedule-playoffs", "finals": "/schedule-finals"}
+PAGES = {"regular": "/schedule-regular-season", "playin": "/schedule-play-in", "playoffs": "/schedule-playoffs", "finals": "/schedule-finals"}
 TEAM_KEY = {"勇士": "braves", "領航猿": "pilots", "獵鷹": "ghosthawks", "洋基工程": "yankey", "鋼鐵人": "steelers", "攻城獅": "lioneers"}
 
 
@@ -35,14 +36,19 @@ def get(path, **kw):
             time.sleep(2 * (i + 1))
 
 
-def _season_year(month):
-    """PLG seasons run Oct-May; the page shows MM/DD only."""
+def _season_start():
+    """PLG seasons run from autumn into June of the next year."""
     today = dt.date.today()
-    start = today.year if today.month >= 7 else today.year - 1
+    return today.year if today.month >= 7 else today.year - 1
+
+
+def _season_year(month, start=None):
+    """The page shows MM/DD only."""
+    start = _season_start() if start is None else start
     return start if month >= 7 else start + 1
 
 
-def parse_schedule(html, phase="regular"):
+def parse_schedule(html, phase="regular", season_start=None):
     soup = BeautifulSoup(html, "html.parser")
     games = []
     for row in soup.select("div.match_row"):
@@ -50,10 +56,17 @@ def parse_schedule(html, phase="regular"):
         if not link:
             continue
         gid = int(link["href"].split("/")[-1])
-        dt_box = row.select_one(".match_row_datetime")
-        md = dt_box.find("h5").get_text(strip=True)
-        tm = dt_box.find("h6").get_text(strip=True)
-        m, d = map(int, md.split("/"))
+        try:
+            dt_box = row.select_one(".match_row_datetime")
+            md = dt_box.find("h5").get_text(strip=True)
+            tm = dt_box.find("h6").get_text(strip=True)
+            m, d = map(int, md.split("/"))
+            if phase != "regular":
+                dt.time.fromisoformat(tm)
+        except (AttributeError, ValueError):
+            if phase == "regular":
+                raise
+            continue          # a playoff slot with no date or time yet
         names = [s.get_text(strip=True) for s in row.select("span.PC_only.fs14")]
         en = [s.get_text(strip=True) for s in row.select("span.fs12.PC_only")]
         scores = [h.get_text(strip=True) for h in row.select("h6.PC_only.ff8bit")]
@@ -64,7 +77,7 @@ def parse_schedule(html, phase="regular"):
         sc = [int(x) if x.isdigit() else None for x in scores] + [None, None]
         games.append({
             "id": gid, "phase": phase,
-            "date": dt.date(_season_year(m), m, d).isoformat(), "time": tm,
+            "date": dt.date(_season_year(m, season_start), m, d).isoformat(), "time": tm,
             "code": info[0].get_text(strip=True) if info else None,
             "venue": info[1].get_text(strip=True) if len(info) > 1 else None,
             "away": names[0] if names else None, "home": names[1] if len(names) > 1 else None,
@@ -77,13 +90,21 @@ def parse_schedule(html, phase="regular"):
     return games
 
 
-def schedule(phases=("regular",)):
+def schedule(phases=tuple(PAGES)):
+    """Network and server errors are raised: a site that is down must not look like "no games".
+    A playoff page that is missing (404) or lists nothing is normal outside the playoffs."""
     out = []
+    start = _season_start()
     for ph in phases:
+        # playoff pages are asked for by season, so last season's games can't be taken for this one's
+        path = PAGES[ph] if ph == "regular" else f"{PAGES[ph]}/{start}-{(start + 1) % 100:02d}"
         try:
-            out += parse_schedule(get(PAGES[ph]).text, ph)
-        except requests.RequestException:
-            pass
+            html = get(path).text
+        except requests.HTTPError as e:
+            if ph != "regular" and e.response is not None and e.response.status_code == 404:
+                continue
+            raise
+        out += parse_schedule(html, ph, None if ph == "regular" else start)
     return sorted(out, key=lambda g: (g["date"], g["time"]))
 
 
