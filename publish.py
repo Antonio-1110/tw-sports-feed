@@ -4,6 +4,7 @@ Publish result carousels to Instagram (Instagram API, Unified login, system-user
   python publish.py check      -> verify the token + account, show the publishing quota (no posting)
   python publish.py results    -> publish result folders not yet published (only when IG_PUBLISH=on;
                                   otherwise a dry run that prints the caption and image URLs)
+  python publish.py token      -> exit 1 when the token's access is about to run out
 
 Images are served from raw.githubusercontent.com at the pushed commit, so this runs AFTER the
 outputs are committed and pushed. Instagram needs JPEG, so render step slides are converted here.
@@ -15,6 +16,7 @@ import datetime as dt
 import json
 import os
 import pathlib
+import re
 import subprocess
 import sys
 import time
@@ -26,7 +28,9 @@ STATE = ROOT / "state"
 OUT = ROOT / "outputs" / "results"
 API = "https://graph.facebook.com/v23.0"
 UPLOAD = "https://rupload.facebook.com/ig-api-upload/v23.0"
-MAX_AGE_DAYS = 2          # never post a result older than this
+MAX_AGE_DAYS = 2          # a normal run never posts a result older than this
+CATCHUP_DAYS = 4          # the daily catch-up looks back this far (scripts/run_job.sh), so keep failed posts that long
+TOKEN_WARN_DAYS = 14      # turn the run red when token access ends within this many days
 HASHTAG_MAX = 5
 
 
@@ -196,6 +200,20 @@ def prepare():
 HOLD_HOURS = 4   # a later game waits at most this long after an earlier game's tip-off
 
 
+def _signature(text):
+    """(final-score line, game date) of a result caption: what identifies a game among the account's posts."""
+    lines = [x.strip() for x in (text or "").split("\n")]
+    score = next((x for x in lines if x.endswith("（終場）")), None)
+    date = next((x[:10] for x in lines if re.match(r"\d{4}/\d{2}/\d{2}", x)), None)
+    return (score, date) if score and date else None
+
+
+def live_results():
+    """{signature: media} of the account's recent result posts."""
+    page = call("GET", f"{ig_user()}/media", fields="id,caption,timestamp", limit=50)
+    return {s: m for m in page["data"] if (s := _signature(m.get("caption")))}
+
+
 def waiting_for_earlier(start_iso):
     """True if a game that started earlier the same day is not posted yet and is still worth waiting for."""
     cache_p, posted_p = STATE / "schedule_cache.json", STATE / "posted_results.json"
@@ -229,14 +247,40 @@ def results():
             r_ = json.loads((f / "data.json").read_text(encoding="utf-8"))
             ready.append((f"{r_['date']}T{r_.get('time') or '00:00'}", f.name, f))
     ready.sort()                                          # earliest tip-off first
+    last_pass = os.environ.get("LAST_PASS") == "1"        # no later pass in this run: hold nothing back
+    att_path = STATE / "publish_attempts.json"            # folder -> failed tries (gate.py stops looping at its cap)
+    attempts = json.loads(att_path.read_text()) if att_path.exists() else {}
+    on_instagram = None                                   # read once per pass, when first needed
+
+    def record(name, mid, game_date):
+        done.append(name)
+        pub_path.write_text(json.dumps(done, indent=1))   # at once: a later failure must not repost this one
+        attempts.pop(name, None)
+        ids_path = STATE / "ig_media_ids.json"            # folder -> Instagram media id (for later cleanup)
+        ids = json.loads(ids_path.read_text()) if ids_path.exists() else {}
+        ids[name] = {"id": mid, "game_date": game_date, "published": dt.datetime.now().isoformat(timespec="minutes")}
+        ids_path.write_text(json.dumps(ids, ensure_ascii=False, indent=1))
+
+    def fail(name):
+        failed.append(name)
+        if live:
+            attempts[name] = attempts.get(name, 0) + 1
+
+    unreadable = False
     for start, _, f in ready:
-        if waiting_for_earlier(start):
+        if not last_pass and waiting_for_earlier(start):
             print("holding", f.name, "until an earlier game is posted")
             break                                         # keep everything after it in order too
         r = json.loads((f / "data.json").read_text(encoding="utf-8"))
-        if (today - dt.date.fromisoformat(r["date"])).days > max(MAX_AGE_DAYS, int(os.environ.get("LOOKBACK_DAYS") or 0)):
-            print("too old, skipping", f.name)
-            done.append(f.name)
+        age = (today - dt.date.fromisoformat(r["date"])).days
+        lookback = int(os.environ.get("LOOKBACK_DAYS") or 0)
+        if age > max(MAX_AGE_DAYS, lookback):
+            if age > max(CATCHUP_DAYS, lookback):
+                print("too old, skipping", f.name)
+                done.append(f.name)
+                attempts.pop(f.name, None)
+            else:
+                print("too old for this run, left for the catch-up:", f.name)
             continue
         if (f / "CHECK_FAILED.txt").exists():           # failed the pre-publish visual check: never post it
             print("HELD (failed visual check)", f.name, "\n  " + (f / "CHECK_FAILED.txt").read_text(encoding="utf-8").strip().replace("\n", "\n  "))
@@ -244,6 +288,7 @@ def results():
         imgs = sorted(f.glob("*.jpg"))
         if not imgs:
             print("no jpgs yet (run prepare before commit)", f.name)
+            fail(f.name)
             continue
         urls = [raw_url(p, sha) for p in imgs]
         try:
@@ -252,20 +297,54 @@ def results():
             print(f"--- {f.name} ({len(urls)} slides)\n{text}\n{urls[0]}")
             if not live:
                 continue
+            # a publish call can time out after Instagram accepted it, and a run can fail to save its state:
+            # ask Instagram itself before posting
+            sig = _signature(text)
+            if sig and on_instagram is None and not unreadable:
+                try:
+                    on_instagram = live_results()
+                except Exception as e:  # noqa: BLE001
+                    unreadable = True
+                    print("could not read the account's posts, posting nothing this pass:", _why(e))
+            if unreadable:
+                fail(f.name)
+                continue
+            if sig and sig in on_instagram:
+                print("already on Instagram, recorded:", f.name, on_instagram[sig]["id"])
+                record(f.name, on_instagram[sig]["id"], r["date"])
+                continue
             mid = publish_carousel(urls, text)
             print("published", f.name, mid)
-            done.append(f.name)
-            pub_path.write_text(json.dumps(done, indent=1))   # at once: a later failure must not repost this one
-            ids_path = STATE / "ig_media_ids.json"     # folder -> Instagram media id (for later cleanup)
-            ids = json.loads(ids_path.read_text()) if ids_path.exists() else {}
-            ids[f.name] = {"id": mid, "game_date": r["date"], "published": dt.datetime.now().isoformat(timespec="minutes")}
-            ids_path.write_text(json.dumps(ids, ensure_ascii=False, indent=1))
+            record(f.name, mid, r["date"])
         except Exception as e:  # noqa: BLE001  (one post failing must not stop the others)
-            print("publish failed", f.name, _why(e))   # retried next run
-            failed.append(f.name)
+            print("publish failed", f.name, _why(e))   # retried next pass
+            fail(f.name)
     pub_path.write_text(json.dumps(done, indent=1))
+    if live:
+        att_path.write_text(json.dumps(attempts, indent=1))
     if failed:
         sys.exit(f"not published: {', '.join(failed)}")
+
+
+def check_token():
+    """Daily: Meta ends the token's data access on a fixed date, and nothing else warns. Never prints the token."""
+    tok = token()
+    try:
+        d = call("GET", "debug_token", input_token=tok)["data"]
+    except Exception as e:  # noqa: BLE001
+        sys.exit(f"token check failed: {_why(e)}")
+    if d.get("is_valid") is False:
+        sys.exit("IG_TOKEN is no longer valid: make a new one and update the repository secret")
+    now = time.time()
+    for key, what in (("expires_at", "token"), ("data_access_expires_at", "token's data access")):
+        end = d.get(key) or 0                             # 0 = no end date
+        if not end:
+            continue
+        days = int((end - now) // 86400)
+        day = dt.datetime.fromtimestamp(end, dt.timezone(dt.timedelta(hours=8))).date()
+        print(f"{what} ends {day} ({days} days left)")
+        if end - now < TOKEN_WARN_DAYS * 86400:
+            sys.exit(f"RENEW IG_TOKEN: the {what} ends {day}")
 
 
 def story_container(jpg, url):
@@ -397,4 +476,4 @@ def delete_one():
 
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "check"
-    {"check": check, "results": results, "prepare": prepare, "cleanup": cleanup, "list": list_media, "delete": delete_one, "stories": stories}[cmd]()
+    {"check": check, "results": results, "prepare": prepare, "cleanup": cleanup, "list": list_media, "delete": delete_one, "stories": stories, "token": check_token}[cmd]()
