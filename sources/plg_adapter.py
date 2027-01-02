@@ -56,12 +56,16 @@ def _minutes(m):
         return 0.0
 
 
+def _regular(g):
+    return g.get("phase", "regular") == "regular"
+
+
 def form(schedule, team_short, before_date, before_id):
-    """W-L and current streak from finished games before this one (regular season)."""
+    """W-L and current streak from finished regular-season games before this one."""
     w = l = 0
     seq = []
     for g in schedule:
-        if g["status"] != "COMPLETED" or (g["date"], g["id"]) >= (before_date, before_id):
+        if not _regular(g) or g["status"] != "COMPLETED" or (g["date"], g["id"]) >= (before_date, before_id):
             continue
         if team_short not in (g["home"], g["away"]):
             continue
@@ -114,8 +118,10 @@ def to_result(res, sched_game, schedule=()):
         "box": box, "leaders": leaders, "storylines": [],
         "checks": res["checks"], "is_final": res["is_final"],
     }
+    if not _regular(g):
+        r["form"] = {}   # records and streaks are regular-season only, so a playoff post states neither
     # form above is BEFORE the game; the narrative expects it to include this game (like TPBL's)
-    for s in ("home", "away"):
+    for s in r["form"]:
         f = r["form"][s]
         won = r[f"{s}_score"] > r[f"{'away' if s == 'home' else 'home'}_score"]
         t = "W" if won else "L"
@@ -146,20 +152,24 @@ def preview_items(schedule, now, days=2):
             continue
         if not g.get("time") or not g.get("home") or not g.get("away"):
             continue
+        if not _regular(g) and not (g["home"] in TEAMS and g["away"] in TEAMS):
+            continue          # the opponent isn't decided yet
         d = dt.date.fromisoformat(g["date"])
-        item = {"game_id": f"plg-{g['id']}", "league": "plg", "date": g["date"], "time": g["time"],
+        item = {"game_id": f"plg-{g['id']}", "league": "plg", "phase": g.get("phase", "regular"), "date": g["date"], "time": g["time"],
                 "weekday": f"({WEEKDAY[d.weekday()]})", "venue": g.get("venue") or "",
                 "home": _team(g["home"]), "away": _team(g["away"]), "form": {}, "h2h": []}
         for side in ("home", "away"):
             short = g[side]
             f = form(final, short, "9999-12-31", 10 ** 9)
             seq = []
-            for x in final:
+            for x in filter(_regular, final):
                 if short in (x["home"], x["away"]):
                     s = "home" if x["home"] == short else "away"
                     o = "away" if s == "home" else "home"
                     seq.append("W" if x[f"{s}_score"] > x[f"{o}_score"] else "L")
             f["last5"] = "".join(seq[-5:])
+            if not _regular(g):
+                f["streak_type"], f["streak"] = None, 0   # a regular-season streak may be broken by now
             item["form"][side] = f
         for x in final:
             if {x["home"], x["away"]} == {g["home"], g["away"]}:
