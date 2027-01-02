@@ -325,11 +325,41 @@ def cover_candidates(r):
 STREAK_KINDS = ("streak_end", "streak_extend", "streak_snap", "losing_streak")
 
 
+def big_game(r):
+    """The winner's standout line (30+ points, or 20+ points with 15+ rebounds) as a cover fact, or None."""
+    g_win = "away" if r["away_score"] > r["home_score"] else "home"
+    big = [p for p in (r.get("box") or {}).get(g_win, []) if p["pts"] >= 30 or (p["pts"] >= 20 and p["reb"] >= 15)]
+    if not big:
+        return None
+    p = max(big, key=lambda p: (p["pts"], p["reb"]))
+    reb = f" {p['reb']} 籃板" if p["reb"] >= 10 else ""
+    return {"kind": "big_game", "side": g_win, "player": p["name"], "sub": f"{p['name']} {p['pts']} 分{reb}"}
+
+
+def _lead_with(angles, star):
+    """Put the standout player behind records and an ended losing streak (score 9+) and ahead of the rest."""
+    top = [a for a in angles if a.get("score", 0) >= 9]
+    rest = [a for a in angles if a.get("score", 0) < 9]
+    if any(a.get("player") == star["player"] for a in top):
+        return angles
+    own = next((a for a in rest if a.get("player") == star["player"]), None)
+    if own and own["kind"].endswith("_pts"):    # his points high already gives the number and says more
+        star = own
+    return top + [star] + [a for a in rest if a.get("player") != star.get("player")
+                           and not a["kind"].startswith("season_")]
+
+
 def cover_sub(r, headline=""):
-    """Game context first (what the score alone doesn't say), then streaks and records.
-    With the history database: facts from angles.game_angles (records, TPBL career highs,
+    """A standout winning player first; otherwise game context (what the score alone doesn't say),
+    then streaks and records. With the history database: facts from angles.game_angles (records, TPBL career highs,
     streaks, real comeback margin from play-by-play)."""
     angles = [a for a in cover_angles(r) if a["head"] != headline]
+    star = big_game(r)
+    # a record already in the headline is that player's line; don't repeat them underneath
+    if star and any(a["head"] == headline and a["player"] == star["player"] for a in cover_angles(r)):
+        star = None
+    if angles and star:
+        angles = _lead_with(angles, star)
     if angles:
         sub, kinds = [], set()
         for a in angles:
@@ -359,6 +389,8 @@ def cover_sub(r, headline=""):
     lf, wf = form.get(g_lose), form.get(g_win)
     if wf and lf and len(sub) < 2:
         sub.append(f"戰績 {W} {wf['wins']}勝{wf['losses']}敗・{L} {lf['wins']}勝{lf['losses']}敗")
+    if star:
+        sub = [star["sub"]] + [s for s in sub if len(star["sub"] + "　" + s) <= 30]
     return "　".join(sub[:2])
 
 
