@@ -1,17 +1,5 @@
 [
  {
-  "game_id": 733,
-  "phrases": [
-   "互有來回",
-   "手感冰冷",
-   "追分",
-   "逆轉",
-   "逆轉！"
-  ],
-  "style": "newspaper",
-  "league": "plg"
- },
- {
   "game_id": "tpvl-2026-27-g25",
   "phrases": [
    "T:{W}咬住比分勝出",
@@ -739,5 +727,17 @@
   ],
   "style": "riso",
   "league": "tvl-men"
+ },
+ {
+  "game_id": 27583,
+  "phrases": [
+   "守住領先",
+   "擊退",
+   "火力全開",
+   "穩住勝局",
+   "開局比分緊咬"
+  ],
+  "style": "chart",
+  "league": "tpbl"
  }
 ]
