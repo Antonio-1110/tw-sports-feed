@@ -1,22 +1,5 @@
 [
  {
-  "game_id": "tvl-men-351",
-  "phrases": [
-   "T:{W}多回合拉鋸後勝出",
-   "T:{W}強勢壓制",
-   "T:{W}拿下第{N}局",
-   "T:{W}穩住節奏取局",
-   "T:{W}終結{L}六連勝",
-   "可利多回合拉鋸後勝出",
-   "台電強勢壓制",
-   "台電拿下第二局",
-   "台電穩住節奏取局",
-   "台電終結可利六連勝"
-  ],
-  "style": "broadcast",
-  "league": "tvl-men"
- },
- {
   "game_id": "tvl-men-352",
   "phrases": [
    "T:{W}先馳得點",
@@ -732,5 +715,17 @@
   ],
   "style": "card",
   "league": "tvl-women"
+ },
+ {
+  "game_id": 738,
+  "phrases": [
+   "互有來回",
+   "客場拿下",
+   "穩住領先",
+   "追分",
+   "關門"
+  ],
+  "style": "construct",
+  "league": "plg"
  }
 ]
