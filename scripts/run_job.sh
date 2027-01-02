@@ -8,6 +8,7 @@
 # Needs IG_TOKEN, IG_USER_ID, IG_PUBLISH, GITHUB_TOKEN, SITE_URL, CHROME_PATH, TZ in the environment.
 set -u
 rc=0   # results/stories: 1 = something in the last pass failed; the rest still ran, and the run shows red
+unsaved=0   # 1 = a push failed: GitHub doesn't know what this run did, so publish nothing more
 JOB="${JOB:-results}"; CATCHUP="${CATCHUP:-0}"; SINGLE="${SINGLE:-0}"
 
 git config user.name "pipeline-bot"
@@ -17,8 +18,20 @@ commit() {
   for d in outputs docs state data probe/out; do [ -e "$d" ] && git add -A "$d"; done
   if git diff --cached --quiet; then echo "nothing new"; else
     git commit -q -m "pipeline: $1 $(date +%F_%H%M)"
-    git pull -q --rebase && git push -q
+    for try in 1 2 3 4; do
+      git pull -q --rebase && git push -q && return 0
+      git rebase --abort 2>/dev/null
+      echo "push failed (try $try of 4)"
+      [ "$try" = "4" ] || sleep $((try * 10))
+    done
+    echo "FAILED to push '$1'"
+    unsaved=1; rc=1; return 1
   fi
+}
+
+publish() {
+  if [ "$unsaved" = "1" ]; then echo "not publishing $1: an earlier push failed"; rc=1; return; fi
+  python publish.py "$1" || rc=1
 }
 
 case "$JOB" in
@@ -30,28 +43,35 @@ case "$JOB" in
   igcheck)   python publish.py check; python publish.py cleanup || true ;;
   listposts) python publish.py list ;;
   delete)    python publish.py delete ;;
-  storypub)  python pipeline.py storypub || rc=1; commit stories; python publish.py stories || rc=1; commit "stories published"; exit $rc ;;
+  storypub)  python pipeline.py storypub || rc=1; commit stories; publish stories; commit "stories published"; exit $rc ;;
   results)
     # once a day: every league's history databases (server/archive.py then copies them to the laptop's HDD)
     [ "$CATCHUP" = "1" ] && { python pipeline.py archive || true; commit archive; }
+    token_rc=0
+    if [ "$CATCHUP" = "1" ]; then
+      export LOOKBACK_DAYS="${LOOKBACK_DAYS:-4}"      # the laptop can be off for more than 2 days
+      python publish.py token || token_rc=1           # once a day: warn before Instagram access runs out
+    fi
     for i in $(seq 1 27); do
-      rc=0
+      rc=$unsaved
+      last=0
+      if [ "$CATCHUP" = "1" ] || [ "$SINGLE" = "1" ] || [ "$i" = "27" ]; then last=1; fi
       # upcoming-game stories: rendered fresh and published 22 h before tip-off
       python pipeline.py storypub || rc=1
       commit stories
-      python publish.py stories || rc=1
+      publish stories
       commit "stories published"
       python pipeline.py results || rc=1
       python publish.py prepare || rc=1
       commit results
-      python publish.py results || rc=1
+      LAST_PASS=$last publish results
       commit published
       [ "$i" = "1" ] && { python publish.py cleanup || true; }
-      if [ "$CATCHUP" = "1" ] || [ "$SINGLE" = "1" ]; then break; fi
+      if [ "$last" = "1" ] || [ "$unsaved" = "1" ]; then break; fi
       python3 gate.py || break
       sleep 600
-      git pull -q --rebase
+      git pull -q --rebase || git rebase --abort
     done
-    exit $rc ;;
+    exit $((rc | token_rc)) ;;
   *)         python pipeline.py "$JOB" || rc=1; commit "$JOB"; exit $rc ;;
 esac

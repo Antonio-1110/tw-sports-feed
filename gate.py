@@ -4,7 +4,9 @@ Decide whether a results run is needed right now (standard library only, runs be
 Window per game (Taiwan time):
   opens   at tip-off + 2h
   closes  at tip-off + 3h, plus 15 min for every overtime period detected (cap tip-off + 6h)
-  ends early once the game is posted (state/posted_results.json)
+  ends early once the game is rendered (state/posted_results.json)
+A rendered result that Instagram has not accepted yet (not in state/published_ig.json) also keeps the gate
+open, for up to MAX_ATTEMPTS failed tries (state/publish_attempts.json).
 Catch-up mode (--catchup): any unposted game that started 2–36 h ago counts, for the morning runs
 that rescue games GitHub's scheduler skipped.
 
@@ -17,6 +19,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import os
 import pathlib
 import sys
 import urllib.request
@@ -27,6 +30,8 @@ OPEN_AFTER = dt.timedelta(hours=2)
 BASE_CLOSE = dt.timedelta(hours=3)
 PER_OT = dt.timedelta(minutes=15)
 HARD_CAP = dt.timedelta(hours=6)
+MAX_ATTEMPTS = 6          # failed publish tries before a result stops keeping the run alive (about an hour)
+MAX_AGE_DAYS = 2          # as in publish.py
 
 
 def _json(url):
@@ -73,6 +78,26 @@ def pending(now, catchup=False):
     return out
 
 
+def unpublished(now):
+    """Result folders still waiting to be published."""
+    if os.environ.get("IG_PUBLISH", "on").strip().lower() not in ("on", "true", "1", "yes"):
+        return []                                         # posting is paused: nothing to wait for
+    pub_p, att_p = ROOT / "state" / "published_ig.json", ROOT / "state" / "publish_attempts.json"
+    if not pub_p.exists():
+        return []
+    done = set(json.loads(pub_p.read_text()))
+    attempts = json.loads(att_p.read_text()) if att_p.exists() else {}
+    oldest = now.astimezone(TZ).date() - dt.timedelta(days=max(MAX_AGE_DAYS, int(os.environ.get("LOOKBACK_DAYS") or 0)))
+    out = []
+    for f in sorted((ROOT / "outputs" / "results").glob("*")):
+        if f.name in done or not (f / "data.json").exists() or (f / "CHECK_FAILED.txt").exists():
+            continue
+        date = json.loads((f / "data.json").read_text(encoding="utf-8"))["date"]
+        if dt.date.fromisoformat(date) >= oldest and attempts.get(f.name, 0) < MAX_ATTEMPTS:
+            out.append(f.name)
+    return out
+
+
 def story_due(now):
     import story_timing
     cache = json.loads((ROOT / "state" / "schedule_cache.json").read_text())
@@ -83,9 +108,12 @@ def story_due(now):
 
 if __name__ == "__main__":
     catchup = "--catchup" in sys.argv
+    waiting = unpublished(dt.datetime.now(TZ))
+    for name in waiting:
+        print(f"pending {name} (rendered, not published yet)")
     try:
         p = pending(dt.datetime.now(TZ), catchup)
-        if not p and "--with-stories" in sys.argv:
+        if not p and not waiting and "--with-stories" in sys.argv:
             e = story_due(dt.datetime.now(TZ))
             if e:
                 print(f"story due for {e['key']} (tip-off {e['start']})")
@@ -95,6 +123,6 @@ if __name__ == "__main__":
         sys.exit(0)
     for e, why in p:
         print(f"pending {e['key']} {e['league']} tip-off {e['start']} ({why})")
-    if not p:
+    if not p and not waiting:
         print("no game in its results window")
-    sys.exit(0 if p else 1)
+    sys.exit(0 if p or waiting else 1)
